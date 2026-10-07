@@ -4,6 +4,10 @@
 
 @layer base {
   body {
-    @apply bg-background text-textMain antialiased;
+    @apply bg-[#08080a] text-zinc-100 antialiased font-sans;
+    background-image: 
+      radial-gradient(rgba(39, 39, 42, 0.4) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-attachment: fixed;
   }
 }

@@ -4,17 +4,19 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
+  darkMode: 'class',
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
+      },
       colors: {
-        background: '#0B0F19',
-        card: '#1A233A',
-        primary: '#A855F7', // Purple
-        secondary: '#10B981', // Neon green
-        accent: '#22D3EE', // Cyan
-        textMain: '#F8FAFC',
-        textMuted: '#94A3B8',
-      }
+        background: '#08080a',
+        card: 'rgba(24, 24, 27, 0.45)',
+        accent: '#10b981',
+        electric: '#38bdf8',
+      },
     },
   },
   plugins: [],
