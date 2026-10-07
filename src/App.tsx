@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { Users, Plus, ChevronRight, Lock, Sparkles, Loader2, RefreshCw, AlertTriangle, Database } from 'lucide-react';
+import { Users, Plus, ChevronRight, Lock, Sparkles, Loader2, RefreshCw, AlertTriangle, Database, Zap } from 'lucide-react';
 import type { Team, RegistrationFormData, ModalMode } from './types';
 import { RegistrationModal } from './components/RegistrationModal';
 import { Toast } from './components/Toast';
@@ -9,7 +9,9 @@ import { Toast } from './components/Toast';
 // Pega aquí la URL de tu Web App de Google Apps Script tras implementarla
 // Ejemplo: 'https://script.google.com/macros/s/AKfycbx.../exec'
 // =========================================================================
-export const GOOGLE_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbx8Dns7n9PLpPGwTSyVCpbhA4kKj0KUjtU3pN1O5gnM3af76KloK_JnHRu7sTPfJ88i/exec';
+export const GOOGLE_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbwav_V0cyMLtGWFN4EOQdeSfjEn7tgaE8i_t_PNtIXahusoVqmwJAJjlYNXGWZLO7s-/exec';
+
+const LOCAL_STORAGE_KEY = 'agrotech_teams_cache_v1';
 
 // Datos de respaldo en caso de que aún no se haya configurado la URL
 const fallbackMockTeams: Team[] = [
@@ -20,8 +22,22 @@ const fallbackMockTeams: Team[] = [
 ];
 
 export default function App() {
-  const [teams, setTeams] = useState<Team[]>([]);
-  const [isLoadingTeams, setIsLoadingTeams] = useState<boolean>(true);
+  // Cargar caché local de inmediato (0ms de espera visual)
+  const [teams, setTeams] = useState<Team[]>(() => {
+    try {
+      const cached = localStorage.getItem(LOCAL_STORAGE_KEY);
+      if (cached) {
+        return JSON.parse(cached);
+      }
+    } catch (e) {
+      console.warn('Error leyendo caché local:', e);
+    }
+    return !GOOGLE_SHEETS_URL ? fallbackMockTeams : [];
+  });
+
+  // Si ya tenemos datos en memoria o caché, no mostramos pantalla de bloqueo
+  const [isLoadingTeams, setIsLoadingTeams] = useState<boolean>(() => teams.length === 0);
+  const [isSyncing, setIsSyncing] = useState<boolean>(false);
   const [fetchError, setFetchError] = useState<string | null>(null);
 
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -37,24 +53,35 @@ export default function App() {
     setIsToastOpen(true);
   };
 
-  // Función para obtener los equipos desde Google Sheets
-  const fetchTeams = useCallback(async () => {
-    setIsLoadingTeams(true);
+  // Función para obtener los equipos con sincronización en segundo plano
+  const fetchTeams = useCallback(async (silent = false) => {
+    if (!silent && teams.length === 0) {
+      setIsLoadingTeams(true);
+    }
+    setIsSyncing(true);
     setFetchError(null);
 
     if (!GOOGLE_SHEETS_URL) {
-      // Si la URL aún está vacía, mostramos los datos de prueba
+      // Sin URL configurada, usar mock
       setTimeout(() => {
         setTeams(fallbackMockTeams);
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(fallbackMockTeams));
         setIsLoadingTeams(false);
-      }, 600);
+        setIsSyncing(false);
+      }, 300);
       return;
     }
 
     try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 10000); // 10s timeout
+
       const response = await fetch(GOOGLE_SHEETS_URL, {
         method: 'GET',
+        signal: controller.signal,
       });
+
+      clearTimeout(timeoutId);
 
       if (!response.ok) {
         throw new Error(`Error HTTP: ${response.status}`);
@@ -62,7 +89,6 @@ export default function App() {
 
       const data = await response.json();
 
-      // La respuesta puede ser directamente un array o un objeto con lista
       const teamList: Team[] = Array.isArray(data)
         ? data.map((t, idx) => ({
           id: t.id || String(idx + 1),
@@ -73,17 +99,24 @@ export default function App() {
         : [];
 
       setTeams(teamList);
+      // Guardar en caché local para próximas cargas instantáneas
+      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(teamList));
     } catch (err) {
-      console.error('Error al obtener equipos de Google Sheets:', err);
-      setFetchError('No se pudo conectar con Google Sheets. Revisa la URL o tu conexión.');
+      console.error('Error al sincronizar equipos:', err);
+      // Solo mostrar error visual si no tenemos nada en pantalla
+      if (teams.length === 0) {
+        setFetchError('No se pudo conectar con Google Sheets. Revisa la URL o tu conexión.');
+      }
     } finally {
       setIsLoadingTeams(false);
+      setIsSyncing(false);
     }
-  }, []);
+  }, [teams.length]);
 
   useEffect(() => {
-    fetchTeams();
-  }, [fetchTeams]);
+    // Sincroniza al montar (si ya hay caché, lo hace en silencio sin bloquear)
+    fetchTeams(teams.length > 0);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleOpenCreateModal = () => {
     setModalMode('create');
@@ -97,55 +130,85 @@ export default function App() {
     setIsModalOpen(true);
   };
 
-  // Envío a Google Sheets vía POST
+  // Envío Ultra-Rápido con Actualización Optimista
   const handleFormSubmit = async (data: RegistrationFormData, mode: ModalMode) => {
-    console.log('--- Enviando datos a Google Sheets ---');
-    console.log('Modo:', mode === 'create' ? 'Crear Nuevo Equipo' : 'Unirse al Equipo');
-    console.log('Payload:', {
-      Grupo: data.teamName,
-      Nombres: data.firstName,
-      Apellidos: data.lastName,
-      Carrera: data.career,
-      Telefono: data.phone,
-      Instagram: data.instagram,
-      Gmail: data.email,
+    // 1. ACTUALIZACIÓN OPTIMISTA INMEDIATA (0ms de retraso para el usuario)
+    setTeams((prev) => {
+      let updated: Team[];
+      if (mode === 'create') {
+        const existing = prev.find(
+          (t) => t.name.trim().toLowerCase() === data.teamName.trim().toLowerCase()
+        );
+        if (existing) {
+          updated = prev.map((t) =>
+            t.id === existing.id
+              ? { ...t, membersCount: Math.min(t.maxMembers, t.membersCount + 1) }
+              : t
+          );
+        } else {
+          const newTeam: Team = {
+            id: 'temp-' + Date.now(),
+            name: data.teamName.trim(),
+            membersCount: 1,
+            maxMembers: 5,
+          };
+          updated = [newTeam, ...prev];
+        }
+      } else {
+        updated = prev.map((t) => {
+          if (t.name.trim().toLowerCase() === data.teamName.trim().toLowerCase()) {
+            return {
+              ...t,
+              membersCount: Math.min(t.maxMembers, t.membersCount + 1),
+            };
+          }
+          return t;
+        });
+      }
+
+      // Guardar en caché local inmediatamente
+      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(updated));
+      return updated;
     });
 
-    if (GOOGLE_SHEETS_URL) {
-      // POST hacia Google Apps Script (usamos text/plain y no-cors para evitar bloqueos por redirección de CORS)
-      await fetch(GOOGLE_SHEETS_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: {
-          'Content-Type': 'text/plain;charset=utf-8',
-        },
-        body: JSON.stringify({
-          Grupo: data.teamName,
-          Nombres: data.firstName,
-          Apellidos: data.lastName,
-          Carrera: data.career,
-          Telefono: data.phone,
-          Instagram: data.instagram,
-          Gmail: data.email,
-        }),
-      });
-    } else {
-      // Simulación de espera de 2 segundos si aún no se configuró la URL
-      await new Promise((resolve) => setTimeout(resolve, 2000));
-    }
-
-    // Mensaje de éxito
+    // 2. Feedback visual instantáneo
     if (mode === 'create') {
       showToast(`¡Equipo "${data.teamName}" creado e inscrito con éxito!`);
     } else {
       showToast(`¡Te has unido exitosamente a "${data.teamName}"!`);
     }
 
-    // Cerrar modal
+    // 3. Cerrar modal de inmediato
     setIsModalOpen(false);
 
-    // Refrescar la lista de equipos en tiempo real
-    await fetchTeams();
+    // 4. Enviar a Google Sheets en segundo plano (Background Sync)
+    if (GOOGLE_SHEETS_URL) {
+      try {
+        await fetch(GOOGLE_SHEETS_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8',
+          },
+          body: JSON.stringify({
+            Grupo: data.teamName,
+            Nombres: data.firstName,
+            Apellidos: data.lastName,
+            Carrera: data.career,
+            Telefono: data.phone,
+            Instagram: data.instagram,
+            Gmail: data.email,
+          }),
+        });
+
+        // Revalidación silenciosa tras confirmar el envío
+        setTimeout(() => {
+          fetchTeams(true);
+        }, 1500);
+      } catch (err) {
+        console.error('Error enviando a Google Sheets en segundo plano:', err);
+      }
+    }
   };
 
   return (
@@ -180,7 +243,7 @@ export default function App() {
       {/* Main Content */}
       <main className="flex-1 p-4 md:p-6 lg:p-8 max-w-5xl mx-auto w-full flex flex-col gap-6">
 
-        {/* Banner informativo de Google Sheets si la URL está vacía */}
+        {/* Banner informativo si la URL está vacía */}
         {!GOOGLE_SHEETS_URL && (
           <div className="bg-[#1a233a]/80 border border-purple-500/30 p-4 rounded-2xl flex items-start sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
@@ -203,17 +266,24 @@ export default function App() {
         {/* Action Bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-2">
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2.5">
               <h2 className="text-xl font-bold text-white">Equipos Registrados</h2>
-              <button
-                onClick={() => fetchTeams()}
-                disabled={isLoadingTeams}
-                className="p-1.5 text-textMuted hover:text-white rounded-lg hover:bg-white/10 transition-colors disabled:opacity-40"
-                title="Recargar equipos"
-                aria-label="Recargar equipos"
-              >
-                <RefreshCw className={`w-4 h-4 ${isLoadingTeams ? 'animate-spin text-secondary' : ''}`} />
-              </button>
+
+              {/* Indicador sutil de sincronización en vivo */}
+              {isSyncing ? (
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-secondary bg-secondary/10 border border-secondary/20 px-2.5 py-0.5 rounded-full animate-pulse">
+                  <RefreshCw className="w-3 h-3 animate-spin" /> Sincronizando
+                </span>
+              ) : (
+                <button
+                  onClick={() => fetchTeams(false)}
+                  className="p-1.5 text-textMuted hover:text-white rounded-lg hover:bg-white/10 transition-colors"
+                  title="Sincronizar ahora"
+                  aria-label="Sincronizar ahora"
+                >
+                  <RefreshCw className="w-3.5 h-3.5" />
+                </button>
+              )}
             </div>
             <p className="text-xs text-textMuted mt-0.5">
               Únete a un grupo existente o forma el tuyo propio (máximo 5 integrantes).
@@ -229,8 +299,8 @@ export default function App() {
           </button>
         </div>
 
-        {/* Loading State */}
-        {isLoadingTeams ? (
+        {/* Loading State Inicial (solo si no hay ningún equipo en caché) */}
+        {isLoadingTeams && teams.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-20 gap-4">
             <div className="relative">
               <div className="w-14 h-14 rounded-full border-4 border-card border-t-secondary animate-spin"></div>
@@ -238,16 +308,16 @@ export default function App() {
             </div>
             <div className="text-center">
               <p className="text-base font-semibold text-white">Cargando equipos en tiempo real...</p>
-              <p className="text-xs text-textMuted mt-1">Sincronizando con Google Sheets</p>
+              <p className="text-xs text-textMuted mt-1">Conectando con Google Sheets</p>
             </div>
           </div>
-        ) : fetchError ? (
+        ) : fetchError && teams.length === 0 ? (
           /* Error State */
           <div className="bg-red-500/10 border border-red-500/30 rounded-2xl p-6 text-center flex flex-col items-center gap-3">
             <AlertTriangle className="w-8 h-8 text-red-400" />
             <p className="text-sm font-semibold text-red-300">{fetchError}</p>
             <button
-              onClick={() => fetchTeams()}
+              onClick={() => fetchTeams(false)}
               className="px-4 py-2 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-white text-xs font-semibold transition-colors flex items-center gap-1.5"
             >
               <RefreshCw className="w-3.5 h-3.5" /> Reintentar conexión
@@ -314,8 +384,8 @@ export default function App() {
                       disabled={isFull}
                       onClick={() => handleOpenJoinModal(team.name)}
                       className={`w-full py-2.5 rounded-xl font-medium flex items-center justify-center gap-2 transition-all ${isFull
-                          ? 'bg-gray-800/80 text-gray-500 cursor-not-allowed'
-                          : 'bg-white/10 hover:bg-secondary hover:text-black text-white cursor-pointer active:scale-95'
+                        ? 'bg-gray-800/80 text-gray-500 cursor-not-allowed'
+                        : 'bg-white/10 hover:bg-secondary hover:text-black text-white cursor-pointer active:scale-95'
                         }`}
                     >
                       {isFull ? (
@@ -334,6 +404,12 @@ export default function App() {
             })}
           </div>
         )}
+
+        {/* Footer info tag */}
+        <div className="flex items-center justify-center gap-2 text-xs text-textMuted/60 py-4">
+          <Zap className="w-3.5 h-3.5 text-secondary" />
+          <span>Sincronización optimizada con caché local y actualizaciones instantáneas.</span>
+        </div>
       </main>
     </div>
   );
