@@ -1,24 +1,79 @@
 import { useState, useEffect, useCallback } from 'react';
-import { Users, Plus, ChevronRight, Lock, Sparkles, Loader2, RefreshCw, AlertTriangle, Database, Zap } from 'lucide-react';
+import { Users, Plus, ChevronRight, Lock, Sparkles, Loader2, RefreshCw, AlertTriangle, Database, Zap, Eye } from 'lucide-react';
 import type { Team, RegistrationFormData, ModalMode } from './types';
 import { RegistrationModal } from './components/RegistrationModal';
+import { TeamMembersModal } from './components/TeamMembersModal';
 import { Toast } from './components/Toast';
 
 // =========================================================================
 // CONFIGURACIÓN DE GOOGLE SHEETS
-// Pega aquí la URL de tu Web App de Google Apps Script tras implementarla
-// Ejemplo: 'https://script.google.com/macros/s/AKfycbx.../exec'
 // =========================================================================
-export const GOOGLE_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbwav_V0cyMLtGWFN4EOQdeSfjEn7tgaE8i_t_PNtIXahusoVqmwJAJjlYNXGWZLO7s-/exec';
+export const GOOGLE_SHEETS_URL = 'https://script.google.com/macros/s/AKfycby4-GRprU1_Sa9rc6NlkdS2Rq5fAhUgcWGlHWzqb7d-URlUsWKF4Jcvw5tf2wu7mdrL/exec';
 
-const LOCAL_STORAGE_KEY = 'agrotech_teams_cache_v1';
+const LOCAL_STORAGE_KEY = 'agrotech_teams_cache_v2';
 
-// Datos de respaldo en caso de que aún no se haya configurado la URL
+// Datos de prueba con integrantes de ejemplo
 const fallbackMockTeams: Team[] = [
-  { id: '1', name: 'CodeCrafters', membersCount: 0, maxMembers: 5 },
-  { id: '2', name: 'AgroInnovators', membersCount: 3, maxMembers: 5 },
-  { id: '3', name: 'TechTitans', membersCount: 5, maxMembers: 5 },
-  { id: '4', name: 'FutureFarmers', membersCount: 4, maxMembers: 5 },
+  {
+    id: '1',
+    name: 'CodeCrafters',
+    membersCount: 0,
+    maxMembers: 5,
+    members: [],
+  },
+  {
+    id: '2',
+    name: 'AgroInnovators',
+    membersCount: 3,
+    maxMembers: 5,
+    members: [
+      {
+        fullName: 'Mateo Quispe',
+        career: 'Ingeniería de Sistemas',
+        phone: '987654321',
+        instagram: 'mateo_dev',
+        email: 'mateo@gmail.com',
+      },
+      {
+        fullName: 'Lucía Fernández',
+        career: 'Agronomía',
+        phone: '912345678',
+        instagram: 'lucia.agro',
+        email: 'lucia@gmail.com',
+      },
+      {
+        fullName: 'Diego Morales',
+        career: 'Biotecnología',
+        phone: '955443322',
+        email: 'diego@gmail.com',
+      },
+    ],
+  },
+  {
+    id: '3',
+    name: 'TechTitans',
+    membersCount: 5,
+    maxMembers: 5,
+    members: [
+      { fullName: 'Ana Flores', career: 'Ingeniería de Software', phone: '944332211', instagram: 'ana_code', email: 'ana@gmail.com' },
+      { fullName: 'Carlos Vega', career: 'Ingeniería Agrícola', phone: '922110099', email: 'carlos@gmail.com' },
+      { fullName: 'Renato Silva', career: 'Ciencia de Datos', phone: '988776655', instagram: 'renato_ds', email: 'renato@gmail.com' },
+      { fullName: 'Elena Cruz', career: 'Administración', phone: '977665544', email: 'elena@gmail.com' },
+      { fullName: 'Valeria Rivas', career: 'Diseño UX/UI', phone: '966554433', instagram: 'vale_ui', email: 'valeria@gmail.com' },
+    ],
+  },
+  {
+    id: '4',
+    name: 'FutureFarmers',
+    membersCount: 4,
+    maxMembers: 5,
+    members: [
+      { fullName: 'Jorge Ramírez', career: 'Ingeniería Electrónica', phone: '933221144', email: 'jorge@gmail.com' },
+      { fullName: 'Sofía Castro', career: 'Ingeniería Ambiental', phone: '911223344', instagram: 'sofi_eco', email: 'sofia@gmail.com' },
+      { fullName: 'Kevin Huamán', career: 'Ingeniería de Sistemas', phone: '944556677', email: 'kevin@gmail.com' },
+      { fullName: 'Mariana Díaz', career: 'Agronegocios', phone: '955667788', instagram: 'mariana_diaz', email: 'mariana@gmail.com' },
+    ],
+  },
 ];
 
 export default function App() {
@@ -35,14 +90,18 @@ export default function App() {
     return !GOOGLE_SHEETS_URL ? fallbackMockTeams : [];
   });
 
-  // Si ya tenemos datos en memoria o caché, no mostramos pantalla de bloqueo
   const [isLoadingTeams, setIsLoadingTeams] = useState<boolean>(() => teams.length === 0);
   const [isSyncing, setIsSyncing] = useState<boolean>(false);
   const [fetchError, setFetchError] = useState<string | null>(null);
 
+  // Estados del modal de inscripción
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState<ModalMode>('create');
   const [selectedTeamName, setSelectedTeamName] = useState('');
+
+  // Estados del modal de ver integrantes
+  const [selectedTeamForMembers, setSelectedTeamForMembers] = useState<Team | null>(null);
+  const [isMembersModalOpen, setIsMembersModalOpen] = useState(false);
 
   // Toast state
   const [toastMessage, setToastMessage] = useState('');
@@ -62,7 +121,6 @@ export default function App() {
     setFetchError(null);
 
     if (!GOOGLE_SHEETS_URL) {
-      // Sin URL configurada, usar mock
       setTimeout(() => {
         setTeams(fallbackMockTeams);
         localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(fallbackMockTeams));
@@ -74,7 +132,7 @@ export default function App() {
 
     try {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 10000); // 10s timeout
+      const timeoutId = setTimeout(() => controller.abort(), 10000);
 
       const response = await fetch(GOOGLE_SHEETS_URL, {
         method: 'GET',
@@ -93,17 +151,16 @@ export default function App() {
         ? data.map((t, idx) => ({
           id: t.id || String(idx + 1),
           name: t.name || t.Grupo || 'Equipo Sin Nombre',
-          membersCount: Number(t.membersCount ?? t.integrantes ?? 0),
+          membersCount: Number(t.membersCount ?? (t.members ? t.members.length : 0)),
           maxMembers: Number(t.maxMembers ?? 5),
+          members: Array.isArray(t.members) ? t.members : [],
         }))
         : [];
 
       setTeams(teamList);
-      // Guardar en caché local para próximas cargas instantáneas
       localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(teamList));
     } catch (err) {
       console.error('Error al sincronizar equipos:', err);
-      // Solo mostrar error visual si no tenemos nada en pantalla
       if (teams.length === 0) {
         setFetchError('No se pudo conectar con Google Sheets. Revisa la URL o tu conexión.');
       }
@@ -114,7 +171,6 @@ export default function App() {
   }, [teams.length]);
 
   useEffect(() => {
-    // Sincroniza al montar (si ya hay caché, lo hace en silencio sin bloquear)
     fetchTeams(teams.length > 0);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -130,9 +186,24 @@ export default function App() {
     setIsModalOpen(true);
   };
 
-  // Envío Ultra-Rápido con Actualización Optimista
+  const handleOpenMembersModal = (team: Team) => {
+    setSelectedTeamForMembers(team);
+    setIsMembersModalOpen(true);
+  };
+
+  // Envío con Actualización Optimista
   const handleFormSubmit = async (data: RegistrationFormData, mode: ModalMode) => {
-    // 1. ACTUALIZACIÓN OPTIMISTA INMEDIATA (0ms de retraso para el usuario)
+    const newMember = {
+      fullName: `${data.firstName} ${data.lastName}`.trim(),
+      firstName: data.firstName,
+      lastName: data.lastName,
+      career: data.career,
+      phone: data.phone,
+      instagram: data.instagram,
+      email: data.email,
+    };
+
+    // Actualización optimista en React
     setTeams((prev) => {
       let updated: Team[];
       if (mode === 'create') {
@@ -142,7 +213,11 @@ export default function App() {
         if (existing) {
           updated = prev.map((t) =>
             t.id === existing.id
-              ? { ...t, membersCount: Math.min(t.maxMembers, t.membersCount + 1) }
+              ? {
+                ...t,
+                membersCount: Math.min(t.maxMembers, t.membersCount + 1),
+                members: [...(t.members || []), newMember],
+              }
               : t
           );
         } else {
@@ -151,6 +226,7 @@ export default function App() {
             name: data.teamName.trim(),
             membersCount: 1,
             maxMembers: 5,
+            members: [newMember],
           };
           updated = [newTeam, ...prev];
         }
@@ -160,28 +236,26 @@ export default function App() {
             return {
               ...t,
               membersCount: Math.min(t.maxMembers, t.membersCount + 1),
+              members: [...(t.members || []), newMember],
             };
           }
           return t;
         });
       }
 
-      // Guardar en caché local inmediatamente
       localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(updated));
       return updated;
     });
 
-    // 2. Feedback visual instantáneo
     if (mode === 'create') {
       showToast(`¡Equipo "${data.teamName}" creado e inscrito con éxito!`);
     } else {
       showToast(`¡Te has unido exitosamente a "${data.teamName}"!`);
     }
 
-    // 3. Cerrar modal de inmediato
     setIsModalOpen(false);
 
-    // 4. Enviar a Google Sheets en segundo plano (Background Sync)
+    // Enviar a Google Sheets en segundo plano
     if (GOOGLE_SHEETS_URL) {
       try {
         await fetch(GOOGLE_SHEETS_URL, {
@@ -201,7 +275,6 @@ export default function App() {
           }),
         });
 
-        // Revalidación silenciosa tras confirmar el envío
         setTimeout(() => {
           fetchTeams(true);
         }, 1500);
@@ -220,13 +293,21 @@ export default function App() {
         onClose={() => setIsToastOpen(false)}
       />
 
-      {/* Registration Modal */}
+      {/* Modal de Inscripción */}
       <RegistrationModal
         isOpen={isModalOpen}
         mode={modalMode}
         initialTeamName={selectedTeamName}
         onClose={() => setIsModalOpen(false)}
         onSubmit={handleFormSubmit}
+      />
+
+      {/* Modal de Miembros del Equipo */}
+      <TeamMembersModal
+        isOpen={isMembersModalOpen}
+        team={selectedTeamForMembers}
+        onClose={() => setIsMembersModalOpen(false)}
+        onJoinTeam={handleOpenJoinModal}
       />
 
       {/* Header */}
@@ -237,7 +318,7 @@ export default function App() {
         <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight">
           Agrotech <span className="text-secondary">Challenge 2026</span>
         </h1>
-        <p className="text-textMuted mt-1 font-medium">Inscripciones y Gestión de Equipos</p>
+        <p className="text-textMuted mt-1 font-medium">Inscripciones y Conexión de Equipos</p>
       </header>
 
       {/* Main Content */}
@@ -269,7 +350,7 @@ export default function App() {
             <div className="flex items-center gap-2.5">
               <h2 className="text-xl font-bold text-white">Equipos Registrados</h2>
 
-              {/* Indicador sutil de sincronización en vivo */}
+              {/* Indicador de sincronización */}
               {isSyncing ? (
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-secondary bg-secondary/10 border border-secondary/20 px-2.5 py-0.5 rounded-full animate-pulse">
                   <RefreshCw className="w-3 h-3 animate-spin" /> Sincronizando
@@ -286,7 +367,7 @@ export default function App() {
               )}
             </div>
             <p className="text-xs text-textMuted mt-0.5">
-              Únete a un grupo existente o forma el tuyo propio (máximo 5 integrantes).
+              Haz clic en <strong>Ver Integrantes</strong> para contactar por WhatsApp o únete a un grupo.
             </p>
           </div>
 
@@ -299,7 +380,7 @@ export default function App() {
           </button>
         </div>
 
-        {/* Loading State Inicial (solo si no hay ningún equipo en caché) */}
+        {/* Loading State Inicial */}
         {isLoadingTeams && teams.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-20 gap-4">
             <div className="relative">
@@ -371,7 +452,7 @@ export default function App() {
                   </div>
 
                   {/* Progress Bar */}
-                  <div className="w-full bg-gray-800 rounded-full h-1.5 mt-2 z-10 overflow-hidden">
+                  <div className="w-full bg-gray-800 rounded-full h-1.5 mt-1 z-10 overflow-hidden">
                     <div
                       className={`h-1.5 rounded-full transition-all duration-500 ${isFull ? 'bg-red-500' : 'bg-secondary'
                         }`}
@@ -379,13 +460,24 @@ export default function App() {
                     ></div>
                   </div>
 
-                  <div className="mt-auto pt-2 z-10">
+                  {/* Action Buttons */}
+                  <div className="mt-auto pt-2 z-10 flex flex-col gap-2">
+                    {/* Botón Ver Integrantes */}
+                    <button
+                      onClick={() => handleOpenMembersModal(team)}
+                      className="w-full py-2 px-3 rounded-xl text-xs font-semibold bg-[#222e4d]/70 hover:bg-[#2a395f] text-gray-200 hover:text-white border border-gray-700/50 hover:border-secondary/40 flex items-center justify-center gap-2 transition-all cursor-pointer"
+                    >
+                      <Eye className="w-3.5 h-3.5 text-secondary" />
+                      <span>Ver Integrantes ({team.membersCount})</span>
+                    </button>
+
+                    {/* Botón Unirse al equipo */}
                     <button
                       disabled={isFull}
                       onClick={() => handleOpenJoinModal(team.name)}
-                      className={`w-full py-2.5 rounded-xl font-medium flex items-center justify-center gap-2 transition-all ${isFull
-                        ? 'bg-gray-800/80 text-gray-500 cursor-not-allowed'
-                        : 'bg-white/10 hover:bg-secondary hover:text-black text-white cursor-pointer active:scale-95'
+                      className={`w-full py-2.5 rounded-xl font-medium flex items-center justify-center gap-2 transition-all text-sm ${isFull
+                          ? 'bg-gray-800/80 text-gray-500 cursor-not-allowed'
+                          : 'bg-white/10 hover:bg-secondary hover:text-black text-white cursor-pointer active:scale-95'
                         }`}
                     >
                       {isFull ? (
@@ -408,7 +500,7 @@ export default function App() {
         {/* Footer info tag */}
         <div className="flex items-center justify-center gap-2 text-xs text-textMuted/60 py-4">
           <Zap className="w-3.5 h-3.5 text-secondary" />
-          <span>Sincronización optimizada con caché local y actualizaciones instantáneas.</span>
+          <span>Sincronización optimizada con enlaces directos a WhatsApp.</span>
         </div>
       </main>
     </div>
