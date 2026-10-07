@@ -8,7 +8,7 @@ interface RegistrationModalProps {
   mode: ModalMode;
   initialTeamName?: string;
   onClose: () => void;
-  onSubmitSuccess: (data: RegistrationFormData, mode: ModalMode) => void;
+  onSubmit: (data: RegistrationFormData, mode: ModalMode) => Promise<void>;
 }
 
 export function RegistrationModal({
@@ -16,7 +16,7 @@ export function RegistrationModal({
   mode,
   initialTeamName = '',
   onClose,
-  onSubmitSuccess,
+  onSubmit,
 }: RegistrationModalProps) {
   const [formData, setFormData] = useState<RegistrationFormData>({
     teamName: '',
@@ -91,15 +91,13 @@ export function RegistrationModal({
 
     setIsLoading(true);
 
-    // Simulate 2 seconds loading
-    setTimeout(() => {
-      console.log('--- Datos de Inscripción Enviados ---');
-      console.log('Modo:', mode === 'create' ? 'Crear Nuevo Equipo' : 'Unirse al Equipo');
-      console.log('Datos:', formData);
-
+    try {
+      await onSubmit(formData, mode);
+    } catch (err) {
+      console.error('Error al enviar formulario:', err);
+    } finally {
       setIsLoading(false);
-      onSubmitSuccess(formData, mode);
-    }, 2000);
+    }
   };
 
   const handleOverlayClick = (e: MouseEvent) => {
@@ -340,7 +338,7 @@ export function RegistrationModal({
               {isLoading ? (
                 <>
                   <Loader2 className="w-5 h-5 animate-spin text-white" />
-                  <span>Procesando inscripción...</span>
+                  <span>Enviando a Google Sheets...</span>
                 </>
               ) : (
                 <span>Inscribirme</span>
