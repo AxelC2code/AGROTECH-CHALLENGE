@@ -159,12 +159,12 @@ export default function App() {
 
       const teamList: Team[] = Array.isArray(data)
         ? data.map((t, idx) => ({
-            id: t.id || String(idx + 1),
-            name: t.name || t.Grupo || 'Equipo Sin Nombre',
-            membersCount: Number(t.membersCount ?? (t.members ? t.members.length : 0)),
-            maxMembers: Number(t.maxMembers ?? 5),
-            members: Array.isArray(t.members) ? t.members : [],
-          }))
+          id: t.id || String(idx + 1),
+          name: t.name || t.Grupo || 'Equipo Sin Nombre',
+          membersCount: Number(t.membersCount ?? (t.members ? t.members.length : 0)),
+          maxMembers: Number(t.maxMembers ?? 5),
+          members: Array.isArray(t.members) ? t.members : [],
+        }))
         : [];
 
       setTeams(teamList);
@@ -201,22 +201,70 @@ export default function App() {
     };
   }, [fetchTeams, teams.length]);
 
+  // Manejadores sincronizados con el historial del navegador (Mobile Back Gesture)
   const handleOpenCreateModal = () => {
     setModalMode('create');
     setSelectedTeamName('');
     setIsModalOpen(true);
+    window.history.pushState({ modal: 'registration' }, '');
   };
 
   const handleOpenJoinModal = (teamName: string) => {
     setModalMode('join');
     setSelectedTeamName(teamName);
     setIsModalOpen(true);
+    window.history.pushState({ modal: 'registration' }, '');
   };
 
   const handleOpenMembersModal = (team: Team) => {
     setSelectedTeamNameForMembers(team.name);
     setIsMembersModalOpen(true);
+    window.history.pushState({ modal: 'members' }, '');
   };
+
+  const handleCloseRegistrationModal = (fromPopState = false) => {
+    setIsModalOpen(false);
+    if (!fromPopState && window.history.state?.modal === 'registration') {
+      window.history.back();
+    }
+  };
+
+  const handleCloseMembersModal = (fromPopState = false) => {
+    setIsMembersModalOpen(false);
+    setSelectedTeamNameForMembers(null);
+    if (!fromPopState && window.history.state?.modal === 'members') {
+      window.history.back();
+    }
+  };
+
+  // Listener para el botón "Atrás" de celulares (Android/iOS) y tecla Esc en PC
+  useEffect(() => {
+    const handlePopState = () => {
+      // Si el usuario presionó Atrás en el celular y había algún modal abierto, lo cerramos sin salir de la web
+      if (isModalOpen) {
+        setIsModalOpen(false);
+      }
+      if (isMembersModalOpen) {
+        setIsMembersModalOpen(false);
+        setSelectedTeamNameForMembers(null);
+      }
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (isModalOpen) handleCloseRegistrationModal();
+        if (isMembersModalOpen) handleCloseMembersModal();
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isModalOpen, isMembersModalOpen]);
 
   // Envío Instantáneo con Actualización Optimista
   const handleFormSubmit = async (data: RegistrationFormData, mode: ModalMode) => {
@@ -240,10 +288,10 @@ export default function App() {
           updated = prev.map((t) =>
             t.id === existing.id
               ? {
-                  ...t,
-                  membersCount: Math.min(t.maxMembers, t.membersCount + 1),
-                  members: [...(t.members || []), newMember],
-                }
+                ...t,
+                membersCount: Math.min(t.maxMembers, t.membersCount + 1),
+                members: [...(t.members || []), newMember],
+              }
               : t
           );
         } else {
@@ -279,7 +327,7 @@ export default function App() {
       showToast(`¡Te has unido exitosamente a "${data.teamName}"!`);
     }
 
-    setIsModalOpen(false);
+    handleCloseRegistrationModal();
 
     if (GOOGLE_SHEETS_URL) {
       try {
@@ -321,7 +369,7 @@ export default function App() {
         isOpen={isModalOpen}
         mode={modalMode}
         initialTeamName={selectedTeamName}
-        onClose={() => setIsModalOpen(false)}
+        onClose={() => handleCloseRegistrationModal()}
         onSubmit={handleFormSubmit}
       />
 
@@ -329,11 +377,13 @@ export default function App() {
       <TeamMembersModal
         isOpen={isMembersModalOpen}
         team={activeTeamForMembers}
-        onClose={() => {
-          setIsMembersModalOpen(false);
-          setSelectedTeamNameForMembers(null);
+        onClose={() => handleCloseMembersModal()}
+        onJoinTeam={(teamName) => {
+          handleCloseMembersModal();
+          setTimeout(() => {
+            handleOpenJoinModal(teamName);
+          }, 50);
         }}
-        onJoinTeam={handleOpenJoinModal}
       />
 
       {/* Navbar Superior Minimalista con Logo PTW */}
@@ -392,7 +442,7 @@ export default function App() {
 
       {/* Main Content */}
       <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto w-full flex flex-col gap-6">
-        
+
         {/* Banner informativo si la URL está vacía */}
         {!GOOGLE_SHEETS_URL && (
           <div className="bg-zinc-950/60 border border-zinc-800 p-4 rounded-md flex items-start sm:items-center justify-between gap-4">
@@ -418,7 +468,7 @@ export default function App() {
           <div>
             <div className="flex items-center gap-2.5">
               <h2 className="text-lg sm:text-xl font-bold tracking-tight text-white">Equipos Registrados</h2>
-              
+
               {/* Indicador de sincronización en vivo */}
               {isSyncing ? (
                 <span className="inline-flex items-center gap-1.5 text-[10px] font-mono tracking-widest uppercase font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded-md animate-pulse">
@@ -511,14 +561,13 @@ export default function App() {
                     <h3 className="text-base font-bold text-white truncate tracking-tight group-hover:text-emerald-300 transition-colors" title={team.name}>
                       {team.name}
                     </h3>
-                    
+
                     {/* Badge Tech LLENO / DISPONIBLE */}
                     <span
-                      className={`px-2 py-0.5 rounded-md text-[10px] font-mono font-bold tracking-wider uppercase border shrink-0 ${
-                        isFull
+                      className={`px-2 py-0.5 rounded-md text-[10px] font-mono font-bold tracking-wider uppercase border shrink-0 ${isFull
                           ? 'border-red-500/30 bg-red-500/10 text-red-400'
                           : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
-                      }`}
+                        }`}
                     >
                       {isFull ? 'LLENO' : 'DISPONIBLE'}
                     </span>
@@ -538,9 +587,8 @@ export default function App() {
                   {/* Barra de progreso fina tech */}
                   <div className="w-full bg-zinc-950 rounded-full h-1 overflow-hidden border border-zinc-800/80">
                     <div
-                      className={`h-full transition-all duration-500 ${
-                        isFull ? 'bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.5)]' : 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]'
-                      }`}
+                      className={`h-full transition-all duration-500 ${isFull ? 'bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.5)]' : 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]'
+                        }`}
                       style={{ width: `${Math.min(100, (team.membersCount / team.maxMembers) * 100)}%` }}
                     ></div>
                   </div>
@@ -560,11 +608,10 @@ export default function App() {
                     <button
                       disabled={isFull}
                       onClick={() => handleOpenJoinModal(team.name)}
-                      className={`w-full py-2.5 rounded-md font-bold flex items-center justify-center gap-2 transition-all text-xs tracking-tight ${
-                        isFull
+                      className={`w-full py-2.5 rounded-md font-bold flex items-center justify-center gap-2 transition-all text-xs tracking-tight ${isFull
                           ? 'bg-zinc-950/60 text-zinc-600 border border-zinc-800/60 cursor-not-allowed font-mono uppercase'
                           : 'bg-zinc-100 hover:bg-emerald-400 text-zinc-950 hover:shadow-[0_0_20px_rgba(16,185,129,0.3)] cursor-pointer active:scale-98'
-                      }`}
+                        }`}
                     >
                       {isFull ? (
                         <>
