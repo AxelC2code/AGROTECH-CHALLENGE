@@ -586,7 +586,7 @@ export default function App() {
         {/* Footer info tag */}
         <div className="flex items-center justify-center gap-2 text-xs font-mono text-zinc-600 py-6 border-t border-zinc-900 mt-6">
           <Zap className="w-3.5 h-3.5 text-emerald-500" />
-          <span>Plataforma oficial Agrotech Challenge 2026 • Inspirado en Perú Tech Week</span>
+          <span>• Agrotech Challenge 2026 •</span>
         </div>
       </main>
     </div>
