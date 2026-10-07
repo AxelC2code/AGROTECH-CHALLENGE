@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { Users, Plus, ChevronRight, Lock, Sparkles, Loader2, RefreshCw, AlertTriangle, Database, Zap, Eye } from 'lucide-react';
 import type { Team, RegistrationFormData, ModalMode } from './types';
 import { RegistrationModal } from './components/RegistrationModal';
@@ -77,7 +77,7 @@ const fallbackMockTeams: Team[] = [
 ];
 
 export default function App() {
-  // Cargar caché local de inmediato (0ms de espera visual)
+  // Cargar caché local al instante (0ms de latencia inicial)
   const [teams, setTeams] = useState<Team[]>(() => {
     try {
       const cached = localStorage.getItem(LOCAL_STORAGE_KEY);
@@ -99,8 +99,8 @@ export default function App() {
   const [modalMode, setModalMode] = useState<ModalMode>('create');
   const [selectedTeamName, setSelectedTeamName] = useState('');
 
-  // Estados del modal de ver integrantes
-  const [selectedTeamForMembers, setSelectedTeamForMembers] = useState<Team | null>(null);
+  // Estados del modal de ver integrantes (vinculado dinámicamente por nombre)
+  const [selectedTeamNameForMembers, setSelectedTeamNameForMembers] = useState<string | null>(null);
   const [isMembersModalOpen, setIsMembersModalOpen] = useState(false);
 
   // Toast state
@@ -112,7 +112,17 @@ export default function App() {
     setIsToastOpen(true);
   };
 
-  // Función para obtener los equipos con sincronización en segundo plano
+  // Obtener equipo activo para el modal en tiempo real
+  const activeTeamForMembers = useMemo(() => {
+    if (!selectedTeamNameForMembers) return null;
+    return (
+      teams.find(
+        (t) => t.name.trim().toLowerCase() === selectedTeamNameForMembers.trim().toLowerCase()
+      ) || null
+    );
+  }, [teams, selectedTeamNameForMembers]);
+
+  // Función de sincronización en segundo plano
   const fetchTeams = useCallback(async (silent = false) => {
     if (!silent && teams.length === 0) {
       setIsLoadingTeams(true);
@@ -126,13 +136,13 @@ export default function App() {
         localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(fallbackMockTeams));
         setIsLoadingTeams(false);
         setIsSyncing(false);
-      }, 300);
+      }, 200);
       return;
     }
 
     try {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 10000);
+      const timeoutId = setTimeout(() => controller.abort(), 12000);
 
       const response = await fetch(GOOGLE_SHEETS_URL, {
         method: 'GET',
@@ -149,18 +159,18 @@ export default function App() {
 
       const teamList: Team[] = Array.isArray(data)
         ? data.map((t, idx) => ({
-          id: t.id || String(idx + 1),
-          name: t.name || t.Grupo || 'Equipo Sin Nombre',
-          membersCount: Number(t.membersCount ?? (t.members ? t.members.length : 0)),
-          maxMembers: Number(t.maxMembers ?? 5),
-          members: Array.isArray(t.members) ? t.members : [],
-        }))
+            id: t.id || String(idx + 1),
+            name: t.name || t.Grupo || 'Equipo Sin Nombre',
+            membersCount: Number(t.membersCount ?? (t.members ? t.members.length : 0)),
+            maxMembers: Number(t.maxMembers ?? 5),
+            members: Array.isArray(t.members) ? t.members : [],
+          }))
         : [];
 
       setTeams(teamList);
       localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(teamList));
     } catch (err) {
-      console.error('Error al sincronizar equipos:', err);
+      console.error('Error al sincronizar equipos con Google Sheets:', err);
       if (teams.length === 0) {
         setFetchError('No se pudo conectar con Google Sheets. Revisa la URL o tu conexión.');
       }
@@ -170,9 +180,29 @@ export default function App() {
     }
   }, [teams.length]);
 
+  // Sincronización periódica y al re-enfocar la pestaña (SWR Pattern)
   useEffect(() => {
+    // Sincronización inicial
     fetchTeams(teams.length > 0);
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+    // Auto-sincronización periódica en segundo plano cada 20 segundos
+    const intervalId = setInterval(() => {
+      if (!document.hidden) {
+        fetchTeams(true);
+      }
+    }, 20000);
+
+    // Revalidar cuando el usuario vuelve a enfocar la ventana
+    const handleWindowFocus = () => {
+      fetchTeams(true);
+    };
+    window.addEventListener('focus', handleWindowFocus);
+
+    return () => {
+      clearInterval(intervalId);
+      window.removeEventListener('focus', handleWindowFocus);
+    };
+  }, [fetchTeams, teams.length]);
 
   const handleOpenCreateModal = () => {
     setModalMode('create');
@@ -187,11 +217,11 @@ export default function App() {
   };
 
   const handleOpenMembersModal = (team: Team) => {
-    setSelectedTeamForMembers(team);
+    setSelectedTeamNameForMembers(team.name);
     setIsMembersModalOpen(true);
   };
 
-  // Envío con Actualización Optimista
+  // Envío Instantáneo con Actualización Optimista
   const handleFormSubmit = async (data: RegistrationFormData, mode: ModalMode) => {
     const newMember = {
       fullName: `${data.firstName} ${data.lastName}`.trim(),
@@ -203,7 +233,7 @@ export default function App() {
       email: data.email,
     };
 
-    // Actualización optimista en React
+    // 1. Actualización optimista inmediata en memoria y caché local
     setTeams((prev) => {
       let updated: Team[];
       if (mode === 'create') {
@@ -214,10 +244,10 @@ export default function App() {
           updated = prev.map((t) =>
             t.id === existing.id
               ? {
-                ...t,
-                membersCount: Math.min(t.maxMembers, t.membersCount + 1),
-                members: [...(t.members || []), newMember],
-              }
+                  ...t,
+                  membersCount: Math.min(t.maxMembers, t.membersCount + 1),
+                  members: [...(t.members || []), newMember],
+                }
               : t
           );
         } else {
@@ -247,15 +277,17 @@ export default function App() {
       return updated;
     });
 
+    // 2. Feedback visual instantáneo
     if (mode === 'create') {
       showToast(`¡Equipo "${data.teamName}" creado e inscrito con éxito!`);
     } else {
       showToast(`¡Te has unido exitosamente a "${data.teamName}"!`);
     }
 
+    // 3. Cerrar modal de inmediato
     setIsModalOpen(false);
 
-    // Enviar a Google Sheets en segundo plano
+    // 4. Enviar a Google Sheets en segundo plano sin bloquear al usuario
     if (GOOGLE_SHEETS_URL) {
       try {
         await fetch(GOOGLE_SHEETS_URL, {
@@ -275,9 +307,8 @@ export default function App() {
           }),
         });
 
-        setTimeout(() => {
-          fetchTeams(true);
-        }, 1500);
+        // Revalidar en segundo plano inmediatamente tras confirmar el envío
+        fetchTeams(true);
       } catch (err) {
         console.error('Error enviando a Google Sheets en segundo plano:', err);
       }
@@ -305,8 +336,11 @@ export default function App() {
       {/* Modal de Miembros del Equipo */}
       <TeamMembersModal
         isOpen={isMembersModalOpen}
-        team={selectedTeamForMembers}
-        onClose={() => setIsMembersModalOpen(false)}
+        team={activeTeamForMembers}
+        onClose={() => {
+          setIsMembersModalOpen(false);
+          setSelectedTeamNameForMembers(null);
+        }}
         onJoinTeam={handleOpenJoinModal}
       />
 
@@ -323,7 +357,7 @@ export default function App() {
 
       {/* Main Content */}
       <main className="flex-1 p-4 md:p-6 lg:p-8 max-w-5xl mx-auto w-full flex flex-col gap-6">
-
+        
         {/* Banner informativo si la URL está vacía */}
         {!GOOGLE_SHEETS_URL && (
           <div className="bg-[#1a233a]/80 border border-purple-500/30 p-4 rounded-2xl flex items-start sm:items-center justify-between gap-4">
@@ -349,8 +383,8 @@ export default function App() {
           <div>
             <div className="flex items-center gap-2.5">
               <h2 className="text-xl font-bold text-white">Equipos Registrados</h2>
-
-              {/* Indicador de sincronización */}
+              
+              {/* Indicador de sincronización en vivo */}
               {isSyncing ? (
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-secondary bg-secondary/10 border border-secondary/20 px-2.5 py-0.5 rounded-full animate-pulse">
                   <RefreshCw className="w-3 h-3 animate-spin" /> Sincronizando
@@ -367,7 +401,7 @@ export default function App() {
               )}
             </div>
             <p className="text-xs text-textMuted mt-0.5">
-              Haz clic en <strong>Ver Integrantes</strong> para contactar por WhatsApp o únete a un grupo.
+              Haz clic en <strong>Ver Integrantes</strong> para chatear por WhatsApp o únete a un grupo.
             </p>
           </div>
 
@@ -380,7 +414,7 @@ export default function App() {
           </button>
         </div>
 
-        {/* Loading State Inicial */}
+        {/* Loading State Inicial (solo si no hay ningún equipo en caché) */}
         {isLoadingTeams && teams.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-20 gap-4">
             <div className="relative">
@@ -443,8 +477,9 @@ export default function App() {
                       {team.name}
                     </h3>
                     <div
-                      className={`px-2.5 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 shrink-0 ${isFull ? 'bg-red-500/20 text-red-400' : 'bg-secondary/20 text-secondary'
-                        }`}
+                      className={`px-2.5 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 shrink-0 ${
+                        isFull ? 'bg-red-500/20 text-red-400' : 'bg-secondary/20 text-secondary'
+                      }`}
                     >
                       <Users className="w-3.5 h-3.5" />
                       {team.membersCount}/{team.maxMembers}
@@ -454,8 +489,9 @@ export default function App() {
                   {/* Progress Bar */}
                   <div className="w-full bg-gray-800 rounded-full h-1.5 mt-1 z-10 overflow-hidden">
                     <div
-                      className={`h-1.5 rounded-full transition-all duration-500 ${isFull ? 'bg-red-500' : 'bg-secondary'
-                        }`}
+                      className={`h-1.5 rounded-full transition-all duration-500 ${
+                        isFull ? 'bg-red-500' : 'bg-secondary'
+                      }`}
                       style={{ width: `${Math.min(100, (team.membersCount / team.maxMembers) * 100)}%` }}
                     ></div>
                   </div>
@@ -465,7 +501,7 @@ export default function App() {
                     {/* Botón Ver Integrantes */}
                     <button
                       onClick={() => handleOpenMembersModal(team)}
-                      className="w-full py-2 px-3 rounded-xl text-xs font-semibold bg-[#222e4d]/70 hover:bg-[#2a395f] text-gray-200 hover:text-white border border-gray-700/50 hover:border-secondary/40 flex items-center justify-center gap-2 transition-all cursor-pointer"
+                      className="w-full py-2 px-3 rounded-xl text-xs font-semibold bg-[#222e4d]/70 hover:bg-[#2a395f] text-gray-200 hover:text-white border border-gray-700/50 hover:border-secondary/40 flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-98"
                     >
                       <Eye className="w-3.5 h-3.5 text-secondary" />
                       <span>Ver Integrantes ({team.membersCount})</span>
@@ -475,10 +511,11 @@ export default function App() {
                     <button
                       disabled={isFull}
                       onClick={() => handleOpenJoinModal(team.name)}
-                      className={`w-full py-2.5 rounded-xl font-medium flex items-center justify-center gap-2 transition-all text-sm ${isFull
+                      className={`w-full py-2.5 rounded-xl font-medium flex items-center justify-center gap-2 transition-all text-sm ${
+                        isFull
                           ? 'bg-gray-800/80 text-gray-500 cursor-not-allowed'
                           : 'bg-white/10 hover:bg-secondary hover:text-black text-white cursor-pointer active:scale-95'
-                        }`}
+                      }`}
                     >
                       {isFull ? (
                         <>
@@ -500,7 +537,7 @@ export default function App() {
         {/* Footer info tag */}
         <div className="flex items-center justify-center gap-2 text-xs text-textMuted/60 py-4">
           <Zap className="w-3.5 h-3.5 text-secondary" />
-          <span>Sincronización optimizada con enlaces directos a WhatsApp.</span>
+          <span>Sincronización optimizada en segundo plano con enlaces instantáneos a WhatsApp.</span>
         </div>
       </main>
     </div>
