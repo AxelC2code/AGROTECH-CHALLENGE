@@ -108,6 +108,25 @@ export default function App() {
   const [toastMessage, setToastMessage] = useState('');
   const [isToastOpen, setIsToastOpen] = useState(false);
 
+  // Pantalla de Carga Inicial (Preloader)
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [isPreloaderMounted, setIsPreloaderMounted] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsLoaded(true);
+    }, 2500);
+
+    const unmountTimer = setTimeout(() => {
+      setIsPreloaderMounted(false);
+    }, 3200); // 2500ms + 700ms de desvanecimiento suave
+
+    return () => {
+      clearTimeout(timer);
+      clearTimeout(unmountTimer);
+    };
+  }, []);
+
   const showToast = (message: string) => {
     setToastMessage(message);
     setIsToastOpen(true);
@@ -357,6 +376,32 @@ export default function App() {
 
   return (
     <div className="min-h-screen text-gray-100 flex flex-col font-sans selection:bg-green-500/30 selection:text-green-300 relative overflow-x-hidden">
+      {/* Pantalla de Carga Inicial (Preloader Inmersivo) */}
+      {isPreloaderMounted && (
+        <div
+          className={`fixed inset-0 z-50 bg-black flex flex-col items-center justify-center transition-opacity duration-700 ease-out ${
+            isLoaded ? 'opacity-0 pointer-events-none' : 'opacity-100'
+          }`}
+        >
+          {/* Resplandor ambiental de fondo */}
+          <div className="absolute w-72 h-72 rounded-full bg-green-500/10 blur-[100px] pointer-events-none"></div>
+
+          {/* Contenido Central */}
+          <div className="relative z-10 flex flex-col items-center">
+            <h2 className="font-mono text-green-400 font-bold tracking-widest text-sm sm:text-base drop-shadow-[0_0_12px_rgba(34,197,94,0.6)]">
+              [ INICIANDO SISTEMA ]
+            </h2>
+
+            {/* 3 Puntitos parpadeantes secuenciales */}
+            <div className="flex items-center gap-2 mt-4">
+              <span className="w-2 h-2 rounded-full bg-green-400 animate-dot-1 shadow-[0_0_10px_rgba(34,197,94,0.8)]"></span>
+              <span className="w-2 h-2 rounded-full bg-green-400 animate-dot-2 shadow-[0_0_10px_rgba(34,197,94,0.8)]"></span>
+              <span className="w-2 h-2 rounded-full bg-green-400 animate-dot-3 shadow-[0_0_10px_rgba(34,197,94,0.8)]"></span>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Contenedor Base del Fondo Animado (Gradient Blobs: Verde Neón & Morado Cuántico) */}
       <div className="fixed inset-0 w-full h-full z-0 overflow-hidden bg-black pointer-events-none">
         {/* Nube 1 (Verde Neón Brillante) */}
