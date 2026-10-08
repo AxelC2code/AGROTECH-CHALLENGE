@@ -5,13 +5,6 @@
 @layer base {
   body {
     @apply bg-black text-gray-100 antialiased font-sans overflow-x-hidden;
-    background-image: 
-      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(34, 197, 94, 0.15), transparent 70%),
-      radial-gradient(ellipse 60% 50% at 90% 120%, rgba(168, 85, 247, 0.12), transparent 70%),
-      linear-gradient(to right, rgba(34, 197, 94, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(168, 85, 247, 0.03) 1px, transparent 1px);
-    background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
-    background-attachment: fixed;
   }
 
   /* Custom Futuristic Cyber Scrollbar */
@@ -100,4 +93,54 @@
     animation: none !important;
     transform: none !important;
   }
+}
+
+/* Gradient Blobs Animations (Cyberpunk / Quantum Tech) */
+@keyframes blob-green-motion {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  30% {
+    transform: translate(35vw, 25vh) scale(1.25);
+  }
+  65% {
+    transform: translate(20vw, 45vh) scale(0.9);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+@keyframes blob-purple-motion {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  30% {
+    transform: translate(-35vw, -30vh) scale(1.25);
+  }
+  65% {
+    transform: translate(-15vw, -15vh) scale(0.95);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+.animate-blob-green {
+  animation: blob-green-motion 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-blob-purple {
+  animation: blob-purple-motion 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Cybernetic Mesh & Grid Texture */
+.cyber-mesh-overlay {
+  background-image: 
+    radial-gradient(rgba(34, 197, 94, 0.22) 1px, transparent 1px),
+    linear-gradient(to right, rgba(34, 197, 94, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168, 85, 247, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px, 48px 48px, 48px 48px;
 }

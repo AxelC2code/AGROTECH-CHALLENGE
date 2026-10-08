@@ -356,12 +356,17 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-gray-100 flex flex-col font-sans selection:bg-green-500/30 selection:text-green-300 relative overflow-x-hidden">
-      {/* Gradiente Radial Sutil de Fondo (Cyberpunk / Quantum Tech: Verde Oscuro + Morado Oscuro Difuminado) */}
-      <div className="fixed inset-0 pointer-events-none z-0">
-        <div className="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[700px] sm:w-[900px] h-[500px] bg-[radial-gradient(ellipse_at_center,_rgba(34,197,94,0.12),transparent_70%)] blur-[90px]"></div>
-        <div className="absolute top-[35%] right-[-10%] w-[600px] h-[600px] bg-[radial-gradient(ellipse_at_center,_rgba(168,85,247,0.10),transparent_70%)] blur-[100px]"></div>
-        <div className="absolute bottom-[-10%] left-[-10%] w-[600px] h-[600px] bg-[radial-gradient(ellipse_at_center,_rgba(34,197,94,0.08),transparent_70%)] blur-[100px]"></div>
+    <div className="min-h-screen text-gray-100 flex flex-col font-sans selection:bg-green-500/30 selection:text-green-300 relative overflow-x-hidden">
+      {/* Contenedor Base del Fondo Animado (Gradient Blobs: Verde Neón & Morado Cuántico) */}
+      <div className="fixed inset-0 w-full h-full z-0 overflow-hidden bg-black pointer-events-none">
+        {/* Nube 1 (Verde Neón Brillante) */}
+        <div className="absolute -top-16 -left-16 w-[520px] h-[520px] sm:w-[700px] sm:h-[700px] rounded-full bg-green-500/35 blur-[95px] sm:blur-[120px] animate-blob-green"></div>
+
+        {/* Nube 2 (Morada Eléctrica Brillante) */}
+        <div className="absolute -bottom-16 -right-16 w-[520px] h-[520px] sm:w-[700px] sm:h-[700px] rounded-full bg-purple-600/40 blur-[95px] sm:blur-[120px] animate-blob-purple"></div>
+
+        {/* Capa de Malla y Cuadrícula Cibernética Semitransparente */}
+        <div className="absolute inset-0 w-full h-full cyber-mesh-overlay opacity-60"></div>
       </div>
 
       {/* Toast Notification */}
