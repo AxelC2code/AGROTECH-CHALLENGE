@@ -75,3 +75,29 @@
   width: 12px;
   height: 12px;
 }
+
+/* Ticker/Marquee animation for mobile navbar text */
+@keyframes cyber-ticker {
+  0%, 20% {
+    transform: translateX(0%);
+  }
+  50%, 70% {
+    transform: translateX(-45%);
+  }
+  95%, 100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-cyber-ticker {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: cyber-ticker 6s ease-in-out infinite;
+}
+
+@media (min-width: 640px) {
+  .animate-cyber-ticker {
+    animation: none !important;
+    transform: none !important;
+  }
+}

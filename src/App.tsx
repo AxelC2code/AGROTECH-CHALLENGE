@@ -408,10 +408,12 @@ export default function App() {
 
             <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
               <span className="h-3.5 sm:h-4 w-[1px] bg-green-500/30 shrink-0"></span>
-              <span className="text-[9px] xs:text-[10px] sm:text-[11px] font-mono tracking-wider sm:tracking-widest uppercase text-green-400/90 flex items-center gap-1 sm:gap-1.5 truncate">
-                <Shield className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-green-400 shrink-0" />
-                <span className="truncate">PERU TECH WEEK // 2026</span>
-              </span>
+              <div className="overflow-hidden whitespace-nowrap max-w-[110px] xs:max-w-[160px] sm:max-w-none">
+                <span className="text-[9px] xs:text-[10px] sm:text-[11px] font-mono tracking-wider sm:tracking-widest uppercase text-green-400/90 flex items-center gap-1 sm:gap-1.5 animate-cyber-ticker">
+                  <Shield className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-green-400 shrink-0" />
+                  <span>PERU TECH WEEK // 2026</span>
+                </span>
+              </div>
             </div>
           </div>
 
@@ -442,7 +444,7 @@ export default function App() {
           </h1>
 
           <p className="text-green-50/70 text-sm sm:text-base mt-3 max-w-xl font-normal leading-relaxed">
-            Plataforma central de conformación de escuadrones, auditoría de vacantes y enlace directo vía protocolo WhatsApp.
+            Plataforma de conformación de escuadrones, auditoría de vacantes y enlace directo por WhatsApp.
           </p>
 
           <div className="mt-4 flex items-center gap-3">
