@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { Users, Plus, ChevronRight, Lock, RefreshCw, AlertTriangle, Database, Zap, Eye, Terminal, Shield, Cpu, Activity, Clock } from 'lucide-react';
 import type { Team, RegistrationFormData, ModalMode } from './types';
 import { RegistrationModal } from './components/RegistrationModal';
@@ -115,14 +115,49 @@ export default function App() {
   // Seguimiento de Scroll Interactivo
   const [scrollY, setScrollY] = useState(0);
 
+  // Detección de Entrada en Viewport para Escuadrones (Fade In Up & Stagger)
+  const squadsRef = useRef<HTMLElement | null>(null);
+  const [isSquadsVisible, setIsSquadsVisible] = useState(false);
+
   useEffect(() => {
     const handleScroll = () => {
-      setScrollY(window.scrollY);
+      const currentScroll = window.scrollY;
+      setScrollY(currentScroll);
+      // Gatillo adicional por scroll para garantizar visibilidad al bajar
+      if (currentScroll > 60) {
+        setIsSquadsVisible(true);
+      }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (!isLoaded) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsSquadsVisible(true);
+        }
+      },
+      {
+        threshold: 0.05,
+        rootMargin: '0px 0px -30px 0px',
+      }
+    );
+
+    const currentElem = squadsRef.current;
+    if (currentElem) {
+      observer.observe(currentElem);
+    }
+
+    return () => {
+      if (currentElem) observer.unobserve(currentElem);
+      observer.disconnect();
+    };
+  }, [isLoaded]);
 
   // Reloj / Cuenta Regresiva de la Hackathon (Finaliza: 16 de Octubre a las 5:00 PM)
   const calculateTimeLeft = useCallback(() => {
@@ -416,13 +451,12 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen text-gray-100 flex flex-col font-sans selection:bg-green-500/30 selection:text-green-300 relative overflow-x-hidden">
+    <div className="min-h-screen text-gray-100 flex flex-col font-sans selection:bg-green-500/30 selection:text-green-300 relative">
       {/* Pantalla de Carga Inicial (Preloader Inmersivo) */}
       {isPreloaderMounted && (
         <div
-          className={`fixed inset-0 z-50 bg-black flex flex-col items-center justify-center transition-opacity duration-700 ease-out ${
-            isLoaded ? 'opacity-0 pointer-events-none' : 'opacity-100'
-          }`}
+          className={`fixed inset-0 z-50 bg-black flex flex-col items-center justify-center transition-opacity duration-700 ease-out ${isLoaded ? 'opacity-0 pointer-events-none' : 'opacity-100'
+            }`}
         >
           {/* Resplandor ambiental de fondo */}
           <div className="absolute w-72 h-72 rounded-full bg-green-500/10 blur-[100px] pointer-events-none"></div>
@@ -519,33 +553,38 @@ export default function App() {
         </div>
       </nav>
 
-      {/* Título Principal Interactivo (Sticky Header al hacer Scroll) */}
+      {/* Barra Sticky Header Flotante al hacer Scroll (> 80px) */}
       <div
-        className={`w-full transition-all duration-500 flex items-center justify-center ${
-          scrollY > 100
-            ? 'sticky top-0 z-40 bg-black/80 backdrop-blur-md border-b border-green-500/30 py-3 px-4 shadow-[0_4px_25px_rgba(0,0,0,0.85)]'
-            : 'relative z-10 pt-10 pb-2 px-4 bg-transparent border-b border-transparent'
-        }`}
+        className={`fixed top-0 left-0 right-0 z-40 bg-black/90 backdrop-blur-md border-b border-green-500/30 py-2.5 px-4 shadow-[0_4px_30px_rgba(0,0,0,0.9)] transition-all duration-300 ${scrollY > 80
+            ? 'opacity-100 translate-y-0 pointer-events-auto'
+            : 'opacity-0 -translate-y-full pointer-events-none'
+          }`}
       >
-        <div className="flex items-center gap-3">
-          <h1
-            className={`font-black tracking-wider uppercase font-sans text-gray-100 transition-all duration-500 text-center ${
-              scrollY > 100
-                ? 'text-xl sm:text-2xl md:text-3xl'
-                : 'text-3xl sm:text-5xl md:text-6xl leading-[1.1]'
-            }`}
+        <div className="max-w-6xl mx-auto w-full flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <h2 className="text-base sm:text-lg font-black tracking-wider uppercase font-sans text-gray-100">
+              Agrotech <span className="text-green-400">Challenge</span>
+            </h2>
+          </div>
+
+          <button
+            onClick={handleOpenCreateModal}
+            className="bg-transparent border border-green-500 text-green-400 font-bold px-3 py-1 rounded text-xs font-mono tracking-wider uppercase flex items-center gap-1 shadow-[0_0_10px_rgba(34,197,94,0.2)] hover:bg-gradient-to-r hover:from-green-500 hover:to-purple-600 hover:text-white transition-all cursor-pointer"
           >
-            Agrotech{' '}
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-green-400 via-emerald-300 to-purple-400">
-              Challenge
-            </span>
-          </h1>
-          {scrollY > 100 && (
-            <span className="hidden sm:inline-flex text-[9px] font-mono tracking-widest uppercase px-2 py-0.5 rounded border border-green-500/40 bg-green-500/10 text-green-400 shadow-[0_0_10px_rgba(34,197,94,0.3)]">
-              LIVE
-            </span>
-          )}
+            <Plus className="w-3.5 h-3.5" />
+            <span>Crear Equipo</span>
+          </button>
         </div>
+      </div>
+
+      {/* Título Principal en el Hero */}
+      <div className="relative z-10 pt-10 pb-2 px-4 flex items-center justify-center">
+        <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-wider uppercase font-sans text-gray-100 leading-[1.1] text-center">
+          Agrotech{' '}
+          <span className="bg-clip-text text-transparent bg-gradient-to-r from-green-400 via-emerald-300 to-purple-400">
+            Challenge
+          </span>
+        </h1>
       </div>
 
       {/* Hero Section complementaria con Reloj de la Hackathon y Fade Out dinámico */}
@@ -564,11 +603,10 @@ export default function App() {
 
           {/* Reloj / Cuenta Regresiva de la Hackathon (Fade Out dinámico en Scroll) */}
           <div
-            className={`mt-6 w-full max-w-md transition-all duration-500 ${
-              scrollY > 160
-                ? 'opacity-0 -translate-y-5 pointer-events-none scale-95'
+            className={`mt-6 w-full max-w-md transition-all duration-500 ${scrollY > 80
+                ? 'opacity-0 -translate-y-6 pointer-events-none scale-95'
                 : 'opacity-100 translate-y-0 scale-100'
-            }`}
+              }`}
           >
             <div className="p-3.5 rounded-xl bg-black/60 border border-green-500/30 backdrop-blur-md cyber-card shadow-[0_0_20px_rgba(34,197,94,0.15)]">
               <div className="flex items-center justify-between text-[10px] font-mono text-zinc-400 uppercase tracking-widest border-b border-green-500/20 pb-2 mb-3">
@@ -615,8 +653,14 @@ export default function App() {
         </div>
       </section>
 
-      {/* Main Content */}
-      <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto w-full flex flex-col gap-6 relative z-10">
+      {/* Main Content (Sección de Escuadrones con Animación Fade In Up) */}
+      <main
+        ref={squadsRef}
+        className={`flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto w-full flex flex-col gap-6 relative z-10 transition-all duration-[800ms] ease-out ${isSquadsVisible
+            ? 'opacity-100 translate-y-0'
+            : 'opacity-0 translate-y-10'
+          }`}
+      >
 
         {/* Banner si Google Sheets no está configurado */}
         {!GOOGLE_SHEETS_URL && (
@@ -728,15 +772,21 @@ export default function App() {
             </button>
           </div>
         ) : (
-          /* Team Grid - Glassmorphism Futurista con Hover Glow Morado */
+          /* Team Grid - Glassmorphism Futurista con Entrada en Cascada (Stagger Effect) */
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {teams.map((team) => {
+            {teams.map((team, index) => {
               const isFull = team.membersCount >= team.maxMembers;
 
               return (
                 <div
                   key={team.id}
-                  className="bg-black/60 backdrop-blur-md border border-green-500/30 rounded-xl p-5 hover:border-purple-500 hover:shadow-[0_0_20px_rgba(168,85,247,0.45)] transition-all duration-300 flex flex-col gap-4 relative group cyber-card"
+                  style={{
+                    transitionDelay: isSquadsVisible ? `${Math.min(index * 90, 600)}ms` : '0ms',
+                  }}
+                  className={`bg-black/60 backdrop-blur-md border border-green-500/30 rounded-xl p-5 hover:border-purple-500 hover:shadow-[0_0_20px_rgba(168,85,247,0.45)] transition-all duration-700 ease-out flex flex-col gap-4 relative group cyber-card ${isSquadsVisible
+                      ? 'opacity-100 translate-y-0 scale-100'
+                      : 'opacity-0 translate-y-8 scale-[0.98]'
+                    }`}
                 >
                   {/* Esquinas decorativas de ciberseguridad */}
                   <div className="absolute top-0 left-0 w-2.5 h-2.5 border-t-2 border-l-2 border-green-400 group-hover:border-purple-400 transition-colors"></div>
