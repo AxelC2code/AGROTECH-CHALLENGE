@@ -397,31 +397,31 @@ export default function App() {
       <nav className="border-b border-green-500/20 bg-black/80 backdrop-blur-xl sticky top-0 z-30">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between relative">
           {/* Logo Agrotech Challenge con acento Cyber */}
-          <div className="flex items-center gap-3">
-            <div className="bg-white/95 px-3 py-1 rounded shadow-[0_0_15px_rgba(34,197,94,0.25)] border border-green-500/40 flex items-center justify-center transition-all hover:border-purple-500">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <div className="bg-white/95 px-2.5 py-1 sm:px-3 rounded shadow-[0_0_15px_rgba(34,197,94,0.25)] border border-green-500/40 flex items-center justify-center transition-all hover:border-purple-500 shrink-0">
               <img
                 src="/PERU TECH WEEK.png"
                 alt="Agrotech Challenge Logo"
-                className="h-7 sm:h-8 w-auto object-contain"
+                className="h-6 sm:h-8 w-auto object-contain"
               />
             </div>
 
-            <div className="hidden sm:flex items-center gap-2">
-              <span className="h-4 w-[1px] bg-green-500/30"></span>
-              <span className="text-[11px] font-mono tracking-widest uppercase text-green-400/90 flex items-center gap-1.5">
-                <Shield className="w-3 h-3 text-green-400" />
-                PERU TECH WEEK // 2026
+            <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+              <span className="h-3.5 sm:h-4 w-[1px] bg-green-500/30 shrink-0"></span>
+              <span className="text-[9px] xs:text-[10px] sm:text-[11px] font-mono tracking-wider sm:tracking-widest uppercase text-green-400/90 flex items-center gap-1 sm:gap-1.5 truncate">
+                <Shield className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-green-400 shrink-0" />
+                <span className="truncate">PERU TECH WEEK // 2026</span>
               </span>
             </div>
           </div>
 
-          {/* Botón Principal Navbar: Borde verde sólido, texto verde, hover verde a morado */}
+          {/* Botón Principal Navbar */}
           <button
             onClick={handleOpenCreateModal}
-            className="bg-transparent border-2 border-green-500 text-green-400 font-bold px-3.5 py-1.5 sm:px-4 sm:py-2 rounded text-xs sm:text-sm font-mono tracking-wider uppercase flex items-center gap-1.5 shadow-[0_0_15px_rgba(34,197,94,0.25)] hover:bg-gradient-to-r hover:from-green-500 hover:to-purple-600 hover:text-white hover:border-transparent hover:shadow-[0_0_20px_rgba(168,85,247,0.5)] active:scale-95 transition-all duration-300 cursor-pointer"
+            className="bg-transparent border-2 border-green-500 text-green-400 font-bold px-2.5 py-1 sm:px-4 sm:py-2 rounded text-[11px] sm:text-sm font-mono tracking-wider uppercase flex items-center gap-1 sm:gap-1.5 shadow-[0_0_15px_rgba(34,197,94,0.25)] hover:bg-gradient-to-r hover:from-green-500 hover:to-purple-600 hover:text-white hover:border-transparent hover:shadow-[0_0_20px_rgba(168,85,247,0.5)] active:scale-95 transition-all duration-300 cursor-pointer shrink-0 ml-2"
           >
-            <Plus className="w-4 h-4" />
-            <span>Crear Equipo</span>
+            <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            <span className="whitespace-nowrap">Crear Equipo</span>
           </button>
         </div>
       </nav>
