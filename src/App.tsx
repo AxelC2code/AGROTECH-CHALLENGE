@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
-import { Users, Plus, ChevronRight, Lock, RefreshCw, AlertTriangle, Database, Zap, Eye, Terminal, Shield, Cpu, Activity, Clock } from 'lucide-react';
+import { Users, Plus, ChevronRight, Lock, RefreshCw, AlertTriangle, Database, Zap, Eye, Shield, Cpu, Activity, Clock } from 'lucide-react';
 import type { Team, RegistrationFormData, ModalMode } from './types';
 import { RegistrationModal } from './components/RegistrationModal';
 import { TeamMembersModal } from './components/TeamMembersModal';
@@ -520,8 +520,8 @@ export default function App() {
       />
 
       {/* Navbar Superior Cyberpunk / Quantum Tech */}
-      <nav className="border-b border-green-500/20 bg-black/80 backdrop-blur-xl relative z-30">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between relative">
+      <nav className="border-b border-green-500/20 bg-black/80 backdrop-blur-xl relative z-30 w-full">
+        <div className="max-w-screen-2xl mx-auto px-4 md:px-8 lg:px-12 h-16 flex items-center justify-between w-full relative">
           {/* Logo Agrotech Challenge con acento Cyber */}
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <div className="bg-white/95 px-2.5 py-1 sm:px-3 rounded shadow-[0_0_15px_rgba(34,197,94,0.25)] border border-green-500/40 flex items-center justify-center transition-all hover:border-purple-500 shrink-0">
@@ -556,12 +556,12 @@ export default function App() {
 
       {/* Barra Sticky Header Flotante al hacer Scroll (> 80px) */}
       <div
-        className={`fixed top-0 left-0 right-0 z-40 bg-black/90 backdrop-blur-md border-b border-green-500/30 py-2.5 px-4 shadow-[0_4px_30px_rgba(0,0,0,0.9)] transition-all duration-300 ${scrollY > 80
+        className={`fixed top-0 left-0 right-0 z-40 bg-black/90 backdrop-blur-md border-b border-green-500/30 py-2.5 shadow-[0_4px_30px_rgba(0,0,0,0.9)] transition-all duration-300 w-full ${scrollY > 80
           ? 'opacity-100 translate-y-0 pointer-events-auto'
           : 'opacity-0 -translate-y-full pointer-events-none'
           }`}
       >
-        <div className="max-w-6xl mx-auto w-full flex items-center justify-between">
+        <div className="max-w-screen-2xl mx-auto px-4 md:px-8 lg:px-12 w-full flex items-center justify-between">
           <div className="flex items-center gap-2">
             <h2 className="text-base sm:text-lg font-black tracking-wider uppercase font-sans text-gray-100">
               Agrotech <span className="text-green-400">Challenge</span>
@@ -660,7 +660,7 @@ export default function App() {
       {/* Main Content (Sección de Escuadrones con Animación Fade In Up) */}
       <main
         ref={squadsRef}
-        className={`flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto w-full flex flex-col gap-6 relative z-10 transition-all duration-[800ms] ease-out ${isSquadsVisible
+        className={`flex-1 px-4 md:px-8 lg:px-12 py-6 sm:py-8 max-w-screen-2xl mx-auto w-full flex flex-col gap-6 relative z-10 transition-all duration-[800ms] ease-out ${isSquadsVisible
           ? 'opacity-100 translate-y-0'
           : 'opacity-0 translate-y-10'
           }`}
@@ -668,7 +668,7 @@ export default function App() {
 
         {/* Banner si Google Sheets no está configurado */}
         {!GOOGLE_SHEETS_URL && (
-          <div className="bg-black/80 border border-green-500/30 p-4 rounded-lg flex items-start sm:items-center justify-between gap-4 backdrop-blur-md shadow-[0_0_15px_rgba(34,197,94,0.15)]">
+          <div className="bg-black/80 border border-green-500/30 p-4 rounded-lg flex items-start sm:items-center justify-between gap-4 backdrop-blur-md shadow-[0_0_15px_rgba(34,197,94,0.15)] w-full">
             <div className="flex items-center gap-3">
               <div className="p-2 rounded bg-green-500/10 text-green-400 shrink-0 border border-green-500/30">
                 <Database className="w-4 h-4" />
@@ -686,13 +686,13 @@ export default function App() {
           </div>
         )}
 
-        {/* Action Bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-green-500/20">
+        {/* Action Bar (Header de la sección distribuido de extremo a extremo) */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-green-500/20 w-full">
           <div>
             <div className="flex items-center gap-2.5">
-              <h2 className="text-lg sm:text-xl font-black tracking-wider uppercase font-sans text-gray-100 flex items-center gap-2">
-                <Terminal className="w-4 h-4 text-green-400" />
-                Escuadrones Registrados
+              <h2 className="text-lg sm:text-xl md:text-2xl font-black tracking-wider uppercase font-sans text-gray-100 flex items-center gap-2">
+                <span className="text-green-400 font-mono font-bold select-none">&gt;_</span>
+                ESCUADRONES REGISTRADOS
               </h2>
 
               {/* Indicador de sincronización en vivo */}
@@ -716,7 +716,7 @@ export default function App() {
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={handleOpenCreateModal}
               className="bg-transparent border-2 border-green-500 text-green-400 font-bold font-mono py-2 px-4 rounded flex items-center justify-center gap-2 transition-all duration-300 shadow-[0_0_15px_rgba(34,197,94,0.25)] hover:bg-gradient-to-r hover:from-green-500 hover:to-purple-600 hover:text-white hover:border-transparent hover:shadow-[0_0_20px_rgba(168,85,247,0.5)] active:scale-95 shrink-0 cursor-pointer text-xs sm:text-sm tracking-wider uppercase"
@@ -750,7 +750,7 @@ export default function App() {
               onClick={() => fetchTeams(false)}
               className="px-3.5 py-1.5 rounded bg-transparent hover:bg-red-500/20 text-red-400 text-xs font-mono uppercase tracking-wider transition-all flex items-center gap-1.5 border border-red-500/50 cursor-pointer"
             >
-              <RefreshCw className="w-3 h-3" /> REINTENTAR_ENLACE
+              <RefreshCw className="w-3.5 h-3.5" /> REINTENTAR_ENLACE
             </button>
           </div>
         ) : teams.length === 0 ? (
@@ -776,8 +776,8 @@ export default function App() {
             </button>
           </div>
         ) : (
-          /* Team Grid - Glassmorphism Futurista con Entrada en Cascada (Stagger Effect) */
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          /* Team Grid Responsivo - 1 col en móvil, 2 en tablet, 3 en desktop, 4 en desktop grande (XL) */
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 w-full">
             {teams.map((team, index) => {
               const isFull = team.membersCount >= team.maxMembers;
 

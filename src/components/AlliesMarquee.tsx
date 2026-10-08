@@ -54,7 +54,7 @@ export function AlliesMarquee() {
       <div className="flex justify-center mb-3 sm:mb-4 px-4">
         <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded border border-purple-500/40 bg-purple-500/10 text-purple-300 text-[10px] sm:text-xs font-mono uppercase tracking-[0.2em] font-bold shadow-[0_0_15px_rgba(168,85,247,0.25)]">
           <span className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse"></span>
-          <span>// ALIADOS ESTRATÉGICOS // NETWORK</span>
+          <span>// ALIADOS ESTRATÉGICOS //</span>
           <span className="w-1.5 h-1.5 rounded-full bg-green-400"></span>
         </div>
       </div>
