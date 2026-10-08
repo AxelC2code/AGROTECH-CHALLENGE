@@ -668,21 +668,21 @@ export default function App() {
         )}
 
         {/* Footer info tag */}
-        <div className="flex items-center justify-center gap-2 text-xs font-mono text-zinc-500 py-6 border-t border-green-500/20 mt-6">
-          <Zap className="w-3.5 h-3.5 text-green-400 animate-pulse" />
-          <span className="tracking-widest">
+        <footer className="w-full flex flex-row items-center justify-center gap-2 text-[10px] sm:text-xs font-mono text-zinc-500 py-6 border-t border-green-500/20 mt-6 text-center flex-wrap px-4">
+          <Zap className="w-3.5 h-3.5 text-green-400 animate-pulse shrink-0" />
+          <span className="tracking-wider sm:tracking-widest leading-relaxed">
             // AGROTECH CHALLENGE 2026 • BY{' '}
             <a
               href="https://github.com/AxelC2code"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-green-400 hover:text-purple-400 transition-colors underline underline-offset-4 decoration-green-500/50 hover:decoration-purple-400"
+              className="text-green-400 hover:text-purple-400 transition-colors underline underline-offset-4 decoration-green-500/50 hover:decoration-purple-400 font-bold inline-block"
             >
               AxelC2code
             </a>{' '}
             //
           </span>
-        </div>
+        </footer>
       </main>
     </div>
   );
