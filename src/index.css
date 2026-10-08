@@ -170,3 +170,20 @@
   animation: cyber-dot-blink 1.2s infinite ease-in-out;
   animation-delay: 0.4s;
 }
+
+/* Infinite Marquee Animation (Uninterrupted & Smooth) */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-infinite {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+  will-change: transform;
+}

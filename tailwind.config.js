@@ -28,6 +28,15 @@ export default {
         'neon-purple': '0 0 20px rgba(168, 85, 247, 0.45)',
         'cyber-glow': '0 0 25px rgba(168, 85, 247, 0.35), 0 0 10px rgba(34, 197, 94, 0.2)',
       },
+      keyframes: {
+        marquee: {
+          '0%': { transform: 'translateX(0%)' },
+          '100%': { transform: 'translateX(-50%)' },
+        },
+      },
+      animation: {
+        marquee: 'marquee 30s linear infinite',
+      },
     },
   },
   plugins: [],

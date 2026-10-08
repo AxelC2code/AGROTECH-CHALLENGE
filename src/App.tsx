@@ -5,6 +5,7 @@ import { RegistrationModal } from './components/RegistrationModal';
 import { TeamMembersModal } from './components/TeamMembersModal';
 import { Toast } from './components/Toast';
 import { CyberBarcode } from './components/CyberBarcode';
+import { AlliesMarquee } from './components/AlliesMarquee';
 
 // =========================================================================
 // CONFIGURACIÓN DE GOOGLE SHEETS
@@ -556,8 +557,8 @@ export default function App() {
       {/* Barra Sticky Header Flotante al hacer Scroll (> 80px) */}
       <div
         className={`fixed top-0 left-0 right-0 z-40 bg-black/90 backdrop-blur-md border-b border-green-500/30 py-2.5 px-4 shadow-[0_4px_30px_rgba(0,0,0,0.9)] transition-all duration-300 ${scrollY > 80
-            ? 'opacity-100 translate-y-0 pointer-events-auto'
-            : 'opacity-0 -translate-y-full pointer-events-none'
+          ? 'opacity-100 translate-y-0 pointer-events-auto'
+          : 'opacity-0 -translate-y-full pointer-events-none'
           }`}
       >
         <div className="max-w-6xl mx-auto w-full flex items-center justify-between">
@@ -604,8 +605,8 @@ export default function App() {
           {/* Reloj / Cuenta Regresiva de la Hackathon (Fade Out dinámico en Scroll) */}
           <div
             className={`mt-6 w-full max-w-md transition-all duration-500 ${scrollY > 80
-                ? 'opacity-0 -translate-y-6 pointer-events-none scale-95'
-                : 'opacity-100 translate-y-0 scale-100'
+              ? 'opacity-0 -translate-y-6 pointer-events-none scale-95'
+              : 'opacity-100 translate-y-0 scale-100'
               }`}
           >
             <div className="p-3.5 rounded-xl bg-black/60 border border-green-500/30 backdrop-blur-md cyber-card shadow-[0_0_20px_rgba(34,197,94,0.15)]">
@@ -653,12 +654,15 @@ export default function App() {
         </div>
       </section>
 
+      {/* Infinite Marquee de Aliados Estratégicos */}
+      <AlliesMarquee />
+
       {/* Main Content (Sección de Escuadrones con Animación Fade In Up) */}
       <main
         ref={squadsRef}
         className={`flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto w-full flex flex-col gap-6 relative z-10 transition-all duration-[800ms] ease-out ${isSquadsVisible
-            ? 'opacity-100 translate-y-0'
-            : 'opacity-0 translate-y-10'
+          ? 'opacity-100 translate-y-0'
+          : 'opacity-0 translate-y-10'
           }`}
       >
 
@@ -784,8 +788,8 @@ export default function App() {
                     transitionDelay: isSquadsVisible ? `${Math.min(index * 90, 600)}ms` : '0ms',
                   }}
                   className={`bg-black/60 backdrop-blur-md border border-green-500/30 rounded-xl p-5 hover:border-purple-500 hover:shadow-[0_0_20px_rgba(168,85,247,0.45)] transition-all duration-700 ease-out flex flex-col gap-4 relative group cyber-card ${isSquadsVisible
-                      ? 'opacity-100 translate-y-0 scale-100'
-                      : 'opacity-0 translate-y-8 scale-[0.98]'
+                    ? 'opacity-100 translate-y-0 scale-100'
+                    : 'opacity-0 translate-y-8 scale-[0.98]'
                     }`}
                 >
                   {/* Esquinas decorativas de ciberseguridad */}
