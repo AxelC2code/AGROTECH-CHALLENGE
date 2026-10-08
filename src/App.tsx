@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
-import { Users, Plus, ChevronRight, Lock, RefreshCw, AlertTriangle, Database, Zap, Eye, Terminal, Shield, Cpu, Activity } from 'lucide-react';
+import { Users, Plus, ChevronRight, Lock, RefreshCw, AlertTriangle, Database, Zap, Eye, Terminal, Shield, Cpu, Activity, Clock } from 'lucide-react';
 import type { Team, RegistrationFormData, ModalMode } from './types';
 import { RegistrationModal } from './components/RegistrationModal';
 import { TeamMembersModal } from './components/TeamMembersModal';
@@ -111,6 +111,47 @@ export default function App() {
   // Pantalla de Carga Inicial (Preloader)
   const [isLoaded, setIsLoaded] = useState(false);
   const [isPreloaderMounted, setIsPreloaderMounted] = useState(true);
+
+  // Seguimiento de Scroll Interactivo
+  const [scrollY, setScrollY] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrollY(window.scrollY);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Reloj / Cuenta Regresiva de la Hackathon (Finaliza: 16 de Octubre a las 5:00 PM)
+  const calculateTimeLeft = useCallback(() => {
+    // 16 de octubre de 2026 a las 17:00:00 (5:00 PM)
+    const targetDate = new Date(2026, 9, 16, 17, 0, 0).getTime();
+    const now = new Date().getTime();
+    const difference = targetDate - now;
+
+    if (difference <= 0) {
+      return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+    }
+
+    return {
+      days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+      hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+      minutes: Math.floor((difference / 1000 / 60) % 60),
+      seconds: Math.floor((difference / 1000) % 60),
+    };
+  }, []);
+
+  const [timeLeft, setTimeLeft] = useState(calculateTimeLeft);
+
+  useEffect(() => {
+    const countdownTimer = setInterval(() => {
+      setTimeLeft(calculateTimeLeft());
+    }, 1000);
+
+    return () => clearInterval(countdownTimer);
+  }, [calculateTimeLeft]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -444,7 +485,7 @@ export default function App() {
       />
 
       {/* Navbar Superior Cyberpunk / Quantum Tech */}
-      <nav className="border-b border-green-500/20 bg-black/80 backdrop-blur-xl sticky top-0 z-30">
+      <nav className="border-b border-green-500/20 bg-black/80 backdrop-blur-xl relative z-30">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between relative">
           {/* Logo Agrotech Challenge con acento Cyber */}
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -478,8 +519,37 @@ export default function App() {
         </div>
       </nav>
 
-      {/* Hero Section con Glow Cyberpunk y Tipografía Futurista */}
-      <section className="relative pt-12 pb-8 px-4 text-center overflow-hidden z-10">
+      {/* Título Principal Interactivo (Sticky Header al hacer Scroll) */}
+      <div
+        className={`w-full transition-all duration-500 flex items-center justify-center ${
+          scrollY > 100
+            ? 'sticky top-0 z-40 bg-black/80 backdrop-blur-md border-b border-green-500/30 py-3 px-4 shadow-[0_4px_25px_rgba(0,0,0,0.85)]'
+            : 'relative z-10 pt-10 pb-2 px-4 bg-transparent border-b border-transparent'
+        }`}
+      >
+        <div className="flex items-center gap-3">
+          <h1
+            className={`font-black tracking-wider uppercase font-sans text-gray-100 transition-all duration-500 text-center ${
+              scrollY > 100
+                ? 'text-xl sm:text-2xl md:text-3xl'
+                : 'text-3xl sm:text-5xl md:text-6xl leading-[1.1]'
+            }`}
+          >
+            Agrotech{' '}
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-green-400 via-emerald-300 to-purple-400">
+              Challenge
+            </span>
+          </h1>
+          {scrollY > 100 && (
+            <span className="hidden sm:inline-flex text-[9px] font-mono tracking-widest uppercase px-2 py-0.5 rounded border border-green-500/40 bg-green-500/10 text-green-400 shadow-[0_0_10px_rgba(34,197,94,0.3)]">
+              LIVE
+            </span>
+          )}
+        </div>
+      </div>
+
+      {/* Hero Section complementaria con Reloj de la Hackathon y Fade Out dinámico */}
+      <section className="relative pb-8 px-4 text-center overflow-hidden z-10">
         <div className="max-w-3xl mx-auto relative z-10 flex flex-col items-center">
           {/* Badge estilo Ciberseguridad / Quantum */}
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded border border-green-500/40 bg-green-500/10 text-green-400 text-[10px] font-mono uppercase tracking-widest font-semibold mb-4 shadow-[0_0_15px_rgba(34,197,94,0.2)]">
@@ -488,16 +558,58 @@ export default function App() {
             <span>SISTEMA DE ACCESO ACTIVO • FORMA TU EQUIPO</span>
           </div>
 
-          {/* Título Principal H1 Grande, Ancho y Geométrico */}
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-wider uppercase font-sans text-gray-100 leading-[1.1]">
-            Agrotech <span className="bg-clip-text text-transparent bg-gradient-to-r from-green-400 via-emerald-300 to-purple-400">Challenge</span>
-          </h1>
-
-          <p className="text-green-50/70 text-sm sm:text-base mt-3 max-w-xl font-normal leading-relaxed">
+          <p className="text-green-50/70 text-sm sm:text-base max-w-xl font-normal leading-relaxed">
             Plataforma de conformación de escuadrones, auditoría de vacantes y enlace directo por WhatsApp.
           </p>
 
-          <div className="mt-4 flex items-center gap-3">
+          {/* Reloj / Cuenta Regresiva de la Hackathon (Fade Out dinámico en Scroll) */}
+          <div
+            className={`mt-6 w-full max-w-md transition-all duration-500 ${
+              scrollY > 160
+                ? 'opacity-0 -translate-y-5 pointer-events-none scale-95'
+                : 'opacity-100 translate-y-0 scale-100'
+            }`}
+          >
+            <div className="p-3.5 rounded-xl bg-black/60 border border-green-500/30 backdrop-blur-md cyber-card shadow-[0_0_20px_rgba(34,197,94,0.15)]">
+              <div className="flex items-center justify-between text-[10px] font-mono text-zinc-400 uppercase tracking-widest border-b border-green-500/20 pb-2 mb-3">
+                <span className="flex items-center gap-1.5 text-green-400 font-bold">
+                  <Clock className="w-3 h-3 text-purple-400 animate-pulse" />
+                  // INICIO_DE_HACKATHON
+                </span>
+                <span className="text-purple-400 font-bold">[16 OCT • 5:00 PM]</span>
+              </div>
+
+              {/* Contadores Digitales en Tiempo Real */}
+              <div className="grid grid-cols-4 gap-2 text-center font-mono">
+                <div className="bg-zinc-950/80 border border-green-500/20 rounded-lg p-2">
+                  <span className="block text-xl sm:text-2xl font-black text-green-400 drop-shadow-[0_0_8px_rgba(34,197,94,0.6)]">
+                    {String(timeLeft.days).padStart(2, '0')}
+                  </span>
+                  <span className="text-[9px] uppercase text-zinc-500 tracking-wider">DÍAS</span>
+                </div>
+                <div className="bg-zinc-950/80 border border-green-500/20 rounded-lg p-2">
+                  <span className="block text-xl sm:text-2xl font-black text-gray-100">
+                    {String(timeLeft.hours).padStart(2, '0')}
+                  </span>
+                  <span className="text-[9px] uppercase text-zinc-500 tracking-wider">HORAS</span>
+                </div>
+                <div className="bg-zinc-950/80 border border-green-500/20 rounded-lg p-2">
+                  <span className="block text-xl sm:text-2xl font-black text-gray-100">
+                    {String(timeLeft.minutes).padStart(2, '0')}
+                  </span>
+                  <span className="text-[9px] uppercase text-zinc-500 tracking-wider">MIN</span>
+                </div>
+                <div className="bg-zinc-950/80 border border-purple-500/30 rounded-lg p-2 shadow-[0_0_10px_rgba(168,85,247,0.2)]">
+                  <span className="block text-xl sm:text-2xl font-black text-purple-400 animate-pulse">
+                    {String(timeLeft.seconds).padStart(2, '0')}
+                  </span>
+                  <span className="text-[9px] uppercase text-purple-400/80 tracking-wider">SEG</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-5 flex items-center gap-3">
             <CyberBarcode label="SIDE EVENT-PERU TECH WEEK" />
           </div>
         </div>
