@@ -8,14 +8,25 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+        tech: ['"Chakra Petch"', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
       colors: {
-        background: '#08080a',
-        card: 'rgba(24, 24, 27, 0.45)',
-        accent: '#10b981',
-        electric: '#38bdf8',
+        cyber: {
+          black: '#000000',
+          dark: '#050508',
+          card: 'rgba(10, 10, 15, 0.65)',
+          green: '#22c55e',
+          'neon-green': '#00ff66',
+          purple: '#a855f7',
+          magenta: '#d946ef',
+        },
+      },
+      boxShadow: {
+        'neon-green': '0 0 20px rgba(34, 197, 94, 0.4)',
+        'neon-purple': '0 0 20px rgba(168, 85, 247, 0.45)',
+        'cyber-glow': '0 0 25px rgba(168, 85, 247, 0.35), 0 0 10px rgba(34, 197, 94, 0.2)',
       },
     },
   },

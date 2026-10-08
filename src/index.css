@@ -4,10 +4,74 @@
 
 @layer base {
   body {
-    @apply bg-[#08080a] text-zinc-100 antialiased font-sans;
+    @apply bg-black text-gray-100 antialiased font-sans overflow-x-hidden;
     background-image: 
-      radial-gradient(rgba(39, 39, 42, 0.4) 1px, transparent 1px);
-    background-size: 24px 24px;
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(34, 197, 94, 0.15), transparent 70%),
+      radial-gradient(ellipse 60% 50% at 90% 120%, rgba(168, 85, 247, 0.12), transparent 70%),
+      linear-gradient(to right, rgba(34, 197, 94, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(168, 85, 247, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
     background-attachment: fixed;
   }
+
+  /* Custom Futuristic Cyber Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #000000;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #15803d;
+    border-radius: 2px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #a855f7;
+  }
+}
+
+/* Cyber Corner Clip Effects */
+.cyber-card {
+  position: relative;
+}
+
+.cyber-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid #22c55e;
+  border-left: 2px solid #22c55e;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.cyber-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  border-bottom: 2px solid #22c55e;
+  border-right: 2px solid #22c55e;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.cyber-card:hover::before {
+  border-top-color: #a855f7;
+  border-left-color: #a855f7;
+  width: 12px;
+  height: 12px;
+}
+
+.cyber-card:hover::after {
+  border-bottom-color: #a855f7;
+  border-right-color: #a855f7;
+  width: 12px;
+  height: 12px;
 }

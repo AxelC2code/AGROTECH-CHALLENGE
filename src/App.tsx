@@ -1,9 +1,10 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
-import { Users, Plus, ChevronRight, Lock, Loader2, RefreshCw, AlertTriangle, Database, Zap, Eye } from 'lucide-react';
+import { Users, Plus, ChevronRight, Lock, RefreshCw, AlertTriangle, Database, Zap, Eye, Terminal, Shield, Cpu, Activity } from 'lucide-react';
 import type { Team, RegistrationFormData, ModalMode } from './types';
 import { RegistrationModal } from './components/RegistrationModal';
 import { TeamMembersModal } from './components/TeamMembersModal';
 import { Toast } from './components/Toast';
+import { CyberBarcode } from './components/CyberBarcode';
 
 // =========================================================================
 // CONFIGURACIÓN DE GOOGLE SHEETS
@@ -172,7 +173,7 @@ export default function App() {
     } catch (err) {
       console.error('Error al sincronizar equipos con Google Sheets:', err);
       if (teams.length === 0) {
-        setFetchError('No se pudo conectar con Google Sheets. Revisa la URL o tu conexión.');
+        setFetchError('Fallo en el enlace cuántico con Google Sheets. Revisa la URL o la red.');
       }
     } finally {
       setIsLoadingTeams(false);
@@ -240,7 +241,6 @@ export default function App() {
   // Listener para el botón "Atrás" de celulares (Android/iOS) y tecla Esc en PC
   useEffect(() => {
     const handlePopState = () => {
-      // Si el usuario presionó Atrás en el celular y había algún modal abierto, lo cerramos sin salir de la web
       if (isModalOpen) {
         setIsModalOpen(false);
       }
@@ -322,9 +322,9 @@ export default function App() {
     });
 
     if (mode === 'create') {
-      showToast(`¡Equipo "${data.teamName}" registrado con éxito!`);
+      showToast(`¡Nodo de escuadrón "${data.teamName}" inicializado con éxito!`);
     } else {
-      showToast(`¡Te has unido exitosamente a "${data.teamName}"!`);
+      showToast(`¡Protocolo de enlace completado para "${data.teamName}"!`);
     }
 
     handleCloseRegistrationModal();
@@ -356,7 +356,14 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#08080a] text-zinc-100 flex flex-col font-sans selection:bg-emerald-500/30 selection:text-emerald-300">
+    <div className="min-h-screen bg-black text-gray-100 flex flex-col font-sans selection:bg-green-500/30 selection:text-green-300 relative overflow-x-hidden">
+      {/* Gradiente Radial Sutil de Fondo (Cyberpunk / Quantum Tech: Verde Oscuro + Morado Oscuro Difuminado) */}
+      <div className="fixed inset-0 pointer-events-none z-0">
+        <div className="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[700px] sm:w-[900px] h-[500px] bg-[radial-gradient(ellipse_at_center,_rgba(34,197,94,0.12),transparent_70%)] blur-[90px]"></div>
+        <div className="absolute top-[35%] right-[-10%] w-[600px] h-[600px] bg-[radial-gradient(ellipse_at_center,_rgba(168,85,247,0.10),transparent_70%)] blur-[100px]"></div>
+        <div className="absolute bottom-[-10%] left-[-10%] w-[600px] h-[600px] bg-[radial-gradient(ellipse_at_center,_rgba(34,197,94,0.08),transparent_70%)] blur-[100px]"></div>
+      </div>
+
       {/* Toast Notification */}
       <Toast
         message={toastMessage}
@@ -386,30 +393,32 @@ export default function App() {
         }}
       />
 
-      {/* Navbar Superior Minimalista con Logo PTW */}
-      <nav className="border-b border-zinc-800/80 bg-zinc-950/70 backdrop-blur-xl sticky top-0 z-30">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          {/* Logo Agrotech Challenge */}
+      {/* Navbar Superior Cyberpunk / Quantum Tech */}
+      <nav className="border-b border-green-500/20 bg-black/80 backdrop-blur-xl sticky top-0 z-30">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between relative">
+          {/* Logo Agrotech Challenge con acento Cyber */}
           <div className="flex items-center gap-3">
-            <div className="bg-white px-3 py-1 rounded-md shadow-sm border border-zinc-700/50 flex items-center justify-center">
+            <div className="bg-white/95 px-3 py-1 rounded shadow-[0_0_15px_rgba(34,197,94,0.25)] border border-green-500/40 flex items-center justify-center transition-all hover:border-purple-500">
               <img
                 src="/PERU TECH WEEK.png"
-                alt="Agrotech Challenge"
+                alt="Agrotech Challenge Logo"
                 className="h-7 sm:h-8 w-auto object-contain"
               />
             </div>
+
             <div className="hidden sm:flex items-center gap-2">
-              <span className="h-4 w-[1px] bg-zinc-800"></span>
-              <span className="text-[11px] font-mono tracking-widest uppercase text-zinc-400">
-                Hackathon 2026
+              <span className="h-4 w-[1px] bg-green-500/30"></span>
+              <span className="text-[11px] font-mono tracking-widest uppercase text-green-400/90 flex items-center gap-1.5">
+                <Shield className="w-3 h-3 text-green-400" />
+                PERU TECH WEEK // 2026
               </span>
             </div>
           </div>
 
-          {/* Botón Acción Rápida */}
+          {/* Botón Principal Navbar: Borde verde sólido, texto verde, hover verde a morado */}
           <button
             onClick={handleOpenCreateModal}
-            className="bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-md text-xs sm:text-sm tracking-tight flex items-center gap-1.5 shadow-[0_0_15px_rgba(16,185,129,0.25)] hover:shadow-[0_0_20px_rgba(16,185,129,0.4)] active:scale-95 transition-all cursor-pointer"
+            className="bg-transparent border-2 border-green-500 text-green-400 font-bold px-3.5 py-1.5 sm:px-4 sm:py-2 rounded text-xs sm:text-sm font-mono tracking-wider uppercase flex items-center gap-1.5 shadow-[0_0_15px_rgba(34,197,94,0.25)] hover:bg-gradient-to-r hover:from-green-500 hover:to-purple-600 hover:text-white hover:border-transparent hover:shadow-[0_0_20px_rgba(168,85,247,0.5)] active:scale-95 transition-all duration-300 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Crear Equipo</span>
@@ -417,67 +426,72 @@ export default function App() {
         </div>
       </nav>
 
-      {/* Hero Section con Glow y Tipografía Tech */}
-      <section className="relative pt-12 pb-8 px-4 text-center overflow-hidden">
-        {/* Glow de Acento Verde Techweek detrás del título */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[520px] h-[180px] bg-emerald-500/12 rounded-full blur-[100px] pointer-events-none"></div>
-
+      {/* Hero Section con Glow Cyberpunk y Tipografía Futurista */}
+      <section className="relative pt-12 pb-8 px-4 text-center overflow-hidden z-10">
         <div className="max-w-3xl mx-auto relative z-10 flex flex-col items-center">
-          {/* Badge estilo PTW */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-[10px] font-mono uppercase tracking-widest font-semibold mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-            <span>Inscripciones Abiertas • Edición 2026</span>
+          {/* Badge estilo Ciberseguridad / Quantum */}
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded border border-green-500/40 bg-green-500/10 text-green-400 text-[10px] font-mono uppercase tracking-widest font-semibold mb-4 shadow-[0_0_15px_rgba(34,197,94,0.2)]">
+            <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-ping"></span>
+            <Activity className="w-3 h-3 text-purple-400" />
+            <span>SISTEMA DE ACCESO ACTIVO • FORMA TU EQUIPO</span>
           </div>
 
-          {/* Título Principal H1 Audaz con Degradado sutil */}
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-white via-zinc-100 to-zinc-400 leading-[1.1]">
-            Agrotech Challenge
+          {/* Título Principal H1 Grande, Ancho y Geométrico */}
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-wider uppercase font-sans text-gray-100 leading-[1.1]">
+            Agrotech <span className="bg-clip-text text-transparent bg-gradient-to-r from-green-400 via-emerald-300 to-purple-400">Challenge</span>
           </h1>
 
-          <p className="text-zinc-400 text-sm sm:text-base mt-3 max-w-xl font-normal leading-relaxed">
-            Plataforma oficial de registro de grupos y reclutamiento de integrantes para la hackathon de innovación agrícola.
+          <p className="text-green-50/70 text-sm sm:text-base mt-3 max-w-xl font-normal leading-relaxed">
+            Plataforma central de conformación de escuadrones, auditoría de vacantes y enlace directo vía protocolo WhatsApp.
           </p>
+
+          <div className="mt-4 flex items-center gap-3">
+            <CyberBarcode label="SIDE EVENT-PERU TECH WEEK" />
+          </div>
         </div>
       </section>
 
       {/* Main Content */}
-      <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto w-full flex flex-col gap-6">
+      <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto w-full flex flex-col gap-6 relative z-10">
 
-        {/* Banner informativo si la URL está vacía */}
+        {/* Banner si Google Sheets no está configurado */}
         {!GOOGLE_SHEETS_URL && (
-          <div className="bg-zinc-950/60 border border-zinc-800 p-4 rounded-md flex items-start sm:items-center justify-between gap-4">
+          <div className="bg-black/80 border border-green-500/30 p-4 rounded-lg flex items-start sm:items-center justify-between gap-4 backdrop-blur-md shadow-[0_0_15px_rgba(34,197,94,0.15)]">
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-md bg-emerald-500/10 text-emerald-400 shrink-0 border border-emerald-500/20">
+              <div className="p-2 rounded bg-green-500/10 text-green-400 shrink-0 border border-green-500/30">
                 <Database className="w-4 h-4" />
               </div>
               <div>
-                <p className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-bold">Google Sheets pendiente de conectar</p>
-                <p className="text-xs text-zinc-400 mt-0.5">
-                  Pega la URL de tu Web App en <code className="text-emerald-400 bg-zinc-900 px-1 py-0.5 rounded font-mono">GOOGLE_SHEETS_URL</code> dentro de <code className="text-zinc-300 bg-zinc-900 px-1 py-0.5 rounded font-mono">src/App.tsx</code> para sincronizar.
+                <p className="text-xs font-mono uppercase tracking-wider text-green-400 font-bold">// NÚCLEO GOOGLE SHEETS PENDIENTE</p>
+                <p className="text-xs text-green-50/70 mt-0.5">
+                  Establece la URL Web App en <code className="text-green-400 bg-zinc-950 px-1 py-0.5 rounded font-mono border border-green-500/30">GOOGLE_SHEETS_URL</code> dentro de <code className="text-purple-300 bg-zinc-950 px-1 py-0.5 rounded font-mono border border-purple-500/30">src/App.tsx</code>.
                 </p>
               </div>
             </div>
-            <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-md border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 shrink-0">
-              Mock Activo
+            <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded border border-purple-500/40 bg-purple-500/10 text-purple-400 shrink-0">
+              SIMULACIÓN_ACTIVA
             </span>
           </div>
         )}
 
         {/* Action Bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-zinc-800/60">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-green-500/20">
           <div>
             <div className="flex items-center gap-2.5">
-              <h2 className="text-lg sm:text-xl font-bold tracking-tight text-white">Equipos Registrados</h2>
+              <h2 className="text-lg sm:text-xl font-black tracking-wider uppercase font-sans text-gray-100 flex items-center gap-2">
+                <Terminal className="w-4 h-4 text-green-400" />
+                Escuadrones Registrados
+              </h2>
 
               {/* Indicador de sincronización en vivo */}
               {isSyncing ? (
-                <span className="inline-flex items-center gap-1.5 text-[10px] font-mono tracking-widest uppercase font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded-md animate-pulse">
-                  <RefreshCw className="w-2.5 h-2.5 animate-spin" /> Sincronizando
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-mono tracking-widest uppercase font-semibold text-green-400 bg-green-500/10 border border-green-500/40 px-2 py-0.5 rounded animate-pulse shadow-[0_0_10px_rgba(34,197,94,0.3)]">
+                  <RefreshCw className="w-2.5 h-2.5 animate-spin" /> ENLACE_ACTIVO
                 </span>
               ) : (
                 <button
                   onClick={() => fetchTeams(false)}
-                  className="p-1.5 text-zinc-400 hover:text-white rounded-md hover:bg-zinc-900 transition-colors"
+                  className="p-1.5 text-zinc-400 hover:text-green-400 rounded hover:bg-zinc-950 border border-transparent hover:border-green-500/30 transition-all cursor-pointer"
                   title="Sincronizar ahora"
                   aria-label="Sincronizar ahora"
                 >
@@ -485,15 +499,15 @@ export default function App() {
                 </button>
               )}
             </div>
-            <p className="text-xs text-zinc-400 mt-0.5">
-              Consulta a los miembros de cada equipo para coordinar por WhatsApp o súmate al grupo.
+            <p className="text-xs text-green-50/70 mt-0.5">
+              Inspecciona los nodos de cada equipo, examina sus perfiles o postula como nuevo integrante.
             </p>
           </div>
 
           <div className="flex items-center gap-2">
             <button
               onClick={handleOpenCreateModal}
-              className="bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold py-2 px-4 rounded-md flex items-center justify-center gap-2 transition-all shadow-[0_0_20px_rgba(16,185,129,0.2)] hover:shadow-[0_0_25px_rgba(16,185,129,0.35)] active:scale-95 shrink-0 cursor-pointer text-xs sm:text-sm tracking-tight"
+              className="bg-transparent border-2 border-green-500 text-green-400 font-bold font-mono py-2 px-4 rounded flex items-center justify-center gap-2 transition-all duration-300 shadow-[0_0_15px_rgba(34,197,94,0.25)] hover:bg-gradient-to-r hover:from-green-500 hover:to-purple-600 hover:text-white hover:border-transparent hover:shadow-[0_0_20px_rgba(168,85,247,0.5)] active:scale-95 shrink-0 cursor-pointer text-xs sm:text-sm tracking-wider uppercase"
             >
               <Plus className="w-4 h-4" />
               <span>Crear Nuevo Equipo</span>
@@ -501,52 +515,56 @@ export default function App() {
           </div>
         </div>
 
-        {/* Loading State Inicial (solo si no hay ningún equipo en caché) */}
+        {/* Loading State Inicial */}
         {isLoadingTeams && teams.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-24 gap-4">
             <div className="relative">
-              <div className="w-12 h-12 rounded-full border-2 border-zinc-800 border-t-emerald-400 animate-spin"></div>
-              <Loader2 className="w-5 h-5 text-emerald-400 absolute inset-0 m-auto animate-pulse" />
+              <div className="w-14 h-14 rounded-full border-2 border-green-500/20 border-t-green-400 animate-spin shadow-[0_0_20px_rgba(34,197,94,0.4)]"></div>
+              <Cpu className="w-6 h-6 text-purple-400 absolute inset-0 m-auto animate-pulse" />
             </div>
             <div className="text-center">
-              <p className="text-sm font-semibold text-white">Sincronizando equipos en tiempo real...</p>
-              <p className="text-xs text-zinc-500 font-mono mt-1">Conectando con Google Sheets</p>
+              <p className="text-sm font-semibold text-gray-100 font-mono uppercase tracking-wider">
+                SINCRONIZANDO TELEMETRÍA EN TIEMPO REAL...
+              </p>
+              <p className="text-xs text-green-400/80 font-mono mt-1">// ESTABLECIENDO CONEXIÓN CON GOOGLE SHEETS</p>
             </div>
           </div>
         ) : fetchError && teams.length === 0 ? (
           /* Error State */
-          <div className="bg-red-500/5 border border-red-500/20 rounded-md p-6 text-center flex flex-col items-center gap-3">
+          <div className="bg-red-950/20 border border-red-500/40 rounded-lg p-6 text-center flex flex-col items-center gap-3">
             <AlertTriangle className="w-7 h-7 text-red-400" />
-            <p className="text-xs sm:text-sm font-semibold text-red-300">{fetchError}</p>
+            <p className="text-xs sm:text-sm font-semibold text-red-300 font-mono">{fetchError}</p>
             <button
               onClick={() => fetchTeams(false)}
-              className="px-3.5 py-1.5 rounded-md bg-red-500/10 hover:bg-red-500/20 text-red-300 text-xs font-mono uppercase tracking-wider transition-colors flex items-center gap-1.5 border border-red-500/30"
+              className="px-3.5 py-1.5 rounded bg-transparent hover:bg-red-500/20 text-red-400 text-xs font-mono uppercase tracking-wider transition-all flex items-center gap-1.5 border border-red-500/50 cursor-pointer"
             >
-              <RefreshCw className="w-3 h-3" /> Reintentar
+              <RefreshCw className="w-3 h-3" /> REINTENTAR_ENLACE
             </button>
           </div>
         ) : teams.length === 0 ? (
           /* Empty State */
-          <div className="bg-zinc-900/30 border border-zinc-800 rounded-xl p-12 text-center flex flex-col items-center gap-4 backdrop-blur-md">
-            <div className="p-3 rounded-md bg-zinc-900 border border-zinc-800 text-emerald-400">
+          <div className="bg-black/60 border border-green-500/30 rounded-xl p-12 text-center flex flex-col items-center gap-4 backdrop-blur-md cyber-card shadow-[0_0_20px_rgba(34,197,94,0.15)]">
+            <div className="p-3 rounded bg-zinc-950 border border-green-500/40 text-green-400 shadow-[0_0_15px_rgba(34,197,94,0.25)]">
               <Users className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-white">Aún no hay equipos inscritos</h3>
-              <p className="text-xs text-zinc-400 mt-1 max-w-sm">
-                Sé el primer líder en dar el paso y crear un equipo para el Agrotech Challenge 2026.
+              <h3 className="text-base font-bold text-gray-100 font-sans uppercase tracking-wider">
+                NINGÚN ESCUADRÓN DESPLEGADO AÚN
+              </h3>
+              <p className="text-xs text-green-50/70 mt-1 max-w-sm">
+                Sé el primer comandante en inicializar un nodo de equipo para el Agrotech Challenge 2026.
               </p>
             </div>
             <button
               onClick={handleOpenCreateModal}
-              className="mt-1 bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold py-2 px-4 rounded-md flex items-center gap-2 transition-all active:scale-95 shadow-[0_0_20px_rgba(16,185,129,0.25)] cursor-pointer text-xs"
+              className="mt-1 bg-transparent border-2 border-green-500 text-green-400 font-bold font-mono py-2 px-4 rounded flex items-center gap-2 transition-all duration-300 active:scale-95 shadow-[0_0_15px_rgba(34,197,94,0.25)] hover:bg-gradient-to-r hover:from-green-500 hover:to-purple-600 hover:text-white hover:border-transparent hover:shadow-[0_0_20px_rgba(168,85,247,0.5)] cursor-pointer text-xs uppercase tracking-wider"
             >
               <Plus className="w-3.5 h-3.5" />
-              <span>Crear el Primer Equipo</span>
+              <span>Inicializar Primer Equipo</span>
             </button>
           </div>
         ) : (
-          /* Team Grid - Glassmorphism & Hover Glow */
+          /* Team Grid - Glassmorphism Futurista con Hover Glow Morado */
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {teams.map((team) => {
               const isFull = team.membersCount >= team.maxMembers;
@@ -554,40 +572,59 @@ export default function App() {
               return (
                 <div
                   key={team.id}
-                  className="bg-zinc-900/40 backdrop-blur-md border border-zinc-800 rounded-xl p-5 hover:-translate-y-1 hover:border-emerald-500/50 hover:shadow-[0_0_30px_rgba(16,185,129,0.12)] transition-all duration-300 flex flex-col gap-4 relative group"
+                  className="bg-black/60 backdrop-blur-md border border-green-500/30 rounded-xl p-5 hover:border-purple-500 hover:shadow-[0_0_20px_rgba(168,85,247,0.45)] transition-all duration-300 flex flex-col gap-4 relative group cyber-card"
                 >
+                  {/* Esquinas decorativas de ciberseguridad */}
+                  <div className="absolute top-0 left-0 w-2.5 h-2.5 border-t-2 border-l-2 border-green-400 group-hover:border-purple-400 transition-colors"></div>
+                  <div className="absolute top-0 right-0 w-2.5 h-2.5 border-t-2 border-r-2 border-green-400 group-hover:border-purple-400 transition-colors"></div>
+                  <div className="absolute bottom-0 left-0 w-2.5 h-2.5 border-b-2 border-l-2 border-green-400 group-hover:border-purple-400 transition-colors"></div>
+                  <div className="absolute bottom-0 right-0 w-2.5 h-2.5 border-b-2 border-r-2 border-green-400 group-hover:border-purple-400 transition-colors"></div>
+
                   {/* Header de la tarjeta */}
                   <div className="flex justify-between items-start gap-2">
-                    <h3 className="text-base font-bold text-white truncate tracking-tight group-hover:text-emerald-300 transition-colors" title={team.name}>
-                      {team.name}
-                    </h3>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className="text-[9px] font-mono text-zinc-500 uppercase tracking-widest">
+                          [NODE_{String(team.id).slice(-4)}]
+                        </span>
+                        <CyberBarcode label={`ID-${team.id}`} />
+                      </div>
+                      <h3
+                        className="text-base font-bold text-gray-100 truncate tracking-wide font-sans group-hover:text-green-300 transition-colors uppercase"
+                        title={team.name}
+                      >
+                        {team.name}
+                      </h3>
+                    </div>
 
                     {/* Badge Tech LLENO / DISPONIBLE */}
                     <span
-                      className={`px-2 py-0.5 rounded-md text-[10px] font-mono font-bold tracking-wider uppercase border shrink-0 ${isFull
-                          ? 'border-red-500/30 bg-red-500/10 text-red-400'
-                          : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
+                      className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold tracking-wider uppercase border shrink-0 transition-all ${isFull
+                        ? 'border-purple-500/50 bg-purple-500/10 text-purple-400 shadow-[0_0_10px_rgba(168,85,247,0.3)]'
+                        : 'border-green-500/50 bg-green-500/10 text-green-400 shadow-[0_0_10px_rgba(34,197,94,0.3)]'
                         }`}
                     >
-                      {isFull ? 'LLENO' : 'DISPONIBLE'}
+                      {isFull ? 'COMPLETO' : 'DISPONIBLE'}
                     </span>
                   </div>
 
-                  {/* Contador de capacidad */}
-                  <div className="flex items-center justify-between text-xs text-zinc-400 font-mono">
+                  {/* Contador de capacidad con font-mono */}
+                  <div className="flex items-center justify-between text-xs text-green-50/70 font-mono">
                     <span className="flex items-center gap-1.5">
-                      <Users className="w-3.5 h-3.5 text-zinc-500" />
-                      <span>Integrantes</span>
+                      <Users className="w-3.5 h-3.5 text-green-400" />
+                      <span>Tripulación</span>
                     </span>
-                    <span className="font-bold text-zinc-200">
+                    <span className="font-bold text-gray-100 font-mono tracking-wider">
                       {team.membersCount} / {team.maxMembers}
                     </span>
                   </div>
 
                   {/* Barra de progreso fina tech */}
-                  <div className="w-full bg-zinc-950 rounded-full h-1 overflow-hidden border border-zinc-800/80">
+                  <div className="w-full bg-black rounded-full h-1.5 overflow-hidden border border-green-500/20">
                     <div
-                      className={`h-full transition-all duration-500 ${isFull ? 'bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.5)]' : 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]'
+                      className={`h-full transition-all duration-500 ${isFull
+                        ? 'bg-gradient-to-r from-purple-600 to-fuchsia-500 shadow-[0_0_8px_rgba(168,85,247,0.7)]'
+                        : 'bg-gradient-to-r from-green-500 to-emerald-400 shadow-[0_0_8px_rgba(34,197,94,0.7)]'
                         }`}
                       style={{ width: `${Math.min(100, (team.membersCount / team.maxMembers) * 100)}%` }}
                     ></div>
@@ -598,28 +635,28 @@ export default function App() {
                     {/* Botón Ver Integrantes */}
                     <button
                       onClick={() => handleOpenMembersModal(team)}
-                      className="w-full py-2 px-3 rounded-md text-xs font-mono font-medium bg-zinc-950/80 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-zinc-800 hover:border-zinc-700 flex items-center justify-center gap-2 transition-all cursor-pointer"
+                      className="w-full py-2 px-3 rounded text-xs font-mono font-medium bg-black/80 hover:bg-zinc-950 text-green-400 hover:text-purple-300 border border-green-500/30 hover:border-purple-500/60 flex items-center justify-center gap-2 transition-all duration-300 cursor-pointer shadow-[0_0_10px_rgba(34,197,94,0.1)] hover:shadow-[0_0_15px_rgba(168,85,247,0.3)]"
                     >
-                      <Eye className="w-3.5 h-3.5 text-emerald-400" />
+                      <Eye className="w-3.5 h-3.5 text-green-400 group-hover:text-purple-400 transition-colors" />
                       <span>Ver Integrantes ({team.membersCount})</span>
                     </button>
 
-                    {/* Botón Unirse al equipo */}
+                    {/* Botón Unirse al equipo con reglas de diseño Cyberpunk */}
                     <button
                       disabled={isFull}
                       onClick={() => handleOpenJoinModal(team.name)}
-                      className={`w-full py-2.5 rounded-md font-bold flex items-center justify-center gap-2 transition-all text-xs tracking-tight ${isFull
-                          ? 'bg-zinc-950/60 text-zinc-600 border border-zinc-800/60 cursor-not-allowed font-mono uppercase'
-                          : 'bg-zinc-100 hover:bg-emerald-400 text-zinc-950 hover:shadow-[0_0_20px_rgba(16,185,129,0.3)] cursor-pointer active:scale-98'
+                      className={`w-full py-2.5 rounded font-bold font-mono flex items-center justify-center gap-2 transition-all duration-300 text-xs tracking-wider uppercase ${isFull
+                        ? 'bg-black/60 text-zinc-600 border border-zinc-800/80 cursor-not-allowed'
+                        : 'bg-transparent border-2 border-green-500 text-green-400 hover:bg-gradient-to-r hover:from-green-500 hover:to-purple-600 hover:text-white hover:border-transparent hover:shadow-[0_0_20px_rgba(168,85,247,0.5)] cursor-pointer active:scale-98 shadow-[0_0_15px_rgba(34,197,94,0.2)]'
                         }`}
                     >
                       {isFull ? (
                         <>
-                          <Lock className="w-3.5 h-3.5" /> Equipo Lleno
+                          <Lock className="w-3.5 h-3.5" /> Nodo Lleno
                         </>
                       ) : (
                         <>
-                          Unirse al equipo <ChevronRight className="w-3.5 h-3.5" />
+                          Vincularse al equipo <ChevronRight className="w-3.5 h-3.5" />
                         </>
                       )}
                     </button>
@@ -631,9 +668,20 @@ export default function App() {
         )}
 
         {/* Footer info tag */}
-        <div className="flex items-center justify-center gap-2 text-xs font-mono text-zinc-600 py-6 border-t border-zinc-900 mt-6">
-          <Zap className="w-3.5 h-3.5 text-emerald-500" />
-          <span>• Agrotech Challenge 2026 •</span>
+        <div className="flex items-center justify-center gap-2 text-xs font-mono text-zinc-500 py-6 border-t border-green-500/20 mt-6">
+          <Zap className="w-3.5 h-3.5 text-green-400 animate-pulse" />
+          <span className="tracking-widest">
+            // AGROTECH CHALLENGE 2026 • BY{' '}
+            <a
+              href="https://github.com/AxelC2code"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-green-400 hover:text-purple-400 transition-colors underline underline-offset-4 decoration-green-500/50 hover:decoration-purple-400"
+            >
+              AxelC2code
+            </a>{' '}
+            //
+          </span>
         </div>
       </main>
     </div>
