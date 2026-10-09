@@ -11,19 +11,9 @@ export interface Ally {
  */
 export const alliados: Ally[] = [
   {
-    id: 'aneic',
-    name: 'ANEIC',
-    logo: '/ANEIC.png',
-  },
-  {
     id: 'dijkstraidos',
     name: 'DIJKSTRAIDOS',
     logo: '/DIJKSTRAIDOS.png',
-  },
-  {
-    id: 'ing-empresarial',
-    name: 'ING EMPRESARIAL',
-    logo: '/ING%20EMPRESARIAL.png',
   },
   {
     id: 'itnova',
@@ -31,9 +21,19 @@ export const alliados: Ally[] = [
     logo: '/ITNOVA+.png',
   },
   {
+    id: 'ing-empresarial',
+    name: 'ING EMPRESARIAL',
+    logo: '/ING%20EMPRESARIAL.png',
+  },
+  {
     id: 'lead-upn-trujillo',
     name: 'LEAD UPN TRUJILLO',
     logo: '/LEAD%20UPN%20TRUJILLO.png',
+  },
+  {
+    id: 'aneic',
+    name: 'ANEIC',
+    logo: '/ANEIC.png',
   },
   {
     id: 'peru-tech-week',
