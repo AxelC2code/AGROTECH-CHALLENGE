@@ -579,8 +579,8 @@ export default function App() {
       </div>
 
       {/* Título Principal en el Hero */}
-      <div className="relative z-10 pt-10 pb-2 px-4 flex items-center justify-center">
-        <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-wider uppercase font-sans text-gray-100 leading-[1.1] text-center">
+      <div className="relative z-10 pt-6 sm:pt-8 md:pt-10 pb-1 md:pb-2 px-4 flex items-center justify-center">
+        <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-wider uppercase font-sans text-gray-100 leading-[1.08] text-center drop-shadow-[0_0_25px_rgba(34,197,94,0.25)]">
           Agrotech{' '}
           <span className="bg-clip-text text-transparent bg-gradient-to-r from-green-400 via-emerald-300 to-purple-400">
             Challenge
@@ -589,66 +589,66 @@ export default function App() {
       </div>
 
       {/* Hero Section complementaria con Reloj de la Hackathon y Fade Out dinámico */}
-      <section className="relative pb-8 px-4 text-center overflow-hidden z-10">
-        <div className="max-w-3xl mx-auto relative z-10 flex flex-col items-center">
+      <section className="relative pb-4 md:pb-6 px-4 text-center overflow-hidden z-10">
+        <div className="max-w-4xl mx-auto relative z-10 flex flex-col items-center">
           {/* Badge estilo Ciberseguridad / Quantum */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded border border-green-500/40 bg-green-500/10 text-green-400 text-[10px] font-mono uppercase tracking-widest font-semibold mb-4 shadow-[0_0_15px_rgba(34,197,94,0.2)]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded border border-green-500/40 bg-green-500/10 text-green-400 text-[10px] md:text-xs font-mono uppercase tracking-widest font-semibold mb-2.5 md:mb-3 shadow-[0_0_15px_rgba(34,197,94,0.2)]">
             <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-ping"></span>
-            <Activity className="w-3 h-3 text-purple-400" />
+            <Activity className="w-3 h-3 md:w-3.5 md:h-3.5 text-purple-400" />
             <span>SISTEMA DE ACCESO ACTIVO • FORMA TU EQUIPO</span>
           </div>
 
-          <p className="text-green-50/70 text-sm sm:text-base max-w-xl font-normal leading-relaxed">
+          <p className="text-green-50/70 text-xs sm:text-sm md:text-base max-w-xl font-normal leading-relaxed">
             Plataforma de conformación de escuadrones, auditoría de vacantes y enlace directo por WhatsApp.
           </p>
 
           {/* Reloj / Cuenta Regresiva de la Hackathon (Fade Out dinámico en Scroll) */}
           <div
-            className={`mt-6 w-full max-w-md transition-all duration-500 ${scrollY > 80
+            className={`mt-4 md:mt-6 w-full max-w-sm sm:max-w-md md:max-w-2xl lg:max-w-3xl transition-all duration-500 ${scrollY > 80
               ? 'opacity-0 -translate-y-6 pointer-events-none scale-95'
               : 'opacity-100 translate-y-0 scale-100'
               }`}
           >
-            <div className="p-3.5 rounded-xl bg-black/60 border border-green-500/30 backdrop-blur-md cyber-card shadow-[0_0_20px_rgba(34,197,94,0.15)]">
-              <div className="flex items-center justify-between text-[10px] font-mono text-zinc-400 uppercase tracking-widest border-b border-green-500/20 pb-2 mb-3">
-                <span className="flex items-center gap-1.5 text-green-400 font-bold">
-                  <Clock className="w-3 h-3 text-purple-400 animate-pulse" />
+            <div className="p-3.5 sm:p-4 md:p-6 lg:p-7 rounded-xl md:rounded-2xl bg-black/75 border border-green-500/40 backdrop-blur-md cyber-card shadow-[0_0_30px_rgba(34,197,94,0.2)] md:shadow-[0_0_45px_rgba(34,197,94,0.25)]">
+              <div className="flex items-center justify-between text-[10px] sm:text-xs md:text-sm font-mono text-zinc-400 uppercase tracking-widest border-b border-green-500/20 pb-2 md:pb-3 mb-3 md:mb-4">
+                <span className="flex items-center gap-1.5 md:gap-2 text-green-400 font-bold">
+                  <Clock className="w-3.5 h-3.5 md:w-4 md:h-4 text-purple-400 animate-pulse" />
                   // INICIO_DE_HACKATHON
                 </span>
                 <span className="text-purple-400 font-bold">[16 OCT • 5:00 PM]</span>
               </div>
 
               {/* Contadores Digitales en Tiempo Real */}
-              <div className="grid grid-cols-4 gap-2 text-center font-mono">
-                <div className="bg-zinc-950/80 border border-green-500/20 rounded-lg p-2">
-                  <span className="block text-xl sm:text-2xl font-black text-green-400 drop-shadow-[0_0_8px_rgba(34,197,94,0.6)]">
+              <div className="grid grid-cols-4 gap-2 sm:gap-3 md:gap-4 lg:gap-5 text-center font-mono">
+                <div className="bg-zinc-950/85 border border-green-500/25 rounded-lg md:rounded-xl p-2 sm:p-3 md:p-4 lg:p-5 hover:border-green-500/50 transition-colors">
+                  <span className="block text-xl sm:text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-black text-green-400 drop-shadow-[0_0_14px_rgba(34,197,94,0.7)]">
                     {String(timeLeft.days).padStart(2, '0')}
                   </span>
-                  <span className="text-[9px] uppercase text-zinc-500 tracking-wider">DÍAS</span>
+                  <span className="text-[9px] sm:text-[10px] md:text-xs uppercase text-zinc-400 tracking-wider font-semibold mt-1 block">DÍAS</span>
                 </div>
-                <div className="bg-zinc-950/80 border border-green-500/20 rounded-lg p-2">
-                  <span className="block text-xl sm:text-2xl font-black text-gray-100">
+                <div className="bg-zinc-950/85 border border-green-500/25 rounded-lg md:rounded-xl p-2 sm:p-3 md:p-4 lg:p-5 hover:border-green-500/50 transition-colors">
+                  <span className="block text-xl sm:text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-black text-gray-100">
                     {String(timeLeft.hours).padStart(2, '0')}
                   </span>
-                  <span className="text-[9px] uppercase text-zinc-500 tracking-wider">HORAS</span>
+                  <span className="text-[9px] sm:text-[10px] md:text-xs uppercase text-zinc-400 tracking-wider font-semibold mt-1 block">HORAS</span>
                 </div>
-                <div className="bg-zinc-950/80 border border-green-500/20 rounded-lg p-2">
-                  <span className="block text-xl sm:text-2xl font-black text-gray-100">
+                <div className="bg-zinc-950/85 border border-green-500/25 rounded-lg md:rounded-xl p-2 sm:p-3 md:p-4 lg:p-5 hover:border-green-500/50 transition-colors">
+                  <span className="block text-xl sm:text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-black text-gray-100">
                     {String(timeLeft.minutes).padStart(2, '0')}
                   </span>
-                  <span className="text-[9px] uppercase text-zinc-500 tracking-wider">MIN</span>
+                  <span className="text-[9px] sm:text-[10px] md:text-xs uppercase text-zinc-400 tracking-wider font-semibold mt-1 block">MIN</span>
                 </div>
-                <div className="bg-zinc-950/80 border border-purple-500/30 rounded-lg p-2 shadow-[0_0_10px_rgba(168,85,247,0.2)]">
-                  <span className="block text-xl sm:text-2xl font-black text-purple-400 animate-pulse">
+                <div className="bg-zinc-950/85 border border-purple-500/35 rounded-lg md:rounded-xl p-2 sm:p-3 md:p-4 lg:p-5 shadow-[0_0_18px_rgba(168,85,247,0.25)] hover:border-purple-500/60 transition-colors">
+                  <span className="block text-xl sm:text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-black text-purple-400 animate-pulse drop-shadow-[0_0_14px_rgba(168,85,247,0.7)]">
                     {String(timeLeft.seconds).padStart(2, '0')}
                   </span>
-                  <span className="text-[9px] uppercase text-purple-400/80 tracking-wider">SEG</span>
+                  <span className="text-[9px] sm:text-[10px] md:text-xs uppercase text-purple-400/90 tracking-wider font-semibold mt-1 block">SEG</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="mt-5 flex items-center gap-3">
+          <div className="mt-4 md:mt-5 flex items-center gap-3">
             <CyberBarcode label="SIDE EVENT-PERU TECH WEEK" />
           </div>
         </div>
