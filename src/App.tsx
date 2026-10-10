@@ -1,11 +1,10 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
-import { Users, Plus, ChevronRight, Lock, RefreshCw, AlertTriangle, Database, Zap, Eye, Shield, Cpu, Activity, Clock } from 'lucide-react';
+import { Users, Plus, ChevronRight, Lock, RefreshCw, AlertTriangle, Database, Eye, Leaf, Clock } from 'lucide-react';
 import type { Team, RegistrationFormData, ModalMode } from './types';
 import { RegistrationModal } from './components/RegistrationModal';
 import { TeamMembersModal } from './components/TeamMembersModal';
 import { Toast } from './components/Toast';
-import { CyberBarcode } from './components/CyberBarcode';
-import { AlliesMarquee } from './components/AlliesMarquee';
+import { HeroSection } from './components/HeroSection';
 
 // =========================================================================
 // CONFIGURACIÓN DE GOOGLE SHEETS
@@ -101,7 +100,7 @@ export default function App() {
   const [modalMode, setModalMode] = useState<ModalMode>('create');
   const [selectedTeamName, setSelectedTeamName] = useState('');
 
-  // Estados del modal de ver integrantes (vinculado dinámicamente por nombre)
+  // Estados del modal de ver integrantes
   const [selectedTeamNameForMembers, setSelectedTeamNameForMembers] = useState<string | null>(null);
   const [isMembersModalOpen, setIsMembersModalOpen] = useState(false);
 
@@ -113,10 +112,10 @@ export default function App() {
   const [isLoaded, setIsLoaded] = useState(false);
   const [isPreloaderMounted, setIsPreloaderMounted] = useState(true);
 
-  // Seguimiento de Scroll Interactivo
+  // Seguimiento de Scroll
   const [scrollY, setScrollY] = useState(0);
 
-  // Detección de Entrada en Viewport para Escuadrones (Fade In Up & Stagger)
+  // Detección de Entrada en Viewport para Escuadrones
   const squadsRef = useRef<HTMLElement | null>(null);
   const [isSquadsVisible, setIsSquadsVisible] = useState(false);
 
@@ -124,8 +123,7 @@ export default function App() {
     const handleScroll = () => {
       const currentScroll = window.scrollY;
       setScrollY(currentScroll);
-      // Gatillo adicional por scroll para garantizar visibilidad al bajar
-      if (currentScroll > 60) {
+      if (currentScroll > 100) {
         setIsSquadsVisible(true);
       }
     };
@@ -160,9 +158,8 @@ export default function App() {
     };
   }, [isLoaded]);
 
-  // Reloj / Cuenta Regresiva de la Hackathon (Finaliza: 16 de Octubre a las 5:00 PM)
+  // Reloj / Cuenta Regresiva de la Hackathon (16 de Octubre a las 5:00 PM)
   const calculateTimeLeft = useCallback(() => {
-    // 16 de octubre de 2026 a las 17:00:00 (5:00 PM)
     const targetDate = new Date(2026, 9, 16, 17, 0, 0).getTime();
     const now = new Date().getTime();
     const difference = targetDate - now;
@@ -192,11 +189,11 @@ export default function App() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsLoaded(true);
-    }, 2500);
+    }, 1200);
 
     const unmountTimer = setTimeout(() => {
       setIsPreloaderMounted(false);
-    }, 3200); // 2500ms + 700ms de desvanecimiento suave
+    }, 1800);
 
     return () => {
       clearTimeout(timer);
@@ -209,7 +206,6 @@ export default function App() {
     setIsToastOpen(true);
   };
 
-  // Obtener equipo activo para el modal en tiempo real
   const activeTeamForMembers = useMemo(() => {
     if (!selectedTeamNameForMembers) return null;
     return (
@@ -219,7 +215,7 @@ export default function App() {
     );
   }, [teams, selectedTeamNameForMembers]);
 
-  // Función de sincronización en segundo plano
+  // Sincronización con Google Sheets
   const fetchTeams = useCallback(async (silent = false) => {
     if (!silent && teams.length === 0) {
       setIsLoadingTeams(true);
@@ -269,7 +265,7 @@ export default function App() {
     } catch (err) {
       console.error('Error al sincronizar equipos con Google Sheets:', err);
       if (teams.length === 0) {
-        setFetchError('Fallo en el enlace cuántico con Google Sheets. Revisa la URL o la red.');
+        setFetchError('Fallo en el enlace con Google Sheets. Revisa la URL o la red.');
       }
     } finally {
       setIsLoadingTeams(false);
@@ -277,7 +273,6 @@ export default function App() {
     }
   }, [teams.length]);
 
-  // Sincronización periódica y al re-enfocar la pestaña (SWR Pattern)
   useEffect(() => {
     fetchTeams(teams.length > 0);
 
@@ -298,7 +293,6 @@ export default function App() {
     };
   }, [fetchTeams, teams.length]);
 
-  // Manejadores sincronizados con el historial del navegador (Mobile Back Gesture)
   const handleOpenCreateModal = () => {
     setModalMode('create');
     setSelectedTeamName('');
@@ -334,7 +328,6 @@ export default function App() {
     }
   };
 
-  // Listener para el botón "Atrás" de celulares (Android/iOS) y tecla Esc en PC
   useEffect(() => {
     const handlePopState = () => {
       if (isModalOpen) {
@@ -362,7 +355,6 @@ export default function App() {
     };
   }, [isModalOpen, isMembersModalOpen]);
 
-  // Envío Instantáneo con Actualización Optimista
   const handleFormSubmit = async (data: RegistrationFormData, mode: ModalMode) => {
     const newMember = {
       fullName: `${data.firstName} ${data.lastName}`.trim(),
@@ -418,9 +410,9 @@ export default function App() {
     });
 
     if (mode === 'create') {
-      showToast(`¡Nodo de escuadrón "${data.teamName}" inicializado con éxito!`);
+      showToast(`¡Equipo "${data.teamName}" creado con éxito!`);
     } else {
-      showToast(`¡Protocolo de enlace completado para "${data.teamName}"!`);
+      showToast(`¡Te has unido con éxito a "${data.teamName}"!`);
     }
 
     handleCloseRegistrationModal();
@@ -452,43 +444,28 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen text-gray-100 flex flex-col font-sans selection:bg-green-500/30 selection:text-green-300 relative">
-      {/* Pantalla de Carga Inicial (Preloader Inmersivo) */}
+    <div className="min-h-screen text-white flex flex-col font-sans bg-[#3E9422] selection:bg-[#C11776] selection:text-white relative">
+      
+      {/* Preloader Orgánico Elegante */}
       {isPreloaderMounted && (
         <div
-          className={`fixed inset-0 z-50 bg-black flex flex-col items-center justify-center transition-opacity duration-700 ease-out ${isLoaded ? 'opacity-0 pointer-events-none' : 'opacity-100'
-            }`}
+          className={`fixed inset-0 z-50 bg-[#1E4B14] flex flex-col items-center justify-center transition-opacity duration-500 ease-out ${
+            isLoaded ? 'opacity-0 pointer-events-none' : 'opacity-100'
+          }`}
         >
-          {/* Resplandor ambiental de fondo */}
-          <div className="absolute w-72 h-72 rounded-full bg-green-500/10 blur-[100px] pointer-events-none"></div>
-
-          {/* Contenido Central */}
           <div className="relative z-10 flex flex-col items-center">
-            <h2 className="font-mono text-green-400 font-bold tracking-widest text-sm sm:text-base drop-shadow-[0_0_12px_rgba(34,197,94,0.6)]">
-              [ INICIANDO SISTEMA ]
-            </h2>
-
-            {/* 3 Puntitos parpadeantes secuenciales */}
-            <div className="flex items-center gap-2 mt-4">
-              <span className="w-2 h-2 rounded-full bg-green-400 animate-dot-1 shadow-[0_0_10px_rgba(34,197,94,0.8)]"></span>
-              <span className="w-2 h-2 rounded-full bg-green-400 animate-dot-2 shadow-[0_0_10px_rgba(34,197,94,0.8)]"></span>
-              <span className="w-2 h-2 rounded-full bg-green-400 animate-dot-3 shadow-[0_0_10px_rgba(34,197,94,0.8)]"></span>
+            <div className="w-16 h-16 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center shadow-xl animate-pulse">
+              <Leaf className="w-8 h-8 text-[#4CA626]" />
             </div>
+            <h2 className="font-display tracking-tight text-2xl text-white mt-4 uppercase">
+              AGROTECH <span className="text-[#C11776]">CHALLENGE 2026</span>
+            </h2>
+            <p className="font-tech text-xs tracking-wider text-white/70 uppercase mt-1">
+              Innovación & Hackathon de Campo
+            </p>
           </div>
         </div>
       )}
-
-      {/* Contenedor Base del Fondo Animado (Gradient Blobs: Verde Neón & Morado Cuántico) */}
-      <div className="fixed inset-0 w-full h-full z-0 overflow-hidden bg-black pointer-events-none">
-        {/* Nube 1 (Verde Neón Brillante) */}
-        <div className="absolute -top-16 -left-16 w-[520px] h-[520px] sm:w-[700px] sm:h-[700px] rounded-full bg-green-500/35 blur-[95px] sm:blur-[120px] animate-blob-green"></div>
-
-        {/* Nube 2 (Morada Eléctrica Brillante) */}
-        <div className="absolute -bottom-16 -right-16 w-[520px] h-[520px] sm:w-[700px] sm:h-[700px] rounded-full bg-purple-600/40 blur-[95px] sm:blur-[120px] animate-blob-purple"></div>
-
-        {/* Capa de Malla y Cuadrícula Cibernética Semitransparente */}
-        <div className="absolute inset-0 w-full h-full cyber-mesh-overlay opacity-60"></div>
-      </div>
 
       {/* Toast Notification */}
       <Toast
@@ -519,58 +496,27 @@ export default function App() {
         }}
       />
 
-      {/* Navbar Superior Cyberpunk / Quantum Tech */}
-      <nav className="border-b border-green-500/20 bg-black/80 backdrop-blur-xl relative z-30 w-full">
-        <div className="max-w-screen-2xl mx-auto px-4 md:px-8 lg:px-12 h-16 flex items-center justify-between w-full relative">
-          {/* Logo Agrotech Challenge con acento Cyber */}
-          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-            <div className="bg-white/95 px-2.5 py-1 sm:px-3 rounded shadow-[0_0_15px_rgba(34,197,94,0.25)] border border-green-500/40 flex items-center justify-center transition-all hover:border-purple-500 shrink-0">
-              <img
-                src="/PERU TECH WEEK.png"
-                alt="Agrotech Challenge Logo"
-                className="h-6 sm:h-8 w-auto object-contain"
-              />
-            </div>
-
-            <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-              <span className="h-3.5 sm:h-4 w-[1px] bg-green-500/30 shrink-0"></span>
-              <div className="overflow-hidden whitespace-nowrap max-w-[110px] xs:max-w-[160px] sm:max-w-none">
-                <span className="text-[9px] xs:text-[10px] sm:text-[11px] font-mono tracking-wider sm:tracking-widest uppercase text-green-400/90 flex items-center gap-1 sm:gap-1.5 animate-cyber-ticker">
-                  <Shield className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-green-400 shrink-0" />
-                  <span>PERU TECH WEEK // 2026</span>
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Botón Principal Navbar */}
-          <button
-            onClick={handleOpenCreateModal}
-            className="bg-transparent border-2 border-green-500 text-green-400 font-bold px-2.5 py-1 sm:px-4 sm:py-2 rounded text-[11px] sm:text-sm font-mono tracking-wider uppercase flex items-center gap-1 sm:gap-1.5 shadow-[0_0_15px_rgba(34,197,94,0.25)] hover:bg-gradient-to-r hover:from-green-500 hover:to-purple-600 hover:text-white hover:border-transparent hover:shadow-[0_0_20px_rgba(168,85,247,0.5)] active:scale-95 transition-all duration-300 cursor-pointer shrink-0 ml-2"
-          >
-            <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-            <span className="whitespace-nowrap">Crear Equipo</span>
-          </button>
-        </div>
-      </nav>
-
-      {/* Barra Sticky Header Flotante al hacer Scroll (> 80px) */}
+      {/* Barra Sticky Header Flotante al hacer Scroll (> 140px) */}
       <div
-        className={`fixed top-0 left-0 right-0 z-40 bg-black/90 backdrop-blur-md border-b border-green-500/30 py-2.5 shadow-[0_4px_30px_rgba(0,0,0,0.9)] transition-all duration-300 w-full ${scrollY > 80
-          ? 'opacity-100 translate-y-0 pointer-events-auto'
-          : 'opacity-0 -translate-y-full pointer-events-none'
-          }`}
+        className={`fixed top-0 left-0 right-0 z-40 bg-[#1E4B14]/90 backdrop-blur-md border-b border-white/20 py-2.5 shadow-lg shadow-black/10 transition-all duration-300 w-full ${
+          scrollY > 140
+            ? 'opacity-100 translate-y-0 pointer-events-auto'
+            : 'opacity-0 -translate-y-full pointer-events-none'
+        }`}
       >
-        <div className="max-w-screen-2xl mx-auto px-4 md:px-8 lg:px-12 w-full flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <h2 className="text-base sm:text-lg font-black tracking-wider uppercase font-sans text-gray-100">
-              Agrotech <span className="text-green-400">Challenge</span>
-            </h2>
+        <div className="max-w-7xl mx-auto px-4 md:px-8 w-full flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            <div className="bg-white rounded-full p-1 shadow-sm">
+              <Leaf className="w-4 h-4 text-[#3E9422]" />
+            </div>
+            <span className="font-display text-lg sm:text-xl tracking-tight text-white uppercase">
+              AgroTech <span className="text-[#C11776]">Challenge 2026</span>
+            </span>
           </div>
 
           <button
             onClick={handleOpenCreateModal}
-            className="bg-transparent border border-green-500 text-green-400 font-bold px-3 py-1 rounded text-xs font-mono tracking-wider uppercase flex items-center gap-1 shadow-[0_0_10px_rgba(34,197,94,0.2)] hover:bg-gradient-to-r hover:from-green-500 hover:to-purple-600 hover:text-white transition-all cursor-pointer"
+            className="rounded-full py-1.5 px-4 font-semibold text-xs sm:text-sm bg-[#C11776] hover:bg-[#A31163] text-white shadow-md shadow-[#C11776]/30 border border-white/20 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex items-center gap-1.5"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Crear Equipo</span>
@@ -578,330 +524,303 @@ export default function App() {
         </div>
       </div>
 
-      {/* Título Principal en el Hero */}
-      <div className="relative z-10 pt-6 sm:pt-8 md:pt-10 pb-1 md:pb-2 px-4 flex items-center justify-center">
-        <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-wider uppercase font-sans text-gray-100 leading-[1.08] text-center drop-shadow-[0_0_25px_rgba(34,197,94,0.25)]">
-          Agrotech{' '}
-          <span className="bg-clip-text text-transparent bg-gradient-to-r from-green-400 via-emerald-300 to-purple-400">
-            Challenge
-          </span>
-        </h1>
-      </div>
+      {/* ========================================================================= */}
+      {/* HERO SECTION COMPLETA: Encabezado, Título 2 Líneas, Badges, Foto & Aliados */}
+      {/* ========================================================================= */}
+      <HeroSection
+        onOpenRegister={handleOpenCreateModal}
+        onExploreClick={() => {
+          squadsRef.current?.scrollIntoView({ behavior: 'smooth' });
+        }}
+      />
 
-      {/* Hero Section complementaria con Reloj de la Hackathon y Fade Out dinámico */}
-      <section className="relative pb-4 md:pb-6 px-4 text-center overflow-hidden z-10">
-        <div className="max-w-4xl mx-auto relative z-10 flex flex-col items-center">
-          {/* Badge estilo Ciberseguridad / Quantum */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded border border-green-500/40 bg-green-500/10 text-green-400 text-[10px] md:text-xs font-mono uppercase tracking-widest font-semibold mb-2.5 md:mb-3 shadow-[0_0_15px_rgba(34,197,94,0.2)]">
-            <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-ping"></span>
-            <Activity className="w-3 h-3 md:w-3.5 md:h-3.5 text-purple-400" />
-            <span>SISTEMA DE ACCESO ACTIVO • FORMA TU EQUIPO</span>
-          </div>
-
-          <p className="text-green-50/70 text-xs sm:text-sm md:text-base max-w-xl font-normal leading-relaxed">
-            Plataforma de conformación de escuadrones, auditoría de vacantes y enlace directo por WhatsApp.
-          </p>
-
-          {/* Reloj / Cuenta Regresiva de la Hackathon (Fade Out dinámico en Scroll) */}
-          <div
-            className={`mt-4 md:mt-6 w-full max-w-sm sm:max-w-md md:max-w-2xl lg:max-w-3xl transition-all duration-500 ${scrollY > 80
-              ? 'opacity-0 -translate-y-6 pointer-events-none scale-95'
-              : 'opacity-100 translate-y-0 scale-100'
-              }`}
-          >
-            <div className="p-3.5 sm:p-4 md:p-6 lg:p-7 rounded-xl md:rounded-2xl bg-black/75 border border-green-500/40 backdrop-blur-md cyber-card shadow-[0_0_30px_rgba(34,197,94,0.2)] md:shadow-[0_0_45px_rgba(34,197,94,0.25)]">
-              <div className="flex items-center justify-between text-[10px] sm:text-xs md:text-sm font-mono text-zinc-400 uppercase tracking-widest border-b border-green-500/20 pb-2 md:pb-3 mb-3 md:mb-4">
-                <span className="flex items-center gap-1.5 md:gap-2 text-green-400 font-bold">
-                  <Clock className="w-3.5 h-3.5 md:w-4 md:h-4 text-purple-400 animate-pulse" />
-                  // INICIO_DE_HACKATHON
+      {/* ========================================================================= */}
+      {/* SECCIÓN COMPLEMENTARIA: CUENTA REGRESIVA & ESCUADRONES */}
+      {/* ========================================================================= */}
+      <div className="relative w-full bg-[#1E4B14] text-white pt-10 pb-16">
+        
+        {/* RELOJ / CUENTA REGRESIVA DE LA HACKATHON */}
+        <div className="max-w-4xl mx-auto px-4 mb-14 text-center">
+          <div className="rounded-3xl bg-white/10 backdrop-blur-md border border-white/25 shadow-lg shadow-black/5 p-5 sm:p-7">
+            <div className="flex flex-col sm:flex-row items-center justify-between border-b border-white/15 pb-3 mb-5 gap-2">
+              <div className="flex items-center gap-2">
+                <Clock className="w-4 h-4 text-[#C11776]" />
+                <span className="font-tech text-xs sm:text-sm font-bold uppercase tracking-wider text-white">
+                  Cuenta Regresiva para el Inicio del Reto
                 </span>
-                <span className="text-purple-400 font-bold">[16 OCT • 5:00 PM]</span>
               </div>
+              <span className="rounded-full py-0.5 px-3 bg-[#C11776] text-white text-[11px] font-tech font-bold uppercase">
+                16 Octubre • 5:00 PM
+              </span>
+            </div>
 
-              {/* Contadores Digitales en Tiempo Real */}
-              <div className="grid grid-cols-4 gap-2 sm:gap-3 md:gap-4 lg:gap-5 text-center font-mono">
-                <div className="bg-zinc-950/85 border border-green-500/25 rounded-lg md:rounded-xl p-2 sm:p-3 md:p-4 lg:p-5 hover:border-green-500/50 transition-colors">
-                  <span className="block text-xl sm:text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-black text-green-400 drop-shadow-[0_0_14px_rgba(34,197,94,0.7)]">
-                    {String(timeLeft.days).padStart(2, '0')}
-                  </span>
-                  <span className="text-[9px] sm:text-[10px] md:text-xs uppercase text-zinc-400 tracking-wider font-semibold mt-1 block">DÍAS</span>
-                </div>
-                <div className="bg-zinc-950/85 border border-green-500/25 rounded-lg md:rounded-xl p-2 sm:p-3 md:p-4 lg:p-5 hover:border-green-500/50 transition-colors">
-                  <span className="block text-xl sm:text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-black text-gray-100">
-                    {String(timeLeft.hours).padStart(2, '0')}
-                  </span>
-                  <span className="text-[9px] sm:text-[10px] md:text-xs uppercase text-zinc-400 tracking-wider font-semibold mt-1 block">HORAS</span>
-                </div>
-                <div className="bg-zinc-950/85 border border-green-500/25 rounded-lg md:rounded-xl p-2 sm:p-3 md:p-4 lg:p-5 hover:border-green-500/50 transition-colors">
-                  <span className="block text-xl sm:text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-black text-gray-100">
-                    {String(timeLeft.minutes).padStart(2, '0')}
-                  </span>
-                  <span className="text-[9px] sm:text-[10px] md:text-xs uppercase text-zinc-400 tracking-wider font-semibold mt-1 block">MIN</span>
-                </div>
-                <div className="bg-zinc-950/85 border border-purple-500/35 rounded-lg md:rounded-xl p-2 sm:p-3 md:p-4 lg:p-5 shadow-[0_0_18px_rgba(168,85,247,0.25)] hover:border-purple-500/60 transition-colors">
-                  <span className="block text-xl sm:text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-black text-purple-400 animate-pulse drop-shadow-[0_0_14px_rgba(168,85,247,0.7)]">
-                    {String(timeLeft.seconds).padStart(2, '0')}
-                  </span>
-                  <span className="text-[9px] sm:text-[10px] md:text-xs uppercase text-purple-400/90 tracking-wider font-semibold mt-1 block">SEG</span>
-                </div>
+            {/* Contadores Digitales en Tarjetas Blancas Limpias */}
+            <div className="grid grid-cols-4 gap-2.5 sm:gap-4 font-tech">
+              <div className="bg-white/95 rounded-2xl p-3 sm:p-5 text-[#1E4B14] shadow-md border border-white/80">
+                <span className="block text-2xl sm:text-4xl md:text-5xl font-black font-display tracking-tight text-[#1E4B14]">
+                  {String(timeLeft.days).padStart(2, '0')}
+                </span>
+                <span className="text-[10px] sm:text-xs uppercase text-gray-500 font-semibold tracking-wider block mt-1">
+                  Días
+                </span>
+              </div>
+              <div className="bg-white/95 rounded-2xl p-3 sm:p-5 text-[#1E4B14] shadow-md border border-white/80">
+                <span className="block text-2xl sm:text-4xl md:text-5xl font-black font-display tracking-tight text-[#1E4B14]">
+                  {String(timeLeft.hours).padStart(2, '0')}
+                </span>
+                <span className="text-[10px] sm:text-xs uppercase text-gray-500 font-semibold tracking-wider block mt-1">
+                  Horas
+                </span>
+              </div>
+              <div className="bg-white/95 rounded-2xl p-3 sm:p-5 text-[#1E4B14] shadow-md border border-white/80">
+                <span className="block text-2xl sm:text-4xl md:text-5xl font-black font-display tracking-tight text-[#1E4B14]">
+                  {String(timeLeft.minutes).padStart(2, '0')}
+                </span>
+                <span className="text-[10px] sm:text-xs uppercase text-gray-500 font-semibold tracking-wider block mt-1">
+                  Min
+                </span>
+              </div>
+              <div className="bg-white/95 rounded-2xl p-3 sm:p-5 text-[#C11776] shadow-md border border-white/80">
+                <span className="block text-2xl sm:text-4xl md:text-5xl font-black font-display tracking-tight text-[#C11776] animate-pulse">
+                  {String(timeLeft.seconds).padStart(2, '0')}
+                </span>
+                <span className="text-[10px] sm:text-xs uppercase text-[#C11776] font-semibold tracking-wider block mt-1">
+                  Seg
+                </span>
               </div>
             </div>
-          </div>
-
-          <div className="mt-4 md:mt-5 flex items-center gap-3">
-            <CyberBarcode label="SIDE EVENT-PERU TECH WEEK" />
           </div>
         </div>
-      </section>
 
-      {/* Infinite Marquee de Aliados Estratégicos */}
-      <AlliesMarquee />
-
-      {/* Main Content (Sección de Escuadrones con Animación Fade In Up) */}
-      <main
-        ref={squadsRef}
-        className={`flex-1 px-4 md:px-8 lg:px-12 py-6 sm:py-8 max-w-screen-2xl mx-auto w-full flex flex-col gap-6 relative z-10 transition-all duration-[800ms] ease-out ${isSquadsVisible
-          ? 'opacity-100 translate-y-0'
-          : 'opacity-0 translate-y-10'
+        {/* CONTENIDO PRINCIPAL: ESCUADRONES */}
+        <main
+          ref={squadsRef}
+          className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 flex flex-col gap-6 transition-all duration-700 ease-out ${
+            isSquadsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
-      >
-
-        {/* Banner si Google Sheets no está configurado */}
-        {!GOOGLE_SHEETS_URL && (
-          <div className="bg-black/80 border border-green-500/30 p-4 rounded-lg flex items-start sm:items-center justify-between gap-4 backdrop-blur-md shadow-[0_0_15px_rgba(34,197,94,0.15)] w-full">
-            <div className="flex items-center gap-3">
-              <div className="p-2 rounded bg-green-500/10 text-green-400 shrink-0 border border-green-500/30">
-                <Database className="w-4 h-4" />
+        >
+          {/* Banner si Google Sheets no está activo */}
+          {!GOOGLE_SHEETS_URL && (
+            <div className="bg-white/15 border border-white/30 p-4 rounded-2xl flex items-start sm:items-center justify-between gap-4 backdrop-blur-md shadow-lg shadow-black/5">
+              <div className="flex items-center gap-3">
+                <div className="p-2 rounded-full bg-white/20 text-white shrink-0">
+                  <Database className="w-4 h-4" />
+                </div>
+                <div>
+                  <p className="text-xs font-tech uppercase tracking-wider text-white font-bold">
+                    Modo Demostración Activo
+                  </p>
+                  <p className="text-xs text-white/80 mt-0.5">
+                    Utilizando datos de simulación local. Configura Google Sheets cuando desees guardar registros en vivo.
+                  </p>
+                </div>
               </div>
-              <div>
-                <p className="text-xs font-mono uppercase tracking-wider text-green-400 font-bold">// NÚCLEO GOOGLE SHEETS PENDIENTE</p>
-                <p className="text-xs text-green-50/70 mt-0.5">
-                  Establece la URL Web App en <code className="text-green-400 bg-zinc-950 px-1 py-0.5 rounded font-mono border border-green-500/30">GOOGLE_SHEETS_URL</code> dentro de <code className="text-purple-300 bg-zinc-950 px-1 py-0.5 rounded font-mono border border-purple-500/30">src/App.tsx</code>.
-                </p>
+              <span className="rounded-full py-1 px-3 text-[11px] font-tech uppercase font-bold bg-[#C11776] text-white shrink-0">
+                Simulación
+              </span>
+            </div>
+          )}
+
+          {/* Action Bar Header */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/20 w-full">
+            <div>
+              <div className="flex items-center gap-3">
+                <h2 className="text-2xl sm:text-3xl font-display tracking-tight uppercase text-white flex items-center gap-2">
+                  <Users className="w-6 h-6 text-[#4CA626]" />
+                  <span>Escuadrones Registrados</span>
+                </h2>
+
+                {/* Sincronización en vivo */}
+                {isSyncing ? (
+                  <span className="inline-flex items-center gap-1.5 text-xs font-tech uppercase font-semibold text-white bg-white/20 border border-white/30 px-2.5 py-0.5 rounded-full animate-pulse">
+                    <RefreshCw className="w-3 h-3 animate-spin" /> Actualizando
+                  </span>
+                ) : (
+                  <button
+                    onClick={() => fetchTeams(false)}
+                    className="p-1.5 text-white/70 hover:text-white rounded-full hover:bg-white/10 transition-colors cursor-pointer"
+                    title="Actualizar datos"
+                    aria-label="Actualizar datos"
+                  >
+                    <RefreshCw className="w-4 h-4" />
+                  </button>
+                )}
               </div>
+              <p className="text-xs sm:text-sm text-white/80 mt-1 font-sans">
+                Explora los equipos formados, consulta vacantes o postula como nuevo integrante.
+              </p>
             </div>
-            <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded border border-purple-500/40 bg-purple-500/10 text-purple-400 shrink-0">
-              SIMULACIÓN_ACTIVA
-            </span>
-          </div>
-        )}
 
-        {/* Action Bar (Header de la sección distribuido de extremo a extremo) */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-green-500/20 w-full">
-          <div>
-            <div className="flex items-center gap-2.5">
-              <h2 className="text-lg sm:text-xl md:text-2xl font-black tracking-wider uppercase font-sans text-gray-100 flex items-center gap-2">
-                <span className="text-green-400 font-mono font-bold select-none">&gt;_</span>
-                ESCUADRONES REGISTRADOS
-              </h2>
-
-              {/* Indicador de sincronización en vivo */}
-              {isSyncing ? (
-                <span className="inline-flex items-center gap-1.5 text-[10px] font-mono tracking-widest uppercase font-semibold text-green-400 bg-green-500/10 border border-green-500/40 px-2 py-0.5 rounded animate-pulse shadow-[0_0_10px_rgba(34,197,94,0.3)]">
-                  <RefreshCw className="w-2.5 h-2.5 animate-spin" /> ENLACE_ACTIVO
-                </span>
-              ) : (
-                <button
-                  onClick={() => fetchTeams(false)}
-                  className="p-1.5 text-zinc-400 hover:text-green-400 rounded hover:bg-zinc-950 border border-transparent hover:border-green-500/30 transition-all cursor-pointer"
-                  title="Sincronizar ahora"
-                  aria-label="Sincronizar ahora"
-                >
-                  <RefreshCw className="w-3.5 h-3.5" />
-                </button>
-              )}
-            </div>
-            <p className="text-xs text-green-50/70 mt-0.5">
-              Inspecciona los nodos de cada equipo, examina sus perfiles o postula como nuevo integrante.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={handleOpenCreateModal}
-              className="bg-transparent border-2 border-green-500 text-green-400 font-bold font-mono py-2 px-4 rounded flex items-center justify-center gap-2 transition-all duration-300 shadow-[0_0_15px_rgba(34,197,94,0.25)] hover:bg-gradient-to-r hover:from-green-500 hover:to-purple-600 hover:text-white hover:border-transparent hover:shadow-[0_0_20px_rgba(168,85,247,0.5)] active:scale-95 shrink-0 cursor-pointer text-xs sm:text-sm tracking-wider uppercase"
+              className="rounded-full py-2.5 px-6 font-bold text-sm bg-[#C11776] hover:bg-[#A31163] text-white shadow-lg shadow-[#C11776]/30 border border-white/20 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2 self-start sm:self-auto"
             >
               <Plus className="w-4 h-4" />
               <span>Crear Nuevo Equipo</span>
             </button>
           </div>
-        </div>
 
-        {/* Loading State Inicial */}
-        {isLoadingTeams && teams.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-24 gap-4">
-            <div className="relative">
-              <div className="w-14 h-14 rounded-full border-2 border-green-500/20 border-t-green-400 animate-spin shadow-[0_0_20px_rgba(34,197,94,0.4)]"></div>
-              <Cpu className="w-6 h-6 text-purple-400 absolute inset-0 m-auto animate-pulse" />
-            </div>
-            <div className="text-center">
-              <p className="text-sm font-semibold text-gray-100 font-mono uppercase tracking-wider">
-                SINCRONIZANDO TELEMETRÍA EN TIEMPO REAL...
-              </p>
-              <p className="text-xs text-green-400/80 font-mono mt-1">// ESTABLECIENDO CONEXIÓN CON GOOGLE SHEETS</p>
-            </div>
-          </div>
-        ) : fetchError && teams.length === 0 ? (
-          /* Error State */
-          <div className="bg-red-950/20 border border-red-500/40 rounded-lg p-6 text-center flex flex-col items-center gap-3">
-            <AlertTriangle className="w-7 h-7 text-red-400" />
-            <p className="text-xs sm:text-sm font-semibold text-red-300 font-mono">{fetchError}</p>
-            <button
-              onClick={() => fetchTeams(false)}
-              className="px-3.5 py-1.5 rounded bg-transparent hover:bg-red-500/20 text-red-400 text-xs font-mono uppercase tracking-wider transition-all flex items-center gap-1.5 border border-red-500/50 cursor-pointer"
-            >
-              <RefreshCw className="w-3.5 h-3.5" /> REINTENTAR_ENLACE
-            </button>
-          </div>
-        ) : teams.length === 0 ? (
-          /* Empty State */
-          <div className="bg-black/60 border border-green-500/30 rounded-xl p-12 text-center flex flex-col items-center gap-4 backdrop-blur-md cyber-card shadow-[0_0_20px_rgba(34,197,94,0.15)]">
-            <div className="p-3 rounded bg-zinc-950 border border-green-500/40 text-green-400 shadow-[0_0_15px_rgba(34,197,94,0.25)]">
-              <Users className="w-6 h-6" />
-            </div>
-            <div>
-              <h3 className="text-base font-bold text-gray-100 font-sans uppercase tracking-wider">
-                NINGÚN ESCUADRÓN DESPLEGADO AÚN
-              </h3>
-              <p className="text-xs text-green-50/70 mt-1 max-w-sm">
-                Sé el primer comandante en inicializar un nodo de equipo para el Agrotech Challenge 2026.
+          {/* Loading State */}
+          {isLoadingTeams && teams.length === 0 ? (
+            <div className="flex flex-col items-center justify-center py-20 gap-3">
+              <div className="w-12 h-12 rounded-full border-3 border-white/20 border-t-white animate-spin"></div>
+              <p className="text-sm font-tech uppercase tracking-wider text-white">
+                Cargando información de equipos...
               </p>
             </div>
-            <button
-              onClick={handleOpenCreateModal}
-              className="mt-1 bg-transparent border-2 border-green-500 text-green-400 font-bold font-mono py-2 px-4 rounded flex items-center gap-2 transition-all duration-300 active:scale-95 shadow-[0_0_15px_rgba(34,197,94,0.25)] hover:bg-gradient-to-r hover:from-green-500 hover:to-purple-600 hover:text-white hover:border-transparent hover:shadow-[0_0_20px_rgba(168,85,247,0.5)] cursor-pointer text-xs uppercase tracking-wider"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              <span>Inicializar Primer Equipo</span>
-            </button>
-          </div>
-        ) : (
-          /* Team Grid Responsivo - 1 col en móvil, 2 en tablet, 3 en desktop, 4 en desktop grande (XL) */
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 w-full">
-            {teams.map((team, index) => {
-              const isFull = team.membersCount >= team.maxMembers;
+          ) : fetchError && teams.length === 0 ? (
+            /* Error State */
+            <div className="bg-red-900/30 border border-red-400/40 rounded-2xl p-6 text-center flex flex-col items-center gap-3">
+              <AlertTriangle className="w-7 h-7 text-red-300" />
+              <p className="text-sm font-semibold text-red-200">{fetchError}</p>
+              <button
+                onClick={() => fetchTeams(false)}
+                className="rounded-full px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-tech uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer"
+              >
+                <RefreshCw className="w-3.5 h-3.5" /> Reintentar
+              </button>
+            </div>
+          ) : teams.length === 0 ? (
+            /* Empty State */
+            <div className="bg-white/15 border border-white/25 rounded-3xl p-12 text-center flex flex-col items-center gap-4 backdrop-blur-md shadow-lg shadow-black/5">
+              <div className="p-3.5 rounded-full bg-white text-[#3E9422] shadow-md">
+                <Users className="w-7 h-7" />
+              </div>
+              <div>
+                <h3 className="text-xl font-display uppercase tracking-tight text-white">
+                  Aún no hay escuadrones registrados
+                </h3>
+                <p className="text-xs sm:text-sm text-white/80 mt-1 max-w-sm font-sans">
+                  Sé el primer líder en fundar un equipo para el AgroTech Challenge 2026.
+                </p>
+              </div>
+              <button
+                onClick={handleOpenCreateModal}
+                className="mt-2 rounded-full py-2.5 px-6 font-bold text-sm bg-[#C11776] hover:bg-[#A31163] text-white shadow-lg shadow-[#C11776]/30 border border-white/20 transition-all duration-300 hover:scale-[1.02] cursor-pointer"
+              >
+                Crear el Primer Equipo
+              </button>
+            </div>
+          ) : (
+            /* Grid de Equipos con Tarjetas de Estilo Orgánico & Glassmorphism */
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 w-full">
+              {teams.map((team) => {
+                const isFull = team.membersCount >= team.maxMembers;
 
-              return (
-                <div
-                  key={team.id}
-                  style={{
-                    transitionDelay: isSquadsVisible ? `${Math.min(index * 90, 600)}ms` : '0ms',
-                  }}
-                  className={`bg-black/60 backdrop-blur-md border border-green-500/30 rounded-xl p-5 hover:border-purple-500 hover:shadow-[0_0_20px_rgba(168,85,247,0.45)] transition-all duration-700 ease-out flex flex-col gap-4 relative group cyber-card ${isSquadsVisible
-                    ? 'opacity-100 translate-y-0 scale-100'
-                    : 'opacity-0 translate-y-8 scale-[0.98]'
-                    }`}
-                >
-                  {/* Esquinas decorativas de ciberseguridad */}
-                  <div className="absolute top-0 left-0 w-2.5 h-2.5 border-t-2 border-l-2 border-green-400 group-hover:border-purple-400 transition-colors"></div>
-                  <div className="absolute top-0 right-0 w-2.5 h-2.5 border-t-2 border-r-2 border-green-400 group-hover:border-purple-400 transition-colors"></div>
-                  <div className="absolute bottom-0 left-0 w-2.5 h-2.5 border-b-2 border-l-2 border-green-400 group-hover:border-purple-400 transition-colors"></div>
-                  <div className="absolute bottom-0 right-0 w-2.5 h-2.5 border-b-2 border-r-2 border-green-400 group-hover:border-purple-400 transition-colors"></div>
-
-                  {/* Header de la tarjeta */}
-                  <div className="flex justify-between items-start gap-2">
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2 mb-1">
-                        <span className="text-[9px] font-mono text-zinc-500 uppercase tracking-widest">
-                          [NODE_{String(team.id).slice(-4)}]
+                return (
+                  <div
+                    key={team.id}
+                    className="bg-white/95 backdrop-blur-md border border-white/80 rounded-2xl p-5 shadow-lg shadow-black/5 hover:shadow-2xl hover:scale-[1.01] transition-all duration-300 flex flex-col gap-4 text-[#1E4B14] group"
+                  >
+                    {/* Header de la tarjeta */}
+                    <div className="flex justify-between items-start gap-2">
+                      <div className="min-w-0">
+                        <span className="text-[10px] font-tech text-gray-500 uppercase tracking-wider block mb-0.5">
+                          EQUIPO #{String(team.id).slice(-4)}
                         </span>
-                        <CyberBarcode label={`ID-${team.id}`} />
+                        <h3
+                          className="text-lg font-bold text-[#1E4B14] truncate font-sans tracking-tight"
+                          title={team.name}
+                        >
+                          {team.name}
+                        </h3>
                       </div>
-                      <h3
-                        className="text-base font-bold text-gray-100 truncate tracking-wide font-sans group-hover:text-green-300 transition-colors uppercase"
-                        title={team.name}
+
+                      {/* Badge LLENO / DISPONIBLE */}
+                      <span
+                        className={`rounded-full py-1 px-3 text-[11px] font-tech font-bold uppercase shrink-0 ${
+                          isFull
+                            ? 'bg-gray-200 text-gray-600'
+                            : 'bg-[#3E9422]/15 text-[#1E4B14] border border-[#3E9422]/30'
+                        }`}
                       >
-                        {team.name}
-                      </h3>
+                        {isFull ? 'Completo' : 'Disponible'}
+                      </span>
                     </div>
 
-                    {/* Badge Tech LLENO / DISPONIBLE */}
-                    <span
-                      className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold tracking-wider uppercase border shrink-0 transition-all ${isFull
-                        ? 'border-purple-500/50 bg-purple-500/10 text-purple-400 shadow-[0_0_10px_rgba(168,85,247,0.3)]'
-                        : 'border-green-500/50 bg-green-500/10 text-green-400 shadow-[0_0_10px_rgba(34,197,94,0.3)]'
+                    {/* Contador de capacidad */}
+                    <div className="flex items-center justify-between text-xs text-gray-600 font-tech">
+                      <span className="flex items-center gap-1.5 font-semibold">
+                        <Users className="w-3.5 h-3.5 text-[#3E9422]" />
+                        <span>Integrantes</span>
+                      </span>
+                      <span className="font-bold text-[#1E4B14]">
+                        {team.membersCount} / {team.maxMembers}
+                      </span>
+                    </div>
+
+                    {/* Barra de progreso */}
+                    <div className="w-full bg-gray-100 rounded-full h-2 overflow-hidden border border-gray-200">
+                      <div
+                        className={`h-full transition-all duration-500 rounded-full ${
+                          isFull
+                            ? 'bg-gray-400'
+                            : 'bg-gradient-to-r from-[#4CA626] to-[#3E9422]'
                         }`}
-                    >
-                      {isFull ? 'COMPLETO' : 'DISPONIBLE'}
-                    </span>
-                  </div>
+                        style={{ width: `${Math.min(100, (team.membersCount / team.maxMembers) * 100)}%` }}
+                      ></div>
+                    </div>
 
-                  {/* Contador de capacidad con font-mono */}
-                  <div className="flex items-center justify-between text-xs text-green-50/70 font-mono">
-                    <span className="flex items-center gap-1.5">
-                      <Users className="w-3.5 h-3.5 text-green-400" />
-                      <span>Tripulación</span>
-                    </span>
-                    <span className="font-bold text-gray-100 font-mono tracking-wider">
-                      {team.membersCount} / {team.maxMembers}
-                    </span>
-                  </div>
+                    {/* Botones de acción */}
+                    <div className="mt-auto pt-2 flex flex-col gap-2">
+                      <button
+                        onClick={() => handleOpenMembersModal(team)}
+                        className="w-full py-2 px-3 rounded-full text-xs font-tech font-semibold bg-gray-50 hover:bg-gray-100 text-[#1E4B14] border border-gray-200 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                      >
+                        <Eye className="w-3.5 h-3.5 text-[#3E9422]" />
+                        <span>Ver Integrantes ({team.membersCount})</span>
+                      </button>
 
-                  {/* Barra de progreso fina tech */}
-                  <div className="w-full bg-black rounded-full h-1.5 overflow-hidden border border-green-500/20">
-                    <div
-                      className={`h-full transition-all duration-500 ${isFull
-                        ? 'bg-gradient-to-r from-purple-600 to-fuchsia-500 shadow-[0_0_8px_rgba(168,85,247,0.7)]'
-                        : 'bg-gradient-to-r from-green-500 to-emerald-400 shadow-[0_0_8px_rgba(34,197,94,0.7)]'
+                      <button
+                        disabled={isFull}
+                        onClick={() => handleOpenJoinModal(team.name)}
+                        className={`w-full py-2.5 rounded-full font-bold font-tech flex items-center justify-center gap-1.5 transition-all duration-300 text-xs uppercase tracking-wider ${
+                          isFull
+                            ? 'bg-gray-100 text-gray-400 cursor-not-allowed border border-gray-200'
+                            : 'bg-[#C11776] hover:bg-[#A31163] text-white shadow-md shadow-[#C11776]/25 hover:scale-[1.02] cursor-pointer'
                         }`}
-                      style={{ width: `${Math.min(100, (team.membersCount / team.maxMembers) * 100)}%` }}
-                    ></div>
+                      >
+                        {isFull ? (
+                          <>
+                            <Lock className="w-3.5 h-3.5" /> Equipo Lleno
+                          </>
+                        ) : (
+                          <>
+                            <span>Unirse al Equipo</span>
+                            <ChevronRight className="w-3.5 h-3.5" />
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
+                );
+              })}
+            </div>
+          )}
 
-                  {/* Botones de acción */}
-                  <div className="mt-auto pt-2 flex flex-col gap-2">
-                    {/* Botón Ver Integrantes */}
-                    <button
-                      onClick={() => handleOpenMembersModal(team)}
-                      className="w-full py-2 px-3 rounded text-xs font-mono font-medium bg-black/80 hover:bg-zinc-950 text-green-400 hover:text-purple-300 border border-green-500/30 hover:border-purple-500/60 flex items-center justify-center gap-2 transition-all duration-300 cursor-pointer shadow-[0_0_10px_rgba(34,197,94,0.1)] hover:shadow-[0_0_15px_rgba(168,85,247,0.3)]"
-                    >
-                      <Eye className="w-3.5 h-3.5 text-green-400 group-hover:text-purple-400 transition-colors" />
-                      <span>Ver Integrantes ({team.membersCount})</span>
-                    </button>
+          {/* Footer del Evento */}
+          <footer className="w-full flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-tech text-white/70 py-8 border-t border-white/20 mt-10">
+            <div className="flex items-center gap-2">
+              <Leaf className="w-4 h-4 text-[#4CA626]" />
+              <span>AgroTech Challenge 2026 • Innovación Tangible de Campo</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span>Organizado en el marco de PERU TECH WEEK</span>
+              <span>•</span>
+              <a
+                href="https://github.com/AxelC2code"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white hover:text-[#C11776] underline underline-offset-2 transition-colors font-semibold"
+              >
+                AxelC2code
+              </a>
+            </div>
+          </footer>
 
-                    {/* Botón Unirse al equipo con reglas de diseño Cyberpunk */}
-                    <button
-                      disabled={isFull}
-                      onClick={() => handleOpenJoinModal(team.name)}
-                      className={`w-full py-2.5 rounded font-bold font-mono flex items-center justify-center gap-2 transition-all duration-300 text-xs tracking-wider uppercase ${isFull
-                        ? 'bg-black/60 text-zinc-600 border border-zinc-800/80 cursor-not-allowed'
-                        : 'bg-transparent border-2 border-green-500 text-green-400 hover:bg-gradient-to-r hover:from-green-500 hover:to-purple-600 hover:text-white hover:border-transparent hover:shadow-[0_0_20px_rgba(168,85,247,0.5)] cursor-pointer active:scale-98 shadow-[0_0_15px_rgba(34,197,94,0.2)]'
-                        }`}
-                    >
-                      {isFull ? (
-                        <>
-                          <Lock className="w-3.5 h-3.5" /> Nodo Lleno
-                        </>
-                      ) : (
-                        <>
-                          Vincularse al equipo <ChevronRight className="w-3.5 h-3.5" />
-                        </>
-                      )}
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
+        </main>
+      </div>
 
-        {/* Footer info tag */}
-        <footer className="w-full flex flex-row items-center justify-center gap-2 text-[10px] sm:text-xs font-mono text-zinc-500 py-6 border-t border-green-500/20 mt-6 text-center flex-wrap px-4">
-          <Zap className="w-3.5 h-3.5 text-green-400 animate-pulse shrink-0" />
-          <span className="tracking-wider sm:tracking-widest leading-relaxed">
-            // AGROTECH CHALLENGE 2026 • BY{' '}
-            <a
-              href="https://github.com/AxelC2code"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-green-400 hover:text-purple-400 transition-colors underline underline-offset-4 decoration-green-500/50 hover:decoration-purple-400 font-bold inline-block"
-            >
-              AxelC2code
-            </a>{' '}
-            //
-          </span>
-        </footer>
-      </main>
     </div>
   );
 }

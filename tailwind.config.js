@@ -4,38 +4,43 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
-  darkMode: 'class',
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
-        tech: ['"Chakra Petch"', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
+        display: ['"Bebas Neue"', '"Anton"', 'Impact', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', '"Outfit"', 'sans-serif'],
+        tech: ['"Space Grotesk"', 'sans-serif'],
       },
       colors: {
-        cyber: {
-          black: '#000000',
-          dark: '#050508',
-          card: 'rgba(10, 10, 15, 0.65)',
-          green: '#22c55e',
-          'neon-green': '#00ff66',
-          purple: '#a855f7',
-          magenta: '#d946ef',
+        brand: {
+          green: '#4CA626',
+          'green-dark': '#3E9422',
+          forest: '#1E4B14',
+          'forest-dark': '#13330c',
+          magenta: '#C11776',
+          'magenta-hover': '#A31163',
+          'magenta-bright': '#D81B60',
         },
       },
       boxShadow: {
-        'neon-green': '0 0 20px rgba(34, 197, 94, 0.4)',
-        'neon-purple': '0 0 20px rgba(168, 85, 247, 0.45)',
-        'cyber-glow': '0 0 25px rgba(168, 85, 247, 0.35), 0 0 10px rgba(34, 197, 94, 0.2)',
+        'natural': '0 10px 30px -5px rgba(0, 0, 0, 0.05)',
+        'natural-lg': '0 20px 40px -10px rgba(30, 75, 20, 0.15)',
+        'magenta-glow': '0 12px 28px -6px rgba(193, 23, 118, 0.35)',
+        'card-glass': '0 15px 35px 0 rgba(0, 0, 0, 0.08)',
       },
       keyframes: {
         marquee: {
           '0%': { transform: 'translateX(0%)' },
           '100%': { transform: 'translateX(-50%)' },
         },
+        float: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-6px)' },
+        },
       },
       animation: {
-        marquee: 'marquee 30s linear infinite',
+        marquee: 'marquee 32s linear infinite',
+        float: 'float 5s ease-in-out infinite',
       },
     },
   },
