@@ -504,7 +504,7 @@ export default function App() {
             : 'opacity-0 -translate-y-full pointer-events-none'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 md:px-8 w-full flex items-center justify-between">
+        <div className="w-full px-4 sm:px-8 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="bg-white rounded-full p-1 shadow-sm">
               <Leaf className="w-4 h-4 text-[#3E9422]" />
@@ -540,7 +540,7 @@ export default function App() {
       <div className="relative w-full bg-[#1E4B14] text-white pt-10 pb-16">
         
         {/* RELOJ / CUENTA REGRESIVA DE LA HACKATHON */}
-        <div className="max-w-4xl mx-auto px-4 mb-14 text-center">
+        <div className="w-full px-4 sm:px-8 mb-14 text-center">
           <div className="rounded-3xl bg-white/10 backdrop-blur-md border border-white/25 shadow-lg shadow-black/5 p-5 sm:p-7">
             <div className="flex flex-col sm:flex-row items-center justify-between border-b border-white/15 pb-3 mb-5 gap-2">
               <div className="flex items-center gap-2">
@@ -595,7 +595,7 @@ export default function App() {
         {/* CONTENIDO PRINCIPAL: ESCUADRONES */}
         <main
           ref={squadsRef}
-          className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 flex flex-col gap-6 transition-all duration-700 ease-out ${
+          className={`w-full px-4 sm:px-8 flex flex-col gap-6 transition-all duration-700 ease-out ${
             isSquadsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
         >

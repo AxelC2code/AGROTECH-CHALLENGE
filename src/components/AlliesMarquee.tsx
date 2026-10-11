@@ -45,7 +45,7 @@ export const alliados: Ally[] = [
 
 export function AlliesBar() {
   return (
-    <div className="w-full max-w-6xl mx-auto px-4 mt-10 md:mt-14">
+    <div className="w-full px-4 sm:px-8 mt-10 md:mt-14">
       {/* Etiqueta / Subtítulo */}
       <div className="flex items-center justify-center gap-2 mb-3">
         <span className="w-1.5 h-1.5 rounded-full bg-[#C11776]"></span>
@@ -82,7 +82,7 @@ export function AlliesBar() {
 export function AlliesMarquee() {
   return (
     <section className="w-full py-6 md:py-8 overflow-hidden relative z-10">
-      <div className="max-w-6xl mx-auto px-4">
+      <div className="w-full px-4 sm:px-8">
         {/* Etiqueta Superior */}
         <div className="flex items-center justify-center gap-2 mb-4">
           <span className="w-2 h-2 rounded-full bg-[#C11776]"></span>

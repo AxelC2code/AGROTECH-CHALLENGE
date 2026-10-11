@@ -53,7 +53,7 @@ export function HeroSection({ onOpenRegister, onExploreClick }: HeroSectionProps
       {/* ========================================================================= */}
       {/* 1. ENCABEZADO / NAVBAR SUPERIOR CONTEXTUAL */}
       {/* ========================================================================= */}
-      <header className="relative z-30 w-full pt-4 sm:pt-6 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto">
+      <header className="relative z-30 w-full pt-4 sm:pt-6 px-4 sm:px-8">
         <nav className="w-full rounded-2xl md:rounded-full bg-white/20 backdrop-blur-md border border-white/30 shadow-lg shadow-black/5 py-3 px-4 sm:px-6 flex items-center justify-between transition-all">
           {/* Logo y Badge de Iniciativa */}
           <div className="flex items-center gap-3">
@@ -100,7 +100,7 @@ export function HeroSection({ onOpenRegister, onExploreClick }: HeroSectionProps
       {/* ========================================================================= */}
       {/* 2. HERO PRINCIPAL: DOS COLUMNAS (CONTENIDO + TARJETA GLASSMORPHISM FOTO) */}
       {/* ========================================================================= */}
-      <section className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 pt-8 sm:pt-12 md:pt-16 pb-12 sm:pb-16 lg:pb-20">
+      <section className="relative z-20 w-full px-4 sm:px-8 pt-8 sm:pt-12 md:pt-16 pb-12 sm:pb-16 lg:pb-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           
           {/* COLUMNA IZQUIERDA: TIPOGRAFÍA, BADGES Y CTA (7 columnas en desktop) */}
