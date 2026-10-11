@@ -447,13 +447,12 @@ export default function App() {
     <div className="min-h-screen text-white flex flex-col font-sans bg-gradient-to-b from-[#3E9422] via-[#1E4B14] to-[#13330c] selection:bg-[#C11776] selection:text-white relative overflow-x-hidden">
       {/* Textura y overlay orgánico principal de la aplicación */}
       <div className="fixed inset-0 pointer-events-none agro-texture-overlay opacity-90 z-0"></div>
-      
+
       {/* Splash Screen / Loader con Logo Oficial PERU TECH WEEK */}
       {isPreloaderMounted && (
         <div
-          className={`fixed inset-0 z-50 bg-gradient-to-b from-[#3E9422] via-[#1E4B14] to-[#13330c] flex flex-col items-center justify-center transition-opacity duration-700 ease-out px-4 select-none ${
-            isLoaded ? 'opacity-0 pointer-events-none' : 'opacity-100'
-          }`}
+          className={`fixed inset-0 z-50 bg-gradient-to-b from-[#3E9422] via-[#1E4B14] to-[#13330c] flex flex-col items-center justify-center transition-opacity duration-700 ease-out px-4 select-none ${isLoaded ? 'opacity-0 pointer-events-none' : 'opacity-100'
+            }`}
         >
           {/* Textura orgánica sutil de fondo */}
           <div className="absolute inset-0 pointer-events-none agro-texture-overlay opacity-80"></div>
@@ -516,11 +515,10 @@ export default function App() {
 
       {/* Barra Sticky Header Flotante al hacer Scroll (> 140px) */}
       <div
-        className={`fixed top-0 left-0 right-0 z-40 bg-[#1E4B14]/90 backdrop-blur-md border-b border-white/20 py-2.5 shadow-lg shadow-black/10 transition-all duration-300 w-full ${
-          scrollY > 140
+        className={`fixed top-0 left-0 right-0 z-40 bg-[#1E4B14]/90 backdrop-blur-md border-b border-white/20 py-2.5 shadow-lg shadow-black/10 transition-all duration-300 w-full ${scrollY > 140
             ? 'opacity-100 translate-y-0 pointer-events-auto'
             : 'opacity-0 -translate-y-full pointer-events-none'
-        }`}
+          }`}
       >
         <div className="w-full px-4 sm:px-8 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
@@ -556,7 +554,7 @@ export default function App() {
       {/* SECCIÓN COMPLEMENTARIA: CUENTA REGRESIVA & ESCUADRONES */}
       {/* ========================================================================= */}
       <div className="relative w-full text-white pt-10 pb-16 z-10">
-        
+
         {/* RELOJ / CUENTA REGRESIVA DE LA HACKATHON */}
         <div className="w-full px-4 sm:px-8 mb-14 text-center">
           <div className="rounded-3xl bg-white/10 backdrop-blur-md border border-white/25 shadow-lg shadow-black/5 p-5 sm:p-7">
@@ -613,9 +611,8 @@ export default function App() {
         {/* CONTENIDO PRINCIPAL: ESCUADRONES */}
         <main
           ref={squadsRef}
-          className={`w-full px-4 sm:px-8 flex flex-col gap-6 transition-all duration-700 ease-out ${
-            isSquadsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
+          className={`w-full px-4 sm:px-8 flex flex-col gap-6 transition-all duration-700 ease-out ${isSquadsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            }`}
         >
           {/* Banner si Google Sheets no está activo */}
           {!GOOGLE_SHEETS_URL && (
@@ -746,11 +743,10 @@ export default function App() {
 
                       {/* Badge LLENO / DISPONIBLE */}
                       <span
-                        className={`rounded-full py-1 px-3 text-[11px] font-tech font-bold uppercase shrink-0 ${
-                          isFull
+                        className={`rounded-full py-1 px-3 text-[11px] font-tech font-bold uppercase shrink-0 ${isFull
                             ? 'bg-gray-200 text-gray-600'
                             : 'bg-[#3E9422]/15 text-[#1E4B14] border border-[#3E9422]/30'
-                        }`}
+                          }`}
                       >
                         {isFull ? 'Completo' : 'Disponible'}
                       </span>
@@ -770,11 +766,10 @@ export default function App() {
                     {/* Barra de progreso */}
                     <div className="w-full bg-gray-100 rounded-full h-2 overflow-hidden border border-gray-200">
                       <div
-                        className={`h-full transition-all duration-500 rounded-full ${
-                          isFull
+                        className={`h-full transition-all duration-500 rounded-full ${isFull
                             ? 'bg-gray-400'
                             : 'bg-gradient-to-r from-[#4CA626] to-[#3E9422]'
-                        }`}
+                          }`}
                         style={{ width: `${Math.min(100, (team.membersCount / team.maxMembers) * 100)}%` }}
                       ></div>
                     </div>
@@ -792,11 +787,10 @@ export default function App() {
                       <button
                         disabled={isFull}
                         onClick={() => handleOpenJoinModal(team.name)}
-                        className={`w-full py-2.5 rounded-full font-bold font-tech flex items-center justify-center gap-1.5 transition-all duration-300 text-xs uppercase tracking-wider ${
-                          isFull
+                        className={`w-full py-2.5 rounded-full font-bold font-tech flex items-center justify-center gap-1.5 transition-all duration-300 text-xs uppercase tracking-wider ${isFull
                             ? 'bg-gray-100 text-gray-400 cursor-not-allowed border border-gray-200'
                             : 'bg-[#C11776] hover:bg-[#A31163] text-white shadow-md shadow-[#C11776]/25 hover:scale-[1.02] cursor-pointer'
-                        }`}
+                          }`}
                       >
                         {isFull ? (
                           <>
@@ -822,7 +816,7 @@ export default function App() {
               <Leaf className="w-4 h-4 text-[#4CA626]" />
               <span>AgroTech Challenge 2026 • Innovación Tangible de Campo</span>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2">
               <span>Organizado en el marco de PERU TECH WEEK</span>
               <span>•</span>
               <a
@@ -832,6 +826,13 @@ export default function App() {
                 className="text-white hover:text-[#C11776] underline underline-offset-2 transition-colors font-semibold"
               >
                 AxelC2code
+              </a>
+              <span>•</span>
+              <a
+                href="mailto:danitzaparedes11@gmail.com"
+                className="text-white hover:text-[#C11776] underline underline-offset-2 transition-colors font-semibold"
+              >
+                DanitzaP
               </a>
             </div>
           </footer>

@@ -102,10 +102,10 @@ export function HeroSection({ onOpenRegister, onExploreClick }: HeroSectionProps
       {/* ========================================================================= */}
       <section className="relative z-20 w-full px-4 sm:px-8 pt-8 sm:pt-12 md:pt-16 pb-12 sm:pb-16 lg:pb-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          
+
           {/* COLUMNA IZQUIERDA: TIPOGRAFÍA, BADGES Y CTA (7 columnas en desktop) */}
           <div className="lg:col-span-7 flex flex-col items-start text-left">
-            
+
             {/* GRUPO DE PASTILLAS / BADGES EN FORMA DE CÁPSULA */}
             <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-5 sm:mb-6">
               {/* Badge Magenta Destacado */}
@@ -142,8 +142,8 @@ export function HeroSection({ onOpenRegister, onExploreClick }: HeroSectionProps
                 HACKATHON DE INNOVACIÓN AGRÍCOLA & BIOECONOMÍA
               </p>
               <p className="mt-2 text-sm sm:text-base text-white/85 font-sans leading-relaxed">
-                48 horas para prototipar tecnología tangible de campo: telemetría IoT en cultivos, 
-                visión artificial para detección de plagas, gestión de recursos hídricos y robótica 
+                48 horas para prototipar tecnología tangible de campo: telemetría IoT en cultivos,
+                visión artificial para detección de plagas, gestión de recursos hídricos y robótica
                 aplicada a la agricultura peruana.
               </p>
             </div>
@@ -207,13 +207,13 @@ export function HeroSection({ onOpenRegister, onExploreClick }: HeroSectionProps
 
           {/* COLUMNA DERECHA: TARJETA FLOTANTE GLASSMORPHISM CON FOTOGRAFÍA REAL DE CAMPO */}
           <div className="lg:col-span-5 relative mt-4 lg:mt-0">
-            
+
             {/* Resplandor orgánico posterior */}
             <div className="absolute -inset-2 bg-gradient-to-tr from-[#3E9422] to-white/30 rounded-3xl blur-2xl opacity-40 -z-10"></div>
 
             {/* Tarjeta Flotante Principal Glassmorphism */}
             <div className="relative rounded-3xl bg-white/20 backdrop-blur-md border border-white/30 shadow-2xl shadow-green-950/20 p-3 sm:p-4.5 transition-all duration-500">
-              
+
               {/* Contenedor de la Fotografía Documental Real */}
               <div className="relative rounded-2xl overflow-hidden aspect-[4/3] bg-[#1E4B14] shadow-inner group">
                 <img
