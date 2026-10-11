@@ -444,7 +444,9 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen text-white flex flex-col font-sans bg-[#3E9422] selection:bg-[#C11776] selection:text-white relative">
+    <div className="min-h-screen text-white flex flex-col font-sans bg-gradient-to-b from-[#3E9422] via-[#1E4B14] to-[#13330c] selection:bg-[#C11776] selection:text-white relative overflow-x-hidden">
+      {/* Textura y overlay orgánico principal de la aplicación */}
+      <div className="fixed inset-0 pointer-events-none agro-texture-overlay opacity-90 z-0"></div>
       
       {/* Preloader Orgánico Elegante */}
       {isPreloaderMounted && (
@@ -537,7 +539,7 @@ export default function App() {
       {/* ========================================================================= */}
       {/* SECCIÓN COMPLEMENTARIA: CUENTA REGRESIVA & ESCUADRONES */}
       {/* ========================================================================= */}
-      <div className="relative w-full bg-[#1E4B14] text-white pt-10 pb-16">
+      <div className="relative w-full text-white pt-10 pb-16 z-10">
         
         {/* RELOJ / CUENTA REGRESIVA DE LA HACKATHON */}
         <div className="w-full px-4 sm:px-8 mb-14 text-center">

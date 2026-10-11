@@ -32,7 +32,7 @@ export function HeroSection({ onOpenRegister, onExploreClick }: HeroSectionProps
   }, []);
 
   return (
-    <div className="relative w-full overflow-hidden bg-gradient-to-b from-[#4CA626] via-[#3E9422] to-[#1E4B14] text-white">
+    <div className="relative w-full overflow-hidden bg-gradient-to-b from-transparent via-[#1E4B14]/20 to-transparent text-white z-10">
       {/* Capa de textura orgánica y halos de luz natural (Efecto sol de campo, no neón) */}
       <div className="absolute inset-0 pointer-events-none agro-texture-overlay opacity-90"></div>
 
