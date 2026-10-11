@@ -56,7 +56,7 @@ export function AlliesBar() {
       </div>
 
       {/* Contenedor tipo cápsula horizontal alargada */}
-      <div className="w-full rounded-2xl md:rounded-full bg-white/20 backdrop-blur-md border border-white/30 shadow-lg shadow-black/5 py-3.5 px-4 sm:px-8">
+      <div className="w-full mx-auto rounded-2xl md:rounded-full bg-white/20 backdrop-blur-md border border-white/30 shadow-lg shadow-black/5 py-3.5 px-4 sm:px-8">
         <div className="flex flex-wrap items-center justify-center md:justify-between gap-4 sm:gap-6 md:gap-8">
           {alliados.map((aliado) => (
             <div
@@ -93,7 +93,7 @@ export function AlliesMarquee() {
         </div>
 
         {/* Cápsula Horizontal Alargada */}
-        <div className="w-full rounded-3xl md:rounded-full bg-white/20 backdrop-blur-md border border-white/30 shadow-lg shadow-black/5 py-3 sm:py-4 px-4 sm:px-6 overflow-hidden">
+        <div className="w-full mx-auto rounded-3xl md:rounded-full bg-white/20 backdrop-blur-md border border-white/30 shadow-lg shadow-black/5 py-3 sm:py-4 px-4 sm:px-6 overflow-hidden">
           <div
             className="w-full overflow-hidden select-none"
             style={{

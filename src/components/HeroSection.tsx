@@ -8,8 +8,7 @@ import {
   Wifi,
   Award,
   ChevronDown,
-  Layers,
-  Leaf
+  Layers
 } from 'lucide-react';
 import { AlliesBar } from './AlliesMarquee';
 
@@ -54,11 +53,15 @@ export function HeroSection({ onOpenRegister, onExploreClick }: HeroSectionProps
       {/* 1. ENCABEZADO / NAVBAR SUPERIOR CONTEXTUAL */}
       {/* ========================================================================= */}
       <header className="relative z-30 w-full pt-4 sm:pt-6 px-4 sm:px-8">
-        <nav className="w-full rounded-2xl md:rounded-full bg-white/20 backdrop-blur-md border border-white/30 shadow-lg shadow-black/5 py-3 px-4 sm:px-6 flex items-center justify-between transition-all">
+        <nav className="w-full mx-auto rounded-2xl md:rounded-full bg-white/20 backdrop-blur-md border border-white/30 shadow-lg shadow-black/5 py-3 px-4 sm:px-6 flex items-center justify-between transition-all">
           {/* Logo y Badge de Iniciativa */}
           <div className="flex items-center gap-3">
-            <div className="bg-white rounded-full p-1.5 sm:p-2 shadow-sm flex items-center justify-center shrink-0">
-              <Leaf className="w-4 h-4 sm:w-5 sm:h-5 text-[#3E9422]" />
+            <div className="bg-white rounded-full p-1 sm:p-1.5 shadow-sm mx-auto flex justify-center items-center shrink-0 w-8 h-8 sm:w-10 sm:h-10 overflow-hidden border border-white/80">
+              <img
+                src="/PERU%20TECH%20WEEK.png"
+                alt="Logo Oficial Peru Tech Week"
+                className="w-full h-full object-contain"
+              />
             </div>
             <div className="flex flex-col">
               <span className="font-display text-lg sm:text-xl tracking-tight leading-none text-white drop-shadow-sm uppercase">
@@ -71,16 +74,16 @@ export function HeroSection({ onOpenRegister, onExploreClick }: HeroSectionProps
           </div>
 
           {/* Badges de Navegación / Datos Rápidos (Desktop) */}
-          <div className="hidden lg:flex items-center gap-2.5">
-            <span className="rounded-full py-1.5 px-3.5 font-semibold text-xs bg-white/15 backdrop-blur-md border border-white/30 text-white flex items-center gap-1.5">
+          <div className="hidden lg:flex items-center justify-center gap-2.5 mx-auto">
+            <span className="rounded-full py-1.5 px-3.5 font-semibold text-xs bg-white/15 backdrop-blur-md border border-white/30 text-white mx-auto flex justify-center items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5 text-white/90" />
               17 - 18 Octubre
             </span>
-            <span className="rounded-full py-1.5 px-3.5 font-semibold text-xs bg-white/15 backdrop-blur-md border border-white/30 text-white flex items-center gap-1.5">
+            <span className="rounded-full py-1.5 px-3.5 font-semibold text-xs bg-white/15 backdrop-blur-md border border-white/30 text-white mx-auto flex justify-center items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 text-white/90" />
               Trujillo, Perú
             </span>
-            <span className="rounded-full py-1.5 px-3.5 font-semibold text-xs bg-white/25 text-white border border-white/30 flex items-center gap-1.5">
+            <span className="rounded-full py-1.5 px-3.5 font-semibold text-xs bg-white/25 text-white border border-white/30 mx-auto flex justify-center items-center gap-1.5">
               <Radio className="w-3.5 h-3.5 text-emerald-200 animate-pulse" />
               Convocatoria Abierta
             </span>
@@ -89,7 +92,7 @@ export function HeroSection({ onOpenRegister, onExploreClick }: HeroSectionProps
           {/* Botón CTA Navbar */}
           <button
             onClick={onOpenRegister}
-            className="rounded-full py-1.5 px-4 sm:py-2 sm:px-5 font-semibold text-xs sm:text-sm bg-[#C11776] hover:bg-[#A31163] text-white shadow-lg shadow-[#C11776]/30 border border-white/20 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex items-center gap-1.5"
+            className="rounded-full py-1.5 px-4 sm:py-2 sm:px-5 font-semibold text-xs sm:text-sm bg-[#C11776] hover:bg-[#A31163] text-white shadow-lg shadow-[#C11776]/30 border border-white/20 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex justify-center items-center gap-1.5"
           >
             <span>Inscribir Equipo</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -109,19 +112,19 @@ export function HeroSection({ onOpenRegister, onExploreClick }: HeroSectionProps
             {/* GRUPO DE PASTILLAS / BADGES EN FORMA DE CÁPSULA */}
             <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-5 sm:mb-6">
               {/* Badge Magenta Destacado */}
-              <span className="rounded-full py-1.5 px-4 font-semibold text-xs sm:text-sm bg-[#C11776] text-white shadow-lg shadow-[#C11776]/25 border border-white/25 flex items-center gap-1.5">
+              <span className="rounded-full py-1.5 px-4 font-semibold text-xs sm:text-sm bg-[#C11776] text-white shadow-lg shadow-[#C11776]/25 border border-white/25 flex justify-center items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" />
                 Challenge 2026
               </span>
 
               {/* Badge Blanco con Texto Verde Bosque */}
-              <span className="rounded-full py-1.5 px-4 font-semibold text-xs sm:text-sm bg-white text-[#1E4B14] shadow-lg shadow-black/5 border border-white/40 flex items-center gap-1.5">
+              <span className="rounded-full py-1.5 px-4 font-semibold text-xs sm:text-sm bg-white text-[#1E4B14] shadow-lg shadow-black/5 border border-white/40 flex justify-center items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5 text-[#3E9422]" />
                 17 - 18 Octubre
               </span>
 
               {/* Badge Traslúcido Suave */}
-              <span className="rounded-full py-1.5 px-4 font-semibold text-xs sm:text-sm bg-white/20 backdrop-blur-md text-white border border-white/30 flex items-center gap-1.5">
+              <span className="rounded-full py-1.5 px-4 font-semibold text-xs sm:text-sm bg-white/20 backdrop-blur-md text-white border border-white/30 flex justify-center items-center gap-1.5">
                 <MapPin className="w-3.5 h-3.5 text-white/90" />
                 Valle Santa Catalina • Trujillo
               </span>
@@ -150,16 +153,16 @@ export function HeroSection({ onOpenRegister, onExploreClick }: HeroSectionProps
 
             {/* ESPECIFICACIONES TÉCNICAS RÁPIDAS (Badges de Categoría) */}
             <div className="mt-5 flex flex-wrap gap-2 text-xs font-tech text-white/90">
-              <span className="rounded-full py-1 px-3 bg-white/10 backdrop-blur-sm border border-white/20">
+              <span className="rounded-full py-1 px-3 bg-white/10 backdrop-blur-sm border border-white/20 flex justify-center items-center">
                 #IoT Agrícola
               </span>
-              <span className="rounded-full py-1 px-3 bg-white/10 backdrop-blur-sm border border-white/20">
+              <span className="rounded-full py-1 px-3 bg-white/10 backdrop-blur-sm border border-white/20 flex justify-center items-center">
                 #Riego Inteligente
               </span>
-              <span className="rounded-full py-1 px-3 bg-white/10 backdrop-blur-sm border border-white/20">
+              <span className="rounded-full py-1 px-3 bg-white/10 backdrop-blur-sm border border-white/20 flex justify-center items-center">
                 #Drones & Satelital
               </span>
-              <span className="rounded-full py-1 px-3 bg-white/10 backdrop-blur-sm border border-white/20">
+              <span className="rounded-full py-1 px-3 bg-white/10 backdrop-blur-sm border border-white/20 flex justify-center items-center">
                 #Hardware Libre
               </span>
             </div>

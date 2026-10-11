@@ -522,8 +522,12 @@ export default function App() {
       >
         <div className="w-full px-4 sm:px-8 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="bg-white rounded-full p-1 shadow-sm">
-              <Leaf className="w-4 h-4 text-[#3E9422]" />
+            <div className="bg-white rounded-full p-1 shadow-sm w-7 h-7 sm:w-8 sm:h-8 mx-auto flex justify-center items-center shrink-0 overflow-hidden border border-white/80">
+              <img
+                src="/PERU%20TECH%20WEEK.png"
+                alt="Logo Oficial Peru Tech Week"
+                className="w-full h-full object-contain"
+              />
             </div>
             <span className="font-display text-lg sm:text-xl tracking-tight text-white uppercase">
               AgroTech <span className="text-[#C11776]">Challenge 2026</span>
@@ -532,7 +536,7 @@ export default function App() {
 
           <button
             onClick={handleOpenCreateModal}
-            className="rounded-full py-1.5 px-4 font-semibold text-xs sm:text-sm bg-[#C11776] hover:bg-[#A31163] text-white shadow-md shadow-[#C11776]/30 border border-white/20 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex items-center gap-1.5"
+            className="rounded-full py-1.5 px-4 font-semibold text-xs sm:text-sm bg-[#C11776] hover:bg-[#A31163] text-white shadow-md shadow-[#C11776]/30 border border-white/20 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex justify-center items-center gap-1.5"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Crear Equipo</span>
