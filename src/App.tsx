@@ -472,7 +472,7 @@ export default function App() {
             <div className="flex items-center gap-2 mb-3">
               <span className="w-2 h-2 rounded-full bg-[#C11776] animate-ping"></span>
               <span className="font-tech text-xs sm:text-sm tracking-widest uppercase text-white font-bold">
-                INICIANDO SISTEMA // PERU TECH WEEK 2026
+                Innovación & Hackathon de Campo
               </span>
             </div>
 
@@ -516,8 +516,8 @@ export default function App() {
       {/* Barra Sticky Header Flotante al hacer Scroll (> 140px) */}
       <div
         className={`fixed top-0 left-0 right-0 z-40 bg-[#1E4B14]/90 backdrop-blur-md border-b border-white/20 py-2.5 shadow-lg shadow-black/10 transition-all duration-300 w-full ${scrollY > 140
-            ? 'opacity-100 translate-y-0 pointer-events-auto'
-            : 'opacity-0 -translate-y-full pointer-events-none'
+          ? 'opacity-100 translate-y-0 pointer-events-auto'
+          : 'opacity-0 -translate-y-full pointer-events-none'
           }`}
       >
         <div className="w-full px-4 sm:px-8 flex items-center justify-between">
@@ -748,8 +748,8 @@ export default function App() {
                       {/* Badge LLENO / DISPONIBLE */}
                       <span
                         className={`rounded-full py-1 px-3 text-[11px] font-tech font-bold uppercase shrink-0 ${isFull
-                            ? 'bg-gray-200 text-gray-600'
-                            : 'bg-[#3E9422]/15 text-[#1E4B14] border border-[#3E9422]/30'
+                          ? 'bg-gray-200 text-gray-600'
+                          : 'bg-[#3E9422]/15 text-[#1E4B14] border border-[#3E9422]/30'
                           }`}
                       >
                         {isFull ? 'Completo' : 'Disponible'}
@@ -771,8 +771,8 @@ export default function App() {
                     <div className="w-full bg-gray-100 rounded-full h-2 overflow-hidden border border-gray-200">
                       <div
                         className={`h-full transition-all duration-500 rounded-full ${isFull
-                            ? 'bg-gray-400'
-                            : 'bg-gradient-to-r from-[#4CA626] to-[#3E9422]'
+                          ? 'bg-gray-400'
+                          : 'bg-gradient-to-r from-[#4CA626] to-[#3E9422]'
                           }`}
                         style={{ width: `${Math.min(100, (team.membersCount / team.maxMembers) * 100)}%` }}
                       ></div>
@@ -792,8 +792,8 @@ export default function App() {
                         disabled={isFull}
                         onClick={() => handleOpenJoinModal(team.name)}
                         className={`w-full py-2.5 rounded-full font-bold font-tech flex items-center justify-center gap-1.5 transition-all duration-300 text-xs uppercase tracking-wider ${isFull
-                            ? 'bg-gray-100 text-gray-400 cursor-not-allowed border border-gray-200'
-                            : 'bg-[#C11776] hover:bg-[#A31163] text-white shadow-md shadow-[#C11776]/25 hover:scale-[1.02] cursor-pointer'
+                          ? 'bg-gray-100 text-gray-400 cursor-not-allowed border border-gray-200'
+                          : 'bg-[#C11776] hover:bg-[#A31163] text-white shadow-md shadow-[#C11776]/25 hover:scale-[1.02] cursor-pointer'
                           }`}
                       >
                         {isFull ? (
