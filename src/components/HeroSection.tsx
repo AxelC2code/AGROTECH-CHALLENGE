@@ -130,13 +130,23 @@ export function HeroSection({ onOpenRegister, onExploreClick }: HeroSectionProps
               </span>
             </div>
 
-            {/* TÍTULO IMPACTANTE CON TRATAMIENTO TIPOGRÁFICO EN DOS LÍNEAS */}
-            <h1 className="font-display font-black text-4xl sm:text-6xl md:text-7xl lg:text-7xl xl:text-8xl 2xl:text-9xl tracking-tight leading-[0.9] uppercase text-white drop-shadow-md select-none break-words">
-              <span className="block text-white">AGROTECH</span>
-              <span className="block text-white/95">
-                CHALLENGE <span className="text-[#C11776] font-display">.</span>
-              </span>
-            </h1>
+            {/* TÍTULO IMPACTANTE CON TRATAMIENTO TIPOGRÁFICO EN DOS LÍNEAS & DINÁMICA VISUAL */}
+            <div className="relative group select-none">
+              {/* Halo / Resplandor atmosférico para máximo contraste en móvil y desktop */}
+              <div className="absolute -inset-x-4 -inset-y-2 bg-gradient-to-r from-white/15 via-[#C11776]/20 to-emerald-400/10 blur-2xl rounded-3xl pointer-events-none -z-10 opacity-80"></div>
+
+              <h1 className="font-display font-black text-6xl min-[420px]:text-[4.25rem] sm:text-7xl md:text-8xl lg:text-7xl xl:text-8xl 2xl:text-9xl tracking-tight leading-[0.88] uppercase drop-shadow-md break-words transition-transform duration-300 group-hover:scale-[1.01]">
+                <span className="block bg-gradient-to-r from-white via-white to-emerald-100 bg-clip-text text-transparent filter drop-shadow-[0_4px_16px_rgba(0,0,0,0.55)]">
+                  AGROTECH
+                </span>
+                <span className="block bg-gradient-to-r from-white via-pink-200 to-[#FF2E93] bg-clip-text text-transparent animate-title-shimmer filter drop-shadow-[0_4px_16px_rgba(0,0,0,0.45)]">
+                  CHALLENGE
+                  <span className="inline-block text-[#C11776] animate-pulse drop-shadow-[0_0_12px_rgba(193,23,118,0.9)] ml-1">
+                    .
+                  </span>
+                </span>
+              </h1>
+            </div>
 
             {/* SUBTÍTULO TÉCNICO Y CONTEXTO REAL */}
             <div className="mt-4 sm:mt-5 max-w-xl">

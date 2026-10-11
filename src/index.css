@@ -72,3 +72,21 @@
   animation: marquee 28s linear infinite;
   will-change: transform;
 }
+
+/* Animación de Resplandor / Shimmer Dinámico para el Título Hero */
+@keyframes titleShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-title-shimmer {
+  background-size: 200% auto;
+  animation: titleShimmer 5s ease infinite;
+}
