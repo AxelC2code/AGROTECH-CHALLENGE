@@ -131,10 +131,10 @@ export function HeroSection({ onOpenRegister, onExploreClick }: HeroSectionProps
             </div>
 
             {/* TÍTULO IMPACTANTE CON TRATAMIENTO TIPOGRÁFICO EN DOS LÍNEAS */}
-            <h1 className="font-display font-black text-6xl xs:text-7xl sm:text-8xl md:text-9xl tracking-tight leading-[0.88] uppercase text-white drop-shadow-md select-none">
-              <span className="block text-white">AGRO</span>
+            <h1 className="font-display font-black text-4xl sm:text-6xl md:text-7xl lg:text-7xl xl:text-8xl 2xl:text-9xl tracking-tight leading-[0.9] uppercase text-white drop-shadow-md select-none break-words">
+              <span className="block text-white">AGROTECH</span>
               <span className="block text-white/95">
-                TECH <span className="text-[#C11776] font-display">.</span>
+                CHALLENGE <span className="text-[#C11776] font-display">.</span>
               </span>
             </h1>
 
