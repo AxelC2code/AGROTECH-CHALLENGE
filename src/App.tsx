@@ -189,11 +189,11 @@ export default function App() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsLoaded(true);
-    }, 1200);
+    }, 2200);
 
     const unmountTimer = setTimeout(() => {
       setIsPreloaderMounted(false);
-    }, 1800);
+    }, 2900);
 
     return () => {
       clearTimeout(timer);
@@ -448,23 +448,39 @@ export default function App() {
       {/* Textura y overlay orgánico principal de la aplicación */}
       <div className="fixed inset-0 pointer-events-none agro-texture-overlay opacity-90 z-0"></div>
       
-      {/* Preloader Orgánico Elegante */}
+      {/* Splash Screen / Loader con Logo Oficial PERU TECH WEEK */}
       {isPreloaderMounted && (
         <div
-          className={`fixed inset-0 z-50 bg-[#1E4B14] flex flex-col items-center justify-center transition-opacity duration-500 ease-out ${
+          className={`fixed inset-0 z-50 bg-gradient-to-b from-[#3E9422] via-[#1E4B14] to-[#13330c] flex flex-col items-center justify-center transition-opacity duration-700 ease-out px-4 select-none ${
             isLoaded ? 'opacity-0 pointer-events-none' : 'opacity-100'
           }`}
         >
-          <div className="relative z-10 flex flex-col items-center">
-            <div className="w-16 h-16 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center shadow-xl animate-pulse">
-              <Leaf className="w-8 h-8 text-[#4CA626]" />
+          {/* Textura orgánica sutil de fondo */}
+          <div className="absolute inset-0 pointer-events-none agro-texture-overlay opacity-80"></div>
+
+          <div className="relative z-10 flex flex-col items-center max-w-sm sm:max-w-md w-full text-center">
+            {/* Tarjeta de Alto Contraste con el Logo Oficial */}
+            <div className="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-2xl shadow-black/40 border border-white/80 flex items-center justify-center mb-6 animate-pulse">
+              <img
+                src="/PERU%20TECH%20WEEK.png"
+                alt="Logo Oficial Agrotech Challenge - PERU TECH WEEK"
+                className="h-24 sm:h-32 md:h-36 w-auto max-w-full object-contain"
+                loading="eager"
+              />
             </div>
-            <h2 className="font-display tracking-tight text-2xl text-white mt-4 uppercase">
-              AGROTECH <span className="text-[#C11776]">CHALLENGE 2026</span>
-            </h2>
-            <p className="font-tech text-xs tracking-wider text-white/70 uppercase mt-1">
-              Innovación & Hackathon de Campo
-            </p>
+
+            {/* Subtítulo Tecnológico & Indicador de Carga */}
+            <div className="flex items-center gap-2 mb-3">
+              <span className="w-2 h-2 rounded-full bg-[#C11776] animate-ping"></span>
+              <span className="font-tech text-xs sm:text-sm tracking-widest uppercase text-white font-bold">
+                INICIANDO SISTEMA // PERU TECH WEEK 2026
+              </span>
+            </div>
+
+            {/* Barra de Progreso Dinámica */}
+            <div className="w-48 sm:w-56 h-1.5 bg-white/20 rounded-full overflow-hidden relative shadow-inner">
+              <div className="h-full bg-gradient-to-r from-[#4CA626] via-[#C11776] to-[#4CA626] rounded-full animate-marquee-infinite w-[200%]"></div>
+            </div>
           </div>
         </div>
       )}
