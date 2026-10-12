@@ -22,9 +22,9 @@ interface ScheduleItem {
 
 const FRIDAY_SCHEDULE: ScheduleItem[] = [
   { id: 'fri-1', time: '17.00 - 17.15 horas', title: 'Bienvenida' },
-  { id: 'fri-2', time: '17.15 - 18.00 horas', title: 'Capacitación 1' },
-  { id: 'fri-3', time: '18.10 - 18.55 horas', title: 'Capacitación 2' },
-  { id: 'fri-4', time: '19.10 - 19.55 horas', title: 'Capacitación 3' },
+  { id: 'fri-2', time: '17.15 - 18.00 horas', title: 'Diseño Web con Figma y Claude' },
+  { id: 'fri-3', time: '18.10 - 18.55 horas', title: 'Agro Inteligente: Datos que Cultivan Futuro' },
+  { id: 'fri-4', time: '19.10 - 19.55 horas', title: 'De la idea al MVP: IA, arquitectura tecnológica' },
   { id: 'fri-5', time: '20.00 - 20.15 horas', title: 'Cierre fase virtual' },
 ];
 
