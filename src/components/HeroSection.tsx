@@ -131,11 +131,6 @@ export function HeroSection({ onOpenRegister, onExploreClick }: HeroSectionProps
 
             {/* GRUPO DE PASTILLAS / BADGES EN FORMA DE CÁPSULA */}
             <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-5 sm:mb-6">
-              {/* Badge Magenta Destacado */}
-              <span className="rounded-full py-1.5 px-4 font-semibold text-xs sm:text-sm bg-[#C11776] text-white shadow-lg shadow-[#C11776]/25 border border-white/25 flex justify-center items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5" />
-                Challenge 2026
-              </span>
 
               {/* Badge Blanco con Texto Verde Bosque */}
               <span className="rounded-full py-1.5 px-4 font-semibold text-xs sm:text-sm bg-white text-[#1E4B14] shadow-lg shadow-black/5 border border-white/40 flex justify-center items-center gap-1.5">
@@ -143,10 +138,10 @@ export function HeroSection({ onOpenRegister, onExploreClick }: HeroSectionProps
                 17 - 18 Octubre
               </span>
 
-              {/* Badge Traslúcido Suave */}
-              <span className="rounded-full py-1.5 px-4 font-semibold text-xs sm:text-sm bg-white/20 backdrop-blur-md text-white border border-white/30 flex justify-center items-center gap-1.5">
+              {/* Badge Magenta Destacado */}
+              <span className="rounded-full py-1.5 px-4 font-semibold text-xs sm:text-sm bg-[#C11776] text-white shadow-lg shadow-[#C11776]/25 border border-white/25 flex justify-center items-center gap-1.5">
                 <MapPin className="w-3.5 h-3.5 text-white/90" />
-                Valle Santa Catalina • Trujillo
+                UPN SAN ISIDRO • Trujillo
               </span>
             </div>
 
@@ -274,33 +269,30 @@ export function HeroSection({ onOpenRegister, onExploreClick }: HeroSectionProps
                 <button
                   type="button"
                   onClick={() => setSelectedDay('all')}
-                  className={`flex-1 py-1.5 px-2 rounded-xl font-bold transition-all cursor-pointer text-center ${
-                    selectedDay === 'all'
-                      ? 'bg-[#1E4B14] text-white shadow-sm'
-                      : 'text-gray-600 hover:text-[#1E4B14] hover:bg-white/80'
-                  }`}
+                  className={`flex-1 py-1.5 px-2 rounded-xl font-bold transition-all cursor-pointer text-center ${selectedDay === 'all'
+                    ? 'bg-[#1E4B14] text-white shadow-sm'
+                    : 'text-gray-600 hover:text-[#1E4B14] hover:bg-white/80'
+                    }`}
                 >
                   Ver Todo
                 </button>
                 <button
                   type="button"
                   onClick={() => setSelectedDay('fri')}
-                  className={`flex-1 py-1.5 px-2 rounded-xl font-bold transition-all cursor-pointer text-center ${
-                    selectedDay === 'fri'
-                      ? 'bg-[#3E9422] text-white shadow-sm'
-                      : 'text-gray-600 hover:text-[#1E4B14] hover:bg-white/80'
-                  }`}
+                  className={`flex-1 py-1.5 px-2 rounded-xl font-bold transition-all cursor-pointer text-center ${selectedDay === 'fri'
+                    ? 'bg-[#3E9422] text-white shadow-sm'
+                    : 'text-gray-600 hover:text-[#1E4B14] hover:bg-white/80'
+                    }`}
                 >
                   Viernes 16
                 </button>
                 <button
                   type="button"
                   onClick={() => setSelectedDay('sat')}
-                  className={`flex-1 py-1.5 px-2 rounded-xl font-bold transition-all cursor-pointer text-center ${
-                    selectedDay === 'sat'
-                      ? 'bg-[#C11776] text-white shadow-sm'
-                      : 'text-gray-600 hover:text-[#1E4B14] hover:bg-white/80'
-                  }`}
+                  className={`flex-1 py-1.5 px-2 rounded-xl font-bold transition-all cursor-pointer text-center ${selectedDay === 'sat'
+                    ? 'bg-[#C11776] text-white shadow-sm'
+                    : 'text-gray-600 hover:text-[#1E4B14] hover:bg-white/80'
+                    }`}
                 >
                   Sábado 17
                 </button>
