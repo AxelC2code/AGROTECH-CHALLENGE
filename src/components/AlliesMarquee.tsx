@@ -41,6 +41,12 @@ export const alliados: Ally[] = [
     name: 'UPN EUREKA',
     logo: '/UPN%20EUREKA.png',
   },
+  {
+    id: 'figma-trujillo',
+    name: 'FIGMA TRUJILLO',
+    logo: '/FIGMA.PNG',
+  },
+
 ];
 
 export function AlliesBar() {
