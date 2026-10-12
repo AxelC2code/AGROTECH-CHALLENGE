@@ -5,6 +5,7 @@ import { RegistrationModal } from './components/RegistrationModal';
 import { TeamMembersModal } from './components/TeamMembersModal';
 import { Toast } from './components/Toast';
 import { HeroSection } from './components/HeroSection';
+import { TopographicBackground } from './components/TopographicBackground';
 
 // =========================================================================
 // CONFIGURACIÓN DE GOOGLE SHEETS
@@ -444,9 +445,9 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen text-white flex flex-col font-sans bg-gradient-to-b from-[#3E9422] via-[#1E4B14] to-[#13330c] selection:bg-[#C11776] selection:text-white relative overflow-x-hidden">
-      {/* Textura y overlay orgánico principal de la aplicación */}
-      <div className="fixed inset-0 pointer-events-none agro-texture-overlay opacity-90 z-0"></div>
+    <div className="min-h-screen text-white flex flex-col font-sans bg-[#13330c] selection:bg-[#C11776] selection:text-white relative overflow-x-hidden">
+      {/* Fondo Dinámico Suave: Curvas de Nivel Topográficas Vivas (Opción 2) */}
+      <TopographicBackground />
 
       {/* Splash Screen / Loader con Logo Oficial PERU TECH WEEK */}
       {isPreloaderMounted && (

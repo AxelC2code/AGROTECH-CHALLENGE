@@ -51,23 +51,7 @@ export function HeroSection({ onOpenRegister, onExploreClick }: HeroSectionProps
   const [selectedDay, setSelectedDay] = useState<'all' | 'fri' | 'sat'>('all');
 
   return (
-    <div className="relative w-full overflow-hidden bg-gradient-to-b from-transparent via-[#1E4B14]/20 to-transparent text-white z-10">
-      {/* Capa de textura orgánica y halos de luz natural (Efecto sol de campo, no neón) */}
-      <div className="absolute inset-0 pointer-events-none agro-texture-overlay opacity-90"></div>
-
-      {/* Sutiles curvas de nivel topográficas / surcos agrícolas translúcidos */}
-      <svg
-        className="absolute inset-0 w-full h-full opacity-10 pointer-events-none stroke-white"
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 1440 900"
-        preserveAspectRatio="none"
-      >
-        <path d="M-100 200 C300 280, 700 80, 1540 180" strokeWidth="2" strokeDasharray="6 8" />
-        <path d="M-100 450 C400 320, 900 520, 1540 380" strokeWidth="2" strokeDasharray="4 6" />
-        <path d="M-100 700 C350 780, 850 620, 1540 720" strokeWidth="2" />
-        <circle cx="1200" cy="220" r="320" strokeWidth="1.5" strokeDasharray="8 8" />
-      </svg>
+    <div className="relative w-full overflow-hidden bg-transparent text-white z-10">
 
       {/* ========================================================================= */}
       {/* 1. ENCABEZADO / NAVBAR SUPERIOR CONTEXTUAL */}
