@@ -1,16 +1,46 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   Calendar,
   MapPin,
   Sparkles,
   ArrowRight,
   Radio,
-  Wifi,
-  Award,
+  Clock,
+  Video,
+  Users,
   ChevronDown,
   Layers
 } from 'lucide-react';
 import { AlliesBar } from './AlliesMarquee';
+
+interface ScheduleItem {
+  id: string;
+  time: string;
+  title: string;
+  isSpecial?: boolean;
+}
+
+const FRIDAY_SCHEDULE: ScheduleItem[] = [
+  { id: 'fri-1', time: '17.00 - 17.15 horas', title: 'Bienvenida' },
+  { id: 'fri-2', time: '17.15 - 18.00 horas', title: 'Capacitación 1' },
+  { id: 'fri-3', time: '18.10 - 18.55 horas', title: 'Capacitación 2' },
+  { id: 'fri-4', time: '19.10 - 19.55 horas', title: 'Capacitación 3' },
+  { id: 'fri-5', time: '20.00 - 20.15 horas', title: 'Cierre fase virtual' },
+];
+
+const SATURDAY_SCHEDULE: ScheduleItem[] = [
+  { id: 'sat-1', time: '8.00 - 8.30 horas', title: 'Recepción de participantes' },
+  { id: 'sat-2', time: '8.30 - 9.30 horas', title: 'Ceremonia de Apertura & Kick-off' },
+  { id: 'sat-3', time: '9.30 - 13.00 horas', title: 'Bloque de Desarrollo I' },
+  { id: 'sat-4', time: '11.00 - 11.30 horas', title: 'Ponente de Entretiempo 1', isSpecial: true },
+  { id: 'sat-5', time: '13.00 - 14.00 horas', title: 'Almuerzo' },
+  { id: 'sat-6', time: '14.00 - 18.00 horas', title: 'Bloque de Desarrollo II' },
+  { id: 'sat-7', time: '16.00 - 16.30 horas', title: 'Ponente de Entretiempo 2', isSpecial: true },
+  { id: 'sat-8', time: '18.00 - 18.30 horas', title: 'Coffee Break de Integración + STANDS' },
+  { id: 'sat-9', time: '18.30 - 20.00 horas', title: 'Gran Final: Pitches' },
+  { id: 'sat-10', time: '20.00 - 20.20 horas', title: 'Deliberación del jurado' },
+  { id: 'sat-11', time: '20.20 - 21.00 horas', title: 'Ceremonia de Premiación y Clausura' },
+];
 
 interface HeroSectionProps {
   onOpenRegister?: () => void;
@@ -18,17 +48,7 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ onOpenRegister, onExploreClick }: HeroSectionProps) {
-  // Simulación sutil de telemetría IoT de campo para reforzar tecnología tangible real
-  const [soilMoisture, setSoilMoisture] = useState(42.4);
-  const [temperature, setTemperature] = useState(21.8);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setSoilMoisture((prev) => +(prev + (Math.random() * 0.4 - 0.2)).toFixed(1));
-      setTemperature((prev) => +(prev + (Math.random() * 0.2 - 0.1)).toFixed(1));
-    }, 4000);
-    return () => clearInterval(interval);
-  }, []);
+  const [selectedDay, setSelectedDay] = useState<'all' | 'fri' | 'sat'>('all');
 
   return (
     <div className="relative w-full overflow-hidden bg-gradient-to-b from-transparent via-[#1E4B14]/20 to-transparent text-white z-10">
@@ -218,106 +238,184 @@ export function HeroSection({ onOpenRegister, onExploreClick }: HeroSectionProps
 
           </div>
 
-          {/* COLUMNA DERECHA: TARJETA FLOTANTE GLASSMORPHISM CON FOTOGRAFÍA REAL DE CAMPO */}
+          {/* COLUMNA DERECHA: CRONOGRAMA OFICIAL DEL EVENTO EN TIMELINE GLASSMORPHISM */}
           <div className="lg:col-span-5 relative mt-4 lg:mt-0">
 
             {/* Resplandor orgánico posterior */}
             <div className="absolute -inset-2 bg-gradient-to-tr from-[#3E9422] to-white/30 rounded-3xl blur-2xl opacity-40 -z-10"></div>
 
-            {/* Tarjeta Flotante Principal Glassmorphism */}
-            <div className="relative rounded-3xl bg-white/20 backdrop-blur-md border border-white/30 shadow-2xl shadow-green-950/20 p-3 sm:p-4.5 transition-all duration-500">
+            {/* Tarjeta Flotante Principal Glassmorphism (glass-panel-card) */}
+            <div className="glass-panel-card rounded-3xl p-4 sm:p-5 md:p-6 shadow-2xl shadow-green-950/20 text-[#1E4B14] transition-all duration-300">
 
-              {/* Contenedor de la Fotografía Documental Real */}
-              <div className="relative rounded-2xl overflow-hidden aspect-[4/3] bg-[#1E4B14] shadow-inner group">
-                <img
-                  src="/agrotech-field-photo.jpg"
-                  alt="Agrónoma en campo real realizando mediciones con tablet y sensor IoT en cultivo"
-                  className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                  loading="eager"
-                />
-
-                {/* Overlay de gradiente sutil inferior para legibilidad */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1E4B14]/80 via-transparent to-black/20 pointer-events-none"></div>
-
-                {/* Badge Superior: Dispositivo Activo */}
-                <div className="absolute top-3 left-3 flex items-center gap-2">
-                  <span className="rounded-full py-1 px-3 bg-black/50 backdrop-blur-md text-white text-[11px] font-tech font-semibold border border-white/25 flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                    <span>NODO DE CAMPO #04 • LORAWAN</span>
-                  </span>
-                </div>
-
-                {/* Badge Superior Derecho: Estado */}
-                <div className="absolute top-3 right-3">
-                  <span className="rounded-full py-1 px-3 bg-[#1E4B14]/80 backdrop-blur-md text-white text-[11px] font-tech border border-white/25 flex items-center gap-1">
-                    <Wifi className="w-3 h-3 text-emerald-300" />
-                    <span>ONLINE</span>
-                  </span>
-                </div>
-
-                {/* Pie de Foto Documental integrado */}
-                <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between">
-                  <div className="bg-black/60 backdrop-blur-md rounded-xl p-2.5 border border-white/20 max-w-[85%]">
-                    <p className="text-[11px] font-tech uppercase text-emerald-300 tracking-wider font-bold">
-                      // VALIDACIÓN EN SUELO VIVO
-                    </p>
-                    <p className="text-xs text-white/90 font-sans leading-tight mt-0.5">
-                      Medición agronómica de nitrógeno, humedad edáfica y estrés hídrico en tiempo real.
-                    </p>
+              {/* Cabecera del Cronograma */}
+              <div className="flex items-center justify-between pb-3.5 mb-3.5 border-b border-[#1E4B14]/15">
+                <div className="flex items-center gap-2.5">
+                  <div className="p-2 rounded-xl bg-[#3E9422]/15 text-[#1E4B14]">
+                    <Clock className="w-5 h-5 text-[#3E9422]" />
+                  </div>
+                  <div>
+                    <h2 className="font-display font-black text-xl sm:text-2xl tracking-tight text-[#1E4B14] uppercase leading-none">
+                      Cronograma del Evento
+                    </h2>
+                    <span className="text-[10px] sm:text-[11px] font-tech text-gray-600 uppercase tracking-wider">
+                      Hackathon // 16 & 17 Octubre 2026
+                    </span>
                   </div>
                 </div>
+
+                <span className="rounded-full py-1 px-3 text-[10px] sm:text-[11px] font-tech font-bold uppercase bg-[#3E9422]/15 text-[#1E4B14] border border-[#3E9422]/30 flex items-center gap-1.5 shrink-0">
+                  <Radio className="w-3 h-3 text-[#3E9422] animate-pulse" />
+                  Oficial
+                </span>
               </div>
 
-              {/* TARJETA FLOTANTE DE TELEMETRÍA IOT (Superpuesta e interactiva) */}
-              <div className="mt-3.5 rounded-2xl bg-white/90 backdrop-blur-md border border-white/60 p-3.5 text-[#1E4B14] shadow-lg shadow-black/5">
-                <div className="flex items-center justify-between border-b border-[#1E4B14]/15 pb-2 mb-2.5">
-                  <div className="flex items-center gap-2">
-                    <div className="p-1 rounded-md bg-[#3E9422]/15 text-[#1E4B14]">
-                      <Radio className="w-4 h-4 text-[#3E9422]" />
+              {/* Selector de Filtro por Día / Bloque */}
+              <div className="flex items-center gap-1.5 p-1 bg-gray-100/90 rounded-2xl mb-4 text-xs font-tech">
+                <button
+                  type="button"
+                  onClick={() => setSelectedDay('all')}
+                  className={`flex-1 py-1.5 px-2 rounded-xl font-bold transition-all cursor-pointer text-center ${
+                    selectedDay === 'all'
+                      ? 'bg-[#1E4B14] text-white shadow-sm'
+                      : 'text-gray-600 hover:text-[#1E4B14] hover:bg-white/80'
+                  }`}
+                >
+                  Ver Todo
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedDay('fri')}
+                  className={`flex-1 py-1.5 px-2 rounded-xl font-bold transition-all cursor-pointer text-center ${
+                    selectedDay === 'fri'
+                      ? 'bg-[#3E9422] text-white shadow-sm'
+                      : 'text-gray-600 hover:text-[#1E4B14] hover:bg-white/80'
+                  }`}
+                >
+                  Viernes 16
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedDay('sat')}
+                  className={`flex-1 py-1.5 px-2 rounded-xl font-bold transition-all cursor-pointer text-center ${
+                    selectedDay === 'sat'
+                      ? 'bg-[#C11776] text-white shadow-sm'
+                      : 'text-gray-600 hover:text-[#1E4B14] hover:bg-white/80'
+                  }`}
+                >
+                  Sábado 17
+                </button>
+              </div>
+
+              {/* Contenedor del Timeline Vertical con scroll suave */}
+              <div className="max-h-[460px] sm:max-h-[500px] overflow-y-auto pr-1 sm:pr-2 space-y-6">
+
+                {/* BLOQUE 1: VIERNES 16/10 (Virtual) */}
+                {(selectedDay === 'all' || selectedDay === 'fri') && (
+                  <div>
+                    <div className="flex items-center justify-between mb-3.5 pb-1 border-b border-gray-100">
+                      <div className="flex items-center gap-2">
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#3E9422]"></span>
+                        <h3 className="font-tech text-xs sm:text-sm font-bold uppercase tracking-wider text-[#1E4B14]">
+                          BLOQUE 1: VIERNES 16/10 (Virtual)
+                        </h3>
+                      </div>
+                      <span className="rounded-full py-0.5 px-2.5 text-[10px] font-tech font-bold uppercase bg-[#3E9422]/15 text-[#1E4B14] border border-[#3E9422]/30 flex items-center gap-1">
+                        <Video className="w-3 h-3 text-[#3E9422]" /> Fase Virtual
+                      </span>
                     </div>
-                    <span className="font-tech text-xs uppercase tracking-wider font-bold text-[#1E4B14]">
-                      Telemetría de Cultivo en Vivo
-                    </span>
-                  </div>
-                  <span className="rounded-full py-0.5 px-2 bg-[#3E9422]/15 text-[#1E4B14] text-[10px] font-bold font-tech uppercase">
-                    ESTADO ÓPTIMO
-                  </span>
-                </div>
 
-                {/* Métricas en vivo del sensor */}
-                <div className="grid grid-cols-3 gap-2 text-center">
-                  <div className="rounded-xl bg-white/80 border border-[#1E4B14]/10 p-2">
-                    <span className="block text-[10px] text-gray-500 font-tech uppercase">Humedad Suelo</span>
-                    <span className="block text-base sm:text-lg font-bold font-tech text-[#1E4B14]">
-                      {soilMoisture}%
-                    </span>
+                    <div className="relative pl-6 sm:pl-7 border-l-2 border-dashed border-[#3E9422]/30 space-y-3 ml-2.5 sm:ml-3">
+                      {FRIDAY_SCHEDULE.map((item) => (
+                        <div key={item.id} className="relative group">
+                          {/* Nodo Bullet */}
+                          <div className="absolute -left-[30px] sm:-left-[34px] top-2.5 w-3 h-3 rounded-full bg-[#3E9422] ring-4 ring-[#3E9422]/20 shadow-xs"></div>
+
+                          {/* Tarjeta de actividad */}
+                          <div className="rounded-xl p-2.5 sm:p-3 bg-white/90 hover:bg-white border border-gray-200/90 shadow-xs hover:border-[#3E9422]/50 hover:shadow-sm transition-all duration-200">
+                            <span className="font-tech font-bold text-xs text-gray-500 flex items-center gap-1.5">
+                              <Clock className="w-3 h-3 text-[#3E9422]" />
+                              {item.time}
+                            </span>
+                            <p className="font-sans font-semibold text-xs sm:text-sm text-[#1E4B14] mt-0.5 leading-snug">
+                              {item.title}
+                            </p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                  <div className="rounded-xl bg-white/80 border border-[#1E4B14]/10 p-2">
-                    <span className="block text-[10px] text-gray-500 font-tech uppercase">Temp. Foliar</span>
-                    <span className="block text-base sm:text-lg font-bold font-tech text-[#1E4B14]">
-                      {temperature}°C
-                    </span>
+                )}
+
+                {/* BLOQUE 2: SÁBADO 17/10 (Presencial) */}
+                {(selectedDay === 'all' || selectedDay === 'sat') && (
+                  <div>
+                    <div className="flex items-center justify-between mb-3.5 pb-1 border-b border-gray-100">
+                      <div className="flex items-center gap-2">
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#C11776]"></span>
+                        <h3 className="font-tech text-xs sm:text-sm font-bold uppercase tracking-wider text-[#1E4B14]">
+                          BLOQUE 2: SÁBADO 17/10 (Presencial)
+                        </h3>
+                      </div>
+                      <span className="rounded-full py-0.5 px-2.5 text-[10px] font-tech font-bold uppercase bg-[#C11776]/15 text-[#C11776] border border-[#C11776]/30 flex items-center gap-1">
+                        <Users className="w-3 h-3 text-[#C11776]" /> En Campo
+                      </span>
+                    </div>
+
+                    <div className="relative pl-6 sm:pl-7 border-l-2 border-dashed border-[#C11776]/35 space-y-3 ml-2.5 sm:ml-3">
+                      {SATURDAY_SCHEDULE.map((item) => (
+                        <div key={item.id} className="relative group">
+                          {/* Nodo Bullet */}
+                          {item.isSpecial ? (
+                            <div className="absolute -left-[32px] sm:-left-[36px] top-2.5 w-4 h-4 rounded-full bg-[#C11776] ring-4 ring-[#C11776]/30 shadow-md flex items-center justify-center animate-pulse">
+                              <span className="w-1.5 h-1.5 rounded-full bg-white"></span>
+                            </div>
+                          ) : (
+                            <div className="absolute -left-[30px] sm:-left-[34px] top-2.5 w-3 h-3 rounded-full bg-[#1E4B14] ring-4 ring-[#1E4B14]/15 shadow-xs"></div>
+                          )}
+
+                          {/* Tarjeta de actividad (Especial destacada en Magenta o Estándar) */}
+                          {item.isSpecial ? (
+                            <div className="rounded-2xl p-3 sm:p-3.5 bg-gradient-to-r from-[#C11776]/15 via-pink-50/90 to-white border-2 border-[#C11776] shadow-md shadow-[#C11776]/15 transition-all duration-300 hover:scale-[1.01]">
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="font-tech font-bold text-xs sm:text-[13px] text-[#C11776] flex items-center gap-1.5">
+                                  <Clock className="w-3.5 h-3.5" />
+                                  {item.time}
+                                </span>
+                                <span className="rounded-full py-0.5 px-2 bg-[#C11776] text-white text-[10px] font-bold font-tech uppercase tracking-wide flex items-center gap-1 shadow-xs">
+                                  <Sparkles className="w-2.5 h-2.5" /> Destacado
+                                </span>
+                              </div>
+                              <p className="font-sans font-bold text-sm sm:text-base text-[#1E4B14] mt-1 leading-snug">
+                                {item.title}
+                              </p>
+                            </div>
+                          ) : (
+                            <div className="rounded-xl p-2.5 sm:p-3 bg-white/90 hover:bg-white border border-gray-200/90 shadow-xs hover:border-[#1E4B14]/40 hover:shadow-sm transition-all duration-200">
+                              <span className="font-tech font-bold text-xs text-gray-500 flex items-center gap-1.5">
+                                <Clock className="w-3 h-3 text-[#1E4B14]" />
+                                {item.time}
+                              </span>
+                              <p className="font-sans font-semibold text-xs sm:text-sm text-[#1E4B14] mt-0.5 leading-snug">
+                                {item.title}
+                              </p>
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                  <div className="rounded-xl bg-white/80 border border-[#1E4B14]/10 p-2">
-                    <span className="block text-[10px] text-gray-500 font-tech uppercase">Batería Sonda</span>
-                    <span className="block text-base sm:text-lg font-bold font-tech text-[#3E9422]">
-                      98% Solar
-                    </span>
-                  </div>
-                </div>
+                )}
+
               </div>
 
-              {/* Insignia Flotante Lateral Desplazada (Estilo Sticker de Evento) */}
-              <div className="hidden sm:flex absolute -bottom-5 -left-5 rounded-2xl bg-[#C11776] text-white p-3 shadow-xl shadow-[#C11776]/30 border border-white/30 items-center gap-2.5 transform -rotate-2 hover:rotate-0 transition-transform">
-                <Award className="w-6 h-6 text-yellow-300 shrink-0" />
-                <div className="text-left">
-                  <span className="block text-[10px] font-tech uppercase tracking-wider text-pink-100 font-semibold">
-                    Certificación Oficial
-                  </span>
-                  <span className="block text-xs font-bold font-tech uppercase">
-                    PERU TECH WEEK 2026
-                  </span>
-                </div>
+              {/* Pie informativo sutil */}
+              <div className="mt-4 pt-3 border-t border-[#1E4B14]/10 flex items-center justify-between text-[11px] font-tech text-gray-500">
+                <span className="flex items-center gap-1">
+                  <MapPin className="w-3 h-3 text-[#3E9422]" /> Valle Santa Catalina, Trujillo
+                </span>
+                <span className="font-semibold text-[#1E4B14]">
+                  16 Actividades Programadas
+                </span>
               </div>
 
             </div>
