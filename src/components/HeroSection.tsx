@@ -11,7 +11,7 @@ import {
   ChevronDown,
   Layers
 } from 'lucide-react';
-import { AlliesBar } from './AlliesMarquee';
+import { AlliesMarquee } from './AlliesMarquee';
 
 interface ScheduleItem {
   id: string;
@@ -429,9 +429,9 @@ export function HeroSection({ onOpenRegister, onExploreClick }: HeroSectionProps
         </div>
 
         {/* ========================================================================= */}
-        {/* 3. BARRA DE ALIADOS / PATROCINADORES (CÁPSULA HORIZONTAL ALARGADA) */}
+        {/* 3. CARRUSEL INFINITO DE ALIADOS / PATROCINADORES */}
         {/* ========================================================================= */}
-        <AlliesBar />
+        <AlliesMarquee />
 
       </section>
 

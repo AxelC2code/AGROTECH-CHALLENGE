@@ -10,11 +10,13 @@ export const alliados: Ally[] = [
     id: 'peru-tech-week',
     name: 'PERU TECH WEEK',
     logo: '/PERU-TECH-WEEK.png',
+    url: 'https://techweek.pe/'
   },
   {
     id: 'itnova',
     name: 'ITNOVA+',
     logo: '/ITNOVA+.png',
+    url: ''
   },
   {
     id: 'dijkstraidos',
@@ -73,6 +75,8 @@ export function AlliesBar() {
             <a
               key={aliado.id}
               href={aliado.url || '#'}
+              target={aliado.url && aliado.url !== '#' ? '_blank' : undefined}
+              rel={aliado.url && aliado.url !== '#' ? 'noopener noreferrer' : undefined}
               title={`Visitar ${aliado.name}`}
               className="group flex items-center justify-center px-3 py-1.5 rounded-xl bg-white/80 hover:bg-white backdrop-blur-sm border border-white/40 shadow-sm transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
             >
@@ -118,11 +122,13 @@ export function AlliesMarquee() {
               WebkitMaskImage: 'linear-gradient(to right, transparent, black 6%, black 94%, transparent)',
             }}
           >
-            <div className="flex whitespace-nowrap w-max animate-marquee-infinite items-center gap-6 sm:gap-8 py-1">
+            <div className="flex whitespace-nowrap w-max animate-marquee-infinite hover:[animation-play-state:paused] items-center gap-6 sm:gap-8 py-1">
               {[...alliados, ...alliados].map((aliado, idx) => (
                 <a
                   key={`${aliado.id}-${idx}`}
                   href={aliado.url || '#'}
+                  target={aliado.url && aliado.url !== '#' ? '_blank' : undefined}
+                  rel={aliado.url && aliado.url !== '#' ? 'noopener noreferrer' : undefined}
                   title={`Visitar ${aliado.name}`}
                   className="inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-white/90 hover:bg-white shadow-sm border border-white/50 transition-all duration-300 hover:scale-105 active:scale-95 shrink-0 cursor-pointer group"
                 >
