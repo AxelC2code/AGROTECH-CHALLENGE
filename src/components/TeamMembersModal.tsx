@@ -1,7 +1,6 @@
 import type { MouseEvent } from 'react';
-import { X, Users, GraduationCap, Mail, AtSign, ChevronRight, UserPlus, Phone, Terminal } from 'lucide-react';
+import { X, Users, GraduationCap, Mail, AtSign, ChevronRight, UserPlus, Phone } from 'lucide-react';
 import type { Team } from '../types';
-import { CyberBarcode } from './CyberBarcode';
 
 interface TeamMembersModalProps {
   isOpen: boolean;
@@ -56,72 +55,78 @@ export function TeamMembersModal({
   return (
     <div
       onClick={handleOverlayClick}
-      className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto animate-in fade-in duration-200"
     >
-      <div className="bg-black/90 border border-green-500/40 w-full max-w-xl rounded-xl shadow-[0_0_35px_rgba(34,197,94,0.25)] overflow-hidden my-8 relative cyber-card backdrop-blur-xl">
-        {/* Glow de fondo Cyberpunk Verde y Morado */}
-        <div className="absolute top-0 right-0 w-64 h-32 bg-purple-600/15 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="absolute bottom-0 left-0 w-64 h-32 bg-green-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="glass-panel-card w-full max-w-2xl rounded-3xl shadow-2xl shadow-green-950/20 overflow-hidden my-8 relative text-[#1E4B14] font-sans border border-white/80 transition-all duration-300">
+        {/* Luces atmosféricas orgánicas (Agro-Modernismo) */}
+        <div className="absolute -top-24 -right-24 w-72 h-72 bg-[#4CA626]/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-[#C11776]/10 rounded-full blur-3xl pointer-events-none"></div>
 
-        {/* Cyber corner accents */}
-        <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-green-400"></div>
-        <div className="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-purple-500"></div>
-        <div className="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-purple-500"></div>
-        <div className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-green-400"></div>
-
-        {/* Header */}
-        <div className="p-6 border-b border-green-500/20 flex items-start justify-between relative z-10 bg-zinc-950/80 gap-3">
+        {/* Encabezado del Modal */}
+        <div className="p-6 sm:p-7 pb-4 flex items-start justify-between relative z-10 bg-white/40 backdrop-blur-md border-b border-gray-100 gap-4">
           <div>
-            <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-              <span className="text-[10px] font-mono tracking-widest uppercase px-2 py-0.5 rounded border border-green-500/40 bg-green-500/10 text-green-400">
-                // SQUAD_TELEMETRY
+            <div className="flex items-center gap-2 mb-2 flex-wrap">
+              <span className="rounded-full py-0.5 px-3 bg-[#1E4B14]/10 text-[#1E4B14] text-[11px] font-tech font-bold uppercase tracking-wider border border-[#1E4B14]/15">
+                Equipo #{String(team.id).slice(-4)}
               </span>
               <span
-                className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold tracking-wider uppercase border ${
+                className={`rounded-full py-0.5 px-3 text-[11px] font-tech font-bold uppercase tracking-wider border ${
                   isFull
-                    ? 'border-purple-500/40 bg-purple-500/10 text-purple-400 shadow-[0_0_10px_rgba(168,85,247,0.3)]'
-                    : 'border-green-500/40 bg-green-500/10 text-green-400 shadow-[0_0_10px_rgba(34,197,94,0.3)]'
+                    ? 'bg-gray-100 text-gray-600 border-gray-200'
+                    : 'bg-[#C11776]/10 text-[#C11776] border-[#C11776]/25'
                 }`}
               >
-                {team.membersCount}/{team.maxMembers} {isFull ? 'CAPACIDAD_MÁXIMA' : 'CUPOS_DISPONIBLES'}
+                {team.membersCount}/{team.maxMembers} {isFull ? 'Equipo Completo' : 'Cupos Disponibles'}
               </span>
-              <CyberBarcode label="NET-DATA" />
             </div>
-            <h2 className="text-2xl font-black text-gray-100 tracking-wider uppercase font-sans">{team.name}</h2>
-            <p className="text-xs text-green-50/70 mt-1">
-              Registro biométrico y de enlace directo vía protocolo WhatsApp.
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1E4B14] tracking-tight font-sans leading-tight">
+              {team.name}
+            </h2>
+            <p className="text-xs sm:text-sm text-gray-600 font-sans mt-1">
+              Integrantes registrados y canales directos de coordinación.
             </p>
           </div>
 
           <button
             onClick={onClose}
-            className="p-1.5 rounded text-zinc-500 hover:text-purple-400 hover:bg-purple-950/30 transition-colors shrink-0 cursor-pointer"
+            className="w-9 h-9 rounded-full bg-black/5 hover:bg-black/10 text-gray-500 hover:text-[#1E4B14] flex items-center justify-center transition-colors shrink-0 cursor-pointer"
             aria-label="Cerrar modal"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Progress Bar de capacidad */}
-        <div className="w-full bg-black h-1.5 border-y border-green-500/20">
-          <div
-            className={`h-full transition-all duration-500 ${
-              isFull
-                ? 'bg-gradient-to-r from-purple-600 to-fuchsia-500 shadow-[0_0_10px_rgba(168,85,247,0.6)]'
-                : 'bg-gradient-to-r from-green-500 to-emerald-400 shadow-[0_0_10px_rgba(34,197,94,0.6)]'
-            }`}
-            style={{ width: `${Math.min(100, (team.membersCount / team.maxMembers) * 100)}%` }}
-          ></div>
+        {/* Barra de progreso de capacidad */}
+        <div className="px-6 sm:px-7 py-3 bg-white/30 border-b border-gray-100/80 relative z-10">
+          <div className="flex items-center justify-between text-xs font-tech font-semibold text-gray-600 mb-1.5">
+            <span className="flex items-center gap-1.5">
+              <Users className="w-3.5 h-3.5 text-[#3E9422]" />
+              <span>Ocupación del equipo</span>
+            </span>
+            <span className="font-bold text-[#1E4B14]">
+              {team.membersCount} / {team.maxMembers} integrantes
+            </span>
+          </div>
+          <div className="w-full bg-gray-200/80 rounded-full h-2 overflow-hidden border border-gray-200/50">
+            <div
+              className={`h-full transition-all duration-500 rounded-full ${
+                isFull
+                  ? 'bg-gray-400'
+                  : 'bg-gradient-to-r from-[#4CA626] to-[#C11776]'
+              }`}
+              style={{ width: `${Math.min(100, (team.membersCount / team.maxMembers) * 100)}%` }}
+            ></div>
+          </div>
         </div>
 
-        {/* Members List */}
-        <div className="p-6 max-h-[58vh] overflow-y-auto space-y-3 relative z-10">
+        {/* Lista de Integrantes con Alto Contraste y Padding Cómodo */}
+        <div className="p-6 sm:p-7 max-h-[52vh] overflow-y-auto space-y-3.5 relative z-10 font-sans">
           {members.length === 0 ? (
-            <div className="text-center py-10 bg-black/50 border border-green-500/20 rounded p-6">
-              <Users className="w-8 h-8 text-green-500/40 mx-auto mb-2" />
-              <p className="text-sm font-semibold text-gray-100">Sin tripulación registrada</p>
-              <p className="text-xs text-green-50/70 mt-1">
-                Este nodo aún no cuenta con integrantes vinculados.
+            <div className="text-center py-10 bg-white/70 border border-white/90 rounded-2xl p-6 shadow-sm">
+              <Users className="w-9 h-9 text-[#4CA626] mx-auto mb-2.5 opacity-80" />
+              <p className="text-sm font-bold text-[#1E4B14]">Sin integrantes registrados</p>
+              <p className="text-xs text-gray-500 mt-1">
+                Este equipo aún no cuenta con miembros vinculados en la plataforma.
               </p>
             </div>
           ) : (
@@ -132,44 +137,46 @@ export function TeamMembersModal({
               return (
                 <div
                   key={index}
-                  className="bg-zinc-950/80 hover:bg-black/90 border border-green-500/25 hover:border-purple-500/60 rounded p-3.5 transition-all duration-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group hover:shadow-[0_0_15px_rgba(168,85,247,0.3)] relative"
+                  className="bg-white/95 hover:bg-white border border-gray-200/80 hover:border-[#4CA626]/50 rounded-2xl p-4 sm:p-4.5 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 group"
                 >
-                  {/* Left: Avatar + Info */}
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded bg-black border border-green-500/50 group-hover:border-purple-500 flex items-center justify-center font-mono font-bold text-green-400 group-hover:text-purple-400 text-xs shrink-0 shadow-[0_0_10px_rgba(34,197,94,0.2)] group-hover:shadow-[0_0_10px_rgba(168,85,247,0.4)] transition-all">
+                  {/* Izquierda: Avatar con iniciales + Nombre y Especialidad */}
+                  <div className="flex items-center gap-3.5 min-w-0 flex-1">
+                    <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#4CA626]/15 to-[#3E9422]/20 border border-[#4CA626]/30 text-[#1E4B14] flex items-center justify-center font-tech font-bold text-sm shrink-0 shadow-sm group-hover:scale-105 transition-transform">
                       {getInitials(member.fullName || 'ID')}
                     </div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-[9px] font-mono text-zinc-500">[{String(index + 1).padStart(2, '0')}]</span>
-                        <h4 className="text-sm font-bold text-gray-100 group-hover:text-green-300 transition-colors">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="text-[10px] font-tech font-bold text-[#3E9422] bg-[#3E9422]/10 px-1.5 py-0.5 rounded">
+                          #{index + 1}
+                        </span>
+                        <h4 className="text-sm sm:text-base font-bold text-gray-950 font-sans tracking-tight">
                           {member.fullName}
                         </h4>
                       </div>
-                      <p className="text-xs text-green-50/70 flex items-center gap-1.5 mt-0.5">
-                        <GraduationCap className="w-3.5 h-3.5 text-green-400/70" />
-                        <span>{member.career || 'Especialista'}</span>
+                      <p className="text-xs font-semibold text-gray-600 flex items-center gap-1.5 mt-1 font-sans">
+                        <GraduationCap className="w-3.5 h-3.5 text-[#3E9422] shrink-0" />
+                        <span>{member.career || 'Especialista / Integrante'}</span>
                       </p>
                     </div>
                   </div>
 
-                  {/* Right: Contact Actions */}
-                  <div className="flex items-center gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-green-500/20">
-                    {/* Botón WhatsApp Directo */}
+                  {/* Derecha: Botones de Contacto Directo */}
+                  <div className="flex items-center gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-gray-100 shrink-0">
+                    {/* Botón WhatsApp */}
                     {hasPhone ? (
                       <a
                         href={getWhatsAppLink(member.phone, member.fullName)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded text-xs font-mono font-bold bg-transparent border border-green-500 text-green-400 hover:bg-gradient-to-r hover:from-green-500 hover:to-purple-600 hover:text-white hover:border-transparent transition-all duration-300 active:scale-95 shadow-[0_0_10px_rgba(34,197,94,0.2)] hover:shadow-[0_0_15px_rgba(168,85,247,0.4)]"
-                        title={`Transmitir mensaje por WhatsApp a ${member.fullName}`}
+                        className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-sans font-bold bg-[#25D366] hover:bg-[#20ba5a] text-white shadow-sm shadow-[#25D366]/20 transition-all duration-200 active:scale-95 cursor-pointer"
+                        title={`Conversar con ${member.fullName} por WhatsApp`}
                       >
                         <WhatsAppIcon className="w-3.5 h-3.5" />
-                        <span>WHATSAPP</span>
+                        <span>WhatsApp</span>
                       </a>
                     ) : (
-                      <span className="text-xs text-zinc-500 font-mono flex items-center gap-1">
-                        <Phone className="w-3 h-3" /> NO_TERMINAL
+                      <span className="text-xs text-gray-400 font-sans flex items-center gap-1 px-2 py-1">
+                        <Phone className="w-3 h-3" /> Sin teléfono
                       </span>
                     )}
 
@@ -179,7 +186,7 @@ export function TeamMembersModal({
                         href={`https://instagram.com/${cleanInstagram}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-1.5 rounded text-xs text-purple-400 hover:text-white hover:bg-purple-950/40 border border-purple-500/40 transition-colors"
+                        className="p-2 rounded-xl text-xs text-[#C11776] hover:text-white hover:bg-[#C11776] bg-[#C11776]/10 border border-[#C11776]/25 transition-all cursor-pointer"
                         title={`Instagram @${cleanInstagram}`}
                         aria-label={`Instagram @${cleanInstagram}`}
                       >
@@ -191,7 +198,7 @@ export function TeamMembersModal({
                     {member.email && (
                       <a
                         href={`mailto:${member.email}`}
-                        className="p-1.5 rounded text-xs text-zinc-400 hover:text-green-300 hover:bg-green-950/40 border border-green-500/30 transition-colors"
+                        className="p-2 rounded-xl text-xs text-[#1E4B14] hover:text-white hover:bg-[#1E4B14] bg-[#1E4B14]/10 border border-[#1E4B14]/20 transition-all cursor-pointer"
                         title={member.email}
                         aria-label={`Enviar correo a ${member.email}`}
                       >
@@ -205,19 +212,19 @@ export function TeamMembersModal({
           )}
         </div>
 
-        {/* Footer */}
-        <div className="p-4 border-t border-green-500/20 bg-zinc-950 flex flex-col sm:flex-row items-center justify-between gap-3 relative z-10">
-          <div className="text-xs font-mono text-zinc-400 text-center sm:text-left flex items-center gap-2">
-            <Terminal className="w-3.5 h-3.5 text-green-400" />
+        {/* Footer del Modal */}
+        <div className="p-5 sm:p-6 border-t border-gray-100 bg-white/70 backdrop-blur-md flex flex-col sm:flex-row items-center justify-between gap-4 relative z-10">
+          <div className="text-xs font-sans text-gray-600 text-center sm:text-left flex items-center gap-2">
+            <span className={`w-2.5 h-2.5 rounded-full ${isFull ? 'bg-gray-400' : 'bg-[#4CA626] animate-pulse'}`} />
             {isFull ? (
-              <span className="text-purple-400 font-bold uppercase tracking-wider">
-                [SQUAD STATUS: COMPLETED (5/5)]
+              <span className="text-gray-600 font-bold">
+                Equipo Completo ({team.membersCount}/{team.maxMembers})
               </span>
             ) : (
               <span>
-                CUPOS DISPONIBLES:{' '}
-                <strong className="text-green-400 font-bold">
-                  {team.maxMembers - team.membersCount}
+                Cupos disponibles:{' '}
+                <strong className="text-[#1E4B14] font-bold">
+                  {team.maxMembers - team.membersCount} de {team.maxMembers}
                 </strong>
               </span>
             )}
@@ -226,10 +233,10 @@ export function TeamMembersModal({
           {!isFull && (
             <button
               onClick={() => onJoinTeam(team.name)}
-              className="w-full sm:w-auto bg-transparent border-2 border-green-500 text-green-400 font-bold font-mono py-2 px-4 rounded text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all duration-300 shadow-[0_0_15px_rgba(34,197,94,0.25)] hover:bg-gradient-to-r hover:from-green-500 hover:to-purple-600 hover:text-white hover:border-transparent hover:shadow-[0_0_20px_rgba(168,85,247,0.5)] cursor-pointer active:scale-95"
+              className="w-full sm:w-auto bg-[#C11776] hover:bg-[#A31163] text-white font-bold font-sans py-2.5 px-6 rounded-full text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all duration-300 shadow-md shadow-[#C11776]/25 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
             >
               <UserPlus className="w-3.5 h-3.5" />
-              <span>VINCULARSE A ESTE EQUIPO</span>
+              <span>Vincularse a este equipo</span>
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
           )}
