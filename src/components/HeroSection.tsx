@@ -88,7 +88,7 @@ export function HeroSection({ onOpenRegister, onExploreClick }: HeroSectionProps
                 AGROTECH <span className="text-[#C11776] font-black">2026</span>
               </span>
               <span className="text-[10px] sm:text-xs font-tech tracking-wider uppercase text-white/80">
-                PERU TECH WEEK • HACKATHON
+                PERU TECH WEEK
               </span>
             </div>
           </div>
@@ -403,7 +403,7 @@ export function HeroSection({ onOpenRegister, onExploreClick }: HeroSectionProps
               {/* Pie informativo sutil */}
               <div className="mt-4 pt-3 border-t border-[#1E4B14]/10 flex items-center justify-between text-[11px] font-tech text-gray-500">
                 <span className="flex items-center gap-1">
-                  <MapPin className="w-3 h-3 text-[#3E9422]" /> Valle Santa Catalina, Trujillo
+                  <MapPin className="w-3 h-3 text-[#3E9422]" /> UPN SAN ISIDRO, Trujillo
                 </span>
                 <span className="font-semibold text-[#1E4B14]">
                   16 Actividades Programadas
