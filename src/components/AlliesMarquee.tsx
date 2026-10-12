@@ -16,37 +16,43 @@ export const alliados: Ally[] = [
     id: 'itnova',
     name: 'ITNOVA+',
     logo: '/ITNOVA+.png',
-    url: ''
+    url: 'https://itnovaplus.com/'
   },
   {
     id: 'dijkstraidos',
     name: 'DIJKSTRAIDOS',
     logo: '/DIJKSTRAIDOS.png',
+    url: 'https://www.dijkstraidos.com/es/noticias'
   },
   {
     id: 'ing-empresarial',
     name: 'ING EMPRESARIAL',
     logo: '/ING%20EMPRESARIAL.png',
+    url: 'https://www.instagram.com/iemp_oficiall/'
   },
   {
     id: 'lead-upn-trujillo',
     name: 'LEAD UPN TRUJILLO',
     logo: '/LEAD%20UPN%20TRUJILLO.png',
+    url: 'https://www.instagram.com/leadupn_trujillo/'
   },
   {
     id: 'aneic',
     name: 'ANEIC',
     logo: '/ANEIC.png',
+    url: 'https://www.instagram.com/aneicupntrujillo/'
   },
   {
     id: 'upn-eureka',
     name: 'UPN EUREKA',
     logo: '/UPN%20EUREKA.png',
+    url: 'https://www.upn.edu.pe/sostenibilidad/eureka-upn'
   },
   {
     id: 'figma-trujillo',
     name: 'FIGMA TRUJILLO',
     logo: '/FIGMA.PNG',
+    url: 'https://www.instagram.com/fof_trujillo/'
   },
 
 ];
