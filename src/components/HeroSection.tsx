@@ -170,25 +170,23 @@ export function HeroSection({ onOpenRegister, onExploreClick }: HeroSectionProps
                 HACKATHON DE INNOVACIÓN AGRÍCOLA & BIOECONOMÍA
               </p>
               <p className="mt-2 text-sm sm:text-base text-white/85 font-sans leading-relaxed">
-                48 horas para prototipar tecnología tangible de campo: telemetría IoT en cultivos,
-                visión artificial para detección de plagas, gestión de recursos hídricos y robótica
-                aplicada a la agricultura peruana.
+                12 horas dentro de un hackatón que crea tecnología para el sector Agrícola.
               </p>
             </div>
 
             {/* ESPECIFICACIONES TÉCNICAS RÁPIDAS (Badges de Categoría) */}
             <div className="mt-5 flex flex-wrap gap-2 text-xs font-tech text-white/90">
               <span className="rounded-full py-1 px-3 bg-white/10 backdrop-blur-sm border border-white/20 flex justify-center items-center">
-                #IoT Agrícola
+                #IoTAgrícola
               </span>
               <span className="rounded-full py-1 px-3 bg-white/10 backdrop-blur-sm border border-white/20 flex justify-center items-center">
-                #Riego Inteligente
+                #SmartFarming
               </span>
               <span className="rounded-full py-1 px-3 bg-white/10 backdrop-blur-sm border border-white/20 flex justify-center items-center">
-                #Drones & Satelital
+                #PeruTechWeek
               </span>
               <span className="rounded-full py-1 px-3 bg-white/10 backdrop-blur-sm border border-white/20 flex justify-center items-center">
-                #Hardware Libre
+                #InnovacionAgricola
               </span>
             </div>
 
@@ -214,21 +212,35 @@ export function HeroSection({ onOpenRegister, onExploreClick }: HeroSectionProps
             </div>
 
             {/* Mini barra de confianza / cifras clave del evento */}
-            <div className="mt-8 pt-5 border-t border-white/20 w-full flex items-center justify-start gap-6 sm:gap-10 text-white/90 font-tech">
-              <div>
-                <span className="block text-xl sm:text-2xl font-bold font-display text-white">S/. 10,000</span>
-                <span className="text-[11px] sm:text-xs text-white/75 uppercase">En Premios y Capital</span>
+            <div className="mt-8 pt-6 border-t border-white/20 w-full grid grid-cols-3 divide-x divide-white/20 text-center text-white/90 font-tech">
+
+              <div className="flex flex-col px-1 sm:px-4 justify-center">
+                <span className="block text-xl sm:text-2xl font-bold font-display text-white uppercase tracking-wide">
+                  Becas
+                </span>
+                <span className="text-[9px] sm:text-xs text-white/75 uppercase leading-tight mt-1">
+                  Y Capacitación
+                </span>
               </div>
-              <div className="h-8 w-[1px] bg-white/20"></div>
-              <div>
-                <span className="block text-xl sm:text-2xl font-bold font-display text-white">48 HORAS</span>
-                <span className="text-[11px] sm:text-xs text-white/75 uppercase">Reto en Campo Real</span>
+
+              <div className="flex flex-col px-1 sm:px-4 justify-center">
+                <span className="block text-xl sm:text-2xl font-bold font-display text-white uppercase tracking-wide">
+                  12h
+                </span>
+                <span className="text-[9px] sm:text-xs text-white/75 uppercase leading-tight mt-1">
+                  De Desarrollo
+                </span>
               </div>
-              <div className="h-8 w-[1px] bg-white/20"></div>
-              <div>
-                <span className="block text-xl sm:text-2xl font-bold font-display text-white">15+ MENTORES</span>
-                <span className="text-[11px] sm:text-xs text-white/75 uppercase">Agrónomos & Devs</span>
+
+              <div className="flex flex-col px-1 sm:px-4 justify-center">
+                <span className="block text-xl sm:text-2xl font-bold font-display text-white uppercase tracking-wide">
+                  4+
+                </span>
+                <span className="text-[9px] sm:text-xs text-white/75 uppercase leading-tight mt-1">
+                  Mentores
+                </span>
               </div>
+
             </div>
 
           </div>
@@ -406,7 +418,7 @@ export function HeroSection({ onOpenRegister, onExploreClick }: HeroSectionProps
                   <MapPin className="w-3 h-3 text-[#3E9422]" /> UPN SAN ISIDRO, Trujillo
                 </span>
                 <span className="font-semibold text-[#1E4B14]">
-                  16 Actividades Programadas
+                  6+ Actividades
                 </span>
               </div>
 

@@ -818,11 +818,11 @@ export default function App() {
           <footer className="w-full flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-tech text-white/70 py-8 border-t border-white/20 mt-10">
             <div className="flex items-center gap-2">
               <Leaf className="w-4 h-4 text-[#4CA626]" />
-              <span>AgroTech Challenge 2026 • Innovación Tangible de Campo</span>
+              <span>AgroTech Challenge 2026</span>
             </div>
             <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2">
               <span>Organizado en el marco de PERU TECH WEEK</span>
-              <span>•</span>
+              <span>• by:</span>
               <a
                 href="https://github.com/AxelC2code"
                 target="_blank"
