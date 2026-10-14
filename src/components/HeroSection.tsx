@@ -440,7 +440,7 @@ export function HeroSection({ onOpenRegister, onExploreClick }: HeroSectionProps
           onClick={onExploreClick}
           className="flex flex-col items-center gap-1 text-xs font-tech uppercase tracking-widest hover:text-white transition-colors cursor-pointer"
         >
-          <span>Conoce las bases y equipos</span>
+          <span>Conoce los equipos</span>
           <ChevronDown className="w-4 h-4 animate-bounce" />
         </button>
       </div>
