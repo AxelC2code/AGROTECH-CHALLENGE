@@ -9,7 +9,9 @@ import {
   Video,
   Users,
   ChevronDown,
-  Layers
+  Layers,
+  FileText,
+  ExternalLink
 } from 'lucide-react';
 import { AlliesMarquee } from './AlliesMarquee';
 
@@ -185,13 +187,26 @@ export function HeroSection({ onOpenRegister, onExploreClick }: HeroSectionProps
                 <ArrowRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" />
               </button>
 
-              {/* Botón Secundario Transparente / Glassmorphism */}
+              {/* Botón Bases Oficiales (Enlace a Drive con estilo bio-tech glassmorphism) */}
+              <a
+                href="https://drive.google.com/file/d/1QTZ7oP2PiejlEk66TOJcGhsMh6VN6-gf/view?usp=sharing"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full py-3.5 px-6 font-semibold text-sm sm:text-base bg-white/20 hover:bg-white/30 text-white border border-white/40 backdrop-blur-md shadow-lg shadow-black/5 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2 group"
+                title="Abrir Bases Oficiales del Concurso (PDF)"
+              >
+                <FileText className="w-4 h-4 text-emerald-200 group-hover:text-white transition-colors" />
+                <span>Ver Bases del Concurso</span>
+                <ExternalLink className="w-3.5 h-3.5 text-white/70 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </a>
+
+              {/* Botón Secundario Transparente / Glassmorphism a Escuadrones */}
               <button
                 onClick={onExploreClick}
-                className="rounded-full py-3.5 px-6 font-semibold text-sm sm:text-base bg-white/15 hover:bg-white/25 text-white border border-white/30 backdrop-blur-md shadow-lg shadow-black/5 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
+                className="rounded-full py-3.5 px-6 font-semibold text-sm sm:text-base bg-white/10 hover:bg-white/20 text-white/95 hover:text-white border border-white/25 backdrop-blur-md shadow-lg shadow-black/5 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
               >
                 <Layers className="w-4 h-4 text-white/90" />
-                <span>Explorar Retos & Escuadrones</span>
+                <span>Explorar Escuadrones</span>
               </button>
             </div>
 
