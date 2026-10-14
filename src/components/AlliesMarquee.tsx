@@ -22,7 +22,7 @@ export const alliados: Ally[] = [
     id: 'dijkstraidos',
     name: 'DIJKSTRAIDOS',
     logo: '/DIJKSTRAIDOS.png',
-    url: 'https://www.dijkstraidos.com/es/noticias'
+    url: 'https://instagram.com/dijkstraidos?srtk=NGVtN2RodDR5Znlh'
   },
   {
     id: 'ing-empresarial',
