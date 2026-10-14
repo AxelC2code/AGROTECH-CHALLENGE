@@ -54,6 +54,12 @@ export const alliados: Ally[] = [
     logo: '/FIGMA.PNG',
     url: 'https://www.instagram.com/fof_trujillo/'
   },
+  {
+    id: 'prodaseii',
+    name: 'PRODASEII',
+    logo: '/Prodaseii.jpg',
+    url: 'https://www.instagram.com/prodaseii/'
+  },
 
 ];
 
