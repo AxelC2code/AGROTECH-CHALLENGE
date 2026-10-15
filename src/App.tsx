@@ -6,6 +6,7 @@ import { TeamMembersModal } from './components/TeamMembersModal';
 import { Toast } from './components/Toast';
 import { HeroSection } from './components/HeroSection';
 import { TopographicBackground } from './components/TopographicBackground';
+import { FrameMaker } from './components/FrameMaker';
 
 // =========================================================================
 // CONFIGURACIÓN DE GOOGLE SHEETS
@@ -814,6 +815,9 @@ export default function App() {
               })}
             </div>
           )}
+
+          {/* Marco: Yo seré parte del AgroTech Challenge */}
+          <FrameMaker />
 
           {/* Footer del Evento */}
           <footer className="w-full flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-tech text-white/70 py-8 border-t border-white/20 mt-10">
