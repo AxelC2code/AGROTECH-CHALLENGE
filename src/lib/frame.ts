@@ -1,3 +1,5 @@
+import { alliados } from '../components/AlliesMarquee';
+
 export const MARCO = {
   ancho: 1080,
   alto: 1350,
@@ -19,7 +21,7 @@ export const MARCO = {
     minPx: 26,
   },
   panel: { x: 47, y: 1159, w: 986, h: 123, radio: 24 },
-  logoMax: { w: 200, h: 90 },
+  logoMax: { w: 105, h: 80 },
   maxLetras: 30,
 } as const;
 
@@ -33,12 +35,7 @@ export interface RecursosMarco {
   logos: HTMLImageElement[];
 }
 
-const LOGO_SRCS = [
-  '/PERU-TECH-WEEK.png',
-  '/LEAD%20UPN%20TRUJILLO.png',
-  '/ANEIC.png',
-  '/UPN%20EUREKA.png',
-] as const;
+const LOGO_SRCS = alliados.map((a) => a.logo);
 
 let recursosPromise: Promise<RecursosMarco> | null = null;
 
@@ -255,7 +252,8 @@ function dibujarCapas(
   ctx.restore();
 
   // Dibujar logos con multiply
-  const anchoCelda = pw / 4;
+  const numLogos = Math.max(recursos.logos.length, 1);
+  const anchoCelda = pw / numLogos;
   ctx.save();
   ctx.globalCompositeOperation = 'multiply';
 
