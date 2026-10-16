@@ -47,9 +47,10 @@ const SATURDAY_SCHEDULE: ScheduleItem[] = [
 interface HeroSectionProps {
   onOpenRegister?: () => void;
   onExploreClick?: () => void;
+  onCredentialClick?: () => void;
 }
 
-export function HeroSection({ onOpenRegister, onExploreClick }: HeroSectionProps) {
+export function HeroSection({ onOpenRegister, onExploreClick, onCredentialClick }: HeroSectionProps) {
   const [selectedDay, setSelectedDay] = useState<'all' | 'fri' | 'sat'>('all');
 
   return (
@@ -95,11 +96,14 @@ export function HeroSection({ onOpenRegister, onExploreClick }: HeroSectionProps
             </span>
           </div>
 
-          {/* Badge de Inscripciones Cerradas Navbar */}
-          <div className="rounded-full py-1.5 px-4 sm:py-2 sm:px-5 font-semibold text-xs sm:text-sm bg-white/15 text-white/90 border border-white/25 backdrop-blur-md flex justify-center items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-red-400"></span>
-            <span>Inscripciones Cerradas</span>
-          </div>
+          {/* Botón CTA Navbar: Crear Credencial */}
+          <button
+            onClick={onCredentialClick}
+            className="rounded-full py-1.5 px-4 sm:py-2 sm:px-5 font-semibold text-xs sm:text-sm bg-[#C11776] hover:bg-[#A31163] text-white shadow-lg shadow-[#C11776]/30 border border-white/20 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex justify-center items-center gap-1.5"
+          >
+            <span>Crear Credencial</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
         </nav>
       </header>
 
@@ -175,11 +179,14 @@ export function HeroSection({ onOpenRegister, onExploreClick }: HeroSectionProps
 
             {/* BOTONES DE LLAMADO A LA ACCIÓN (CTA) */}
             <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4 w-full sm:w-auto">
-              {/* Badge de Estado: Inscripciones Cerradas */}
-              <div className="rounded-full py-3.5 px-7 font-bold text-base sm:text-lg bg-white/15 text-white/90 border border-white/30 backdrop-blur-md shadow-lg shadow-black/10 flex items-center justify-center gap-2.5 select-none">
-                <span className="w-2.5 h-2.5 rounded-full bg-red-400"></span>
-                <span>Inscripciones Cerradas</span>
-              </div>
+              {/* Botón Principal: Crear Credencial */}
+              <button
+                onClick={onCredentialClick}
+                className="rounded-full py-3.5 px-8 font-bold text-base sm:text-lg bg-[#C11776] hover:bg-[#A31163] text-white shadow-lg shadow-[#C11776]/35 border border-white/30 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex items-center justify-center gap-3 group"
+              >
+                <span>Crear Mi Credencial</span>
+                <ArrowRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" />
+              </button>
 
               {/* Botón Bases Oficiales (Enlace a Drive con estilo bio-tech glassmorphism) */}
               <a
