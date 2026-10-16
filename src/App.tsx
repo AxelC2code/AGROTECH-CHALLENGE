@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
-import { Users, Plus, ChevronRight, Lock, RefreshCw, AlertTriangle, Database, Eye, Leaf, Clock } from 'lucide-react';
+import { Users, Lock, RefreshCw, AlertTriangle, Database, Eye, Leaf, Clock } from 'lucide-react';
 import type { Team, RegistrationFormData, ModalMode } from './types';
 import { RegistrationModal } from './components/RegistrationModal';
 import { TeamMembersModal } from './components/TeamMembersModal';
@@ -322,6 +322,13 @@ export default function App() {
     }
   };
 
+  const handleScrollToCredential = () => {
+    const el = document.getElementById('marco');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   const handleCloseMembersModal = (fromPopState = false) => {
     setIsMembersModalOpen(false);
     setSelectedTeamNameForMembers(null);
@@ -536,10 +543,12 @@ export default function App() {
             </span>
           </div>
 
-          <div className="rounded-full py-1.5 px-3.5 font-semibold text-xs bg-white/20 text-white border border-white/25 flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-red-400"></span>
-            <span>Inscripciones Cerradas</span>
-          </div>
+          <button
+            onClick={handleScrollToCredential}
+            className="rounded-full py-1.5 px-4 font-semibold text-xs sm:text-sm bg-[#C11776] hover:bg-[#A31163] text-white shadow-md shadow-[#C11776]/30 border border-white/20 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex justify-center items-center gap-1.5"
+          >
+            <span>Crear Credencial</span>
+          </button>
         </div>
       </div>
 
@@ -548,6 +557,7 @@ export default function App() {
       {/* ========================================================================= */}
       <HeroSection
         onOpenRegister={handleOpenCreateModal}
+        onCredentialClick={handleScrollToCredential}
         onExploreClick={() => {
           squadsRef.current?.scrollIntoView({ behavior: 'smooth' });
         }}
