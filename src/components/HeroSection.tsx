@@ -84,7 +84,7 @@ export function HeroSection({ onExploreClick, onCredentialClick }: HeroSectionPr
           <div className="hidden lg:flex items-center justify-center gap-2.5 mx-auto">
             <span className="rounded-full py-1.5 px-3.5 font-semibold text-xs bg-white/15 backdrop-blur-md border border-white/30 text-white mx-auto flex justify-center items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5 text-white/90" />
-              17 - 18 Octubre
+              16 - 17 Octubre
             </span>
             <span className="rounded-full py-1.5 px-3.5 font-semibold text-xs bg-white/15 backdrop-blur-md border border-white/30 text-white mx-auto flex justify-center items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 text-white/90" />
@@ -122,7 +122,7 @@ export function HeroSection({ onExploreClick, onCredentialClick }: HeroSectionPr
               {/* Badge Blanco con Texto Verde Bosque */}
               <span className="rounded-full py-1.5 px-4 font-semibold text-xs sm:text-sm bg-white text-[#1E4B14] shadow-lg shadow-black/5 border border-white/40 flex justify-center items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5 text-[#3E9422]" />
-                17 - 18 Octubre
+                16 - 17 Octubre
               </span>
 
               {/* Badge Magenta Destacado */}
