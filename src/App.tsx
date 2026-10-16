@@ -536,13 +536,10 @@ export default function App() {
             </span>
           </div>
 
-          <button
-            onClick={handleOpenCreateModal}
-            className="rounded-full py-1.5 px-4 font-semibold text-xs sm:text-sm bg-[#C11776] hover:bg-[#A31163] text-white shadow-md shadow-[#C11776]/30 border border-white/20 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex justify-center items-center gap-1.5"
-          >
-            <Plus className="w-3.5 h-3.5" />
-            <span>Crear Equipo</span>
-          </button>
+          <div className="rounded-full py-1.5 px-3.5 font-semibold text-xs bg-white/20 text-white border border-white/25 flex items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full bg-red-400"></span>
+            <span>Inscripciones Cerradas</span>
+          </div>
         </div>
       </div>
 
@@ -668,17 +665,14 @@ export default function App() {
                 )}
               </div>
               <p className="text-xs sm:text-sm text-white/80 mt-1 font-sans">
-                Explora los equipos formados, consulta vacantes o postula como nuevo integrante.
+                Explora los equipos formados y consulta a sus integrantes.
               </p>
             </div>
 
-            <button
-              onClick={handleOpenCreateModal}
-              className="rounded-full py-2.5 px-6 font-bold text-sm bg-[#C11776] hover:bg-[#A31163] text-white shadow-lg shadow-[#C11776]/30 border border-white/20 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2 self-start sm:self-auto"
-            >
-              <Plus className="w-4 h-4" />
-              <span>Crear Nuevo Equipo</span>
-            </button>
+            <div className="rounded-full py-2 px-4.5 font-bold text-xs sm:text-sm bg-white/15 text-white/90 border border-white/25 flex items-center justify-center gap-2 self-start sm:self-auto select-none backdrop-blur-sm">
+              <span className="w-2 h-2 rounded-full bg-red-400"></span>
+              <span>Inscripciones Cerradas</span>
+            </div>
           </div>
 
           {/* Loading State */}
@@ -712,15 +706,9 @@ export default function App() {
                   Aún no hay escuadrones registrados
                 </h3>
                 <p className="text-xs sm:text-sm text-white/80 mt-1 max-w-sm font-sans">
-                  Sé el primer líder en fundar un equipo para el AgroTech Challenge 2026.
+                  Las inscripciones para el AgroTech Challenge 2026 han finalizado.
                 </p>
               </div>
-              <button
-                onClick={handleOpenCreateModal}
-                className="mt-2 rounded-full py-2.5 px-6 font-bold text-sm bg-[#C11776] hover:bg-[#A31163] text-white shadow-lg shadow-[#C11776]/30 border border-white/20 transition-all duration-300 hover:scale-[1.02] cursor-pointer"
-              >
-                Crear el Primer Equipo
-              </button>
             </div>
           ) : (
             /* Grid de Equipos con Tarjetas de Estilo Orgánico & Glassmorphism */
@@ -784,31 +772,16 @@ export default function App() {
                     <div className="mt-auto pt-2 flex flex-col gap-2">
                       <button
                         onClick={() => handleOpenMembersModal(team)}
-                        className="w-full py-2 px-3 rounded-full text-xs font-tech font-semibold bg-gray-50 hover:bg-gray-100 text-[#1E4B14] border border-gray-200 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                        className="w-full py-2.5 px-3 rounded-full text-xs font-tech font-bold bg-[#1E4B14] hover:bg-[#285e1b] text-white flex items-center justify-center gap-1.5 transition-all shadow-sm cursor-pointer"
                       >
-                        <Eye className="w-3.5 h-3.5 text-[#3E9422]" />
+                        <Eye className="w-3.5 h-3.5 text-emerald-300" />
                         <span>Ver Integrantes ({team.membersCount})</span>
                       </button>
 
-                      <button
-                        disabled={isFull}
-                        onClick={() => handleOpenJoinModal(team.name)}
-                        className={`w-full py-2.5 rounded-full font-bold font-tech flex items-center justify-center gap-1.5 transition-all duration-300 text-xs uppercase tracking-wider ${isFull
-                          ? 'bg-gray-100 text-gray-400 cursor-not-allowed border border-gray-200'
-                          : 'bg-[#C11776] hover:bg-[#A31163] text-white shadow-md shadow-[#C11776]/25 hover:scale-[1.02] cursor-pointer'
-                          }`}
-                      >
-                        {isFull ? (
-                          <>
-                            <Lock className="w-3.5 h-3.5" /> Equipo Lleno
-                          </>
-                        ) : (
-                          <>
-                            <span>Unirse al Equipo</span>
-                            <ChevronRight className="w-3.5 h-3.5" />
-                          </>
-                        )}
-                      </button>
+                      <div className="w-full py-2 rounded-full font-tech font-semibold flex items-center justify-center gap-1.5 text-[11px] uppercase tracking-wider bg-gray-100 text-gray-500 border border-gray-200 select-none">
+                        <Lock className="w-3 h-3 text-gray-400" />
+                        <span>Inscripciones Cerradas</span>
+                      </div>
                     </div>
                   </div>
                 );

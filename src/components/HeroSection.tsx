@@ -89,20 +89,17 @@ export function HeroSection({ onOpenRegister, onExploreClick }: HeroSectionProps
               <MapPin className="w-3.5 h-3.5 text-white/90" />
               Trujillo, Perú
             </span>
-            <span className="rounded-full py-1.5 px-3.5 font-semibold text-xs bg-white/25 text-white border border-white/30 mx-auto flex justify-center items-center gap-1.5">
-              <Radio className="w-3.5 h-3.5 text-emerald-200 animate-pulse" />
-              Convocatoria Abierta
+            <span className="rounded-full py-1.5 px-3.5 font-semibold text-xs bg-white/20 text-white/90 border border-white/25 mx-auto flex justify-center items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-red-400"></span>
+              Inscripciones Cerradas
             </span>
           </div>
 
-          {/* Botón CTA Navbar */}
-          <button
-            onClick={onOpenRegister}
-            className="rounded-full py-1.5 px-4 sm:py-2 sm:px-5 font-semibold text-xs sm:text-sm bg-[#C11776] hover:bg-[#A31163] text-white shadow-lg shadow-[#C11776]/30 border border-white/20 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex justify-center items-center gap-1.5"
-          >
-            <span>Inscribir Equipo</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
+          {/* Badge de Inscripciones Cerradas Navbar */}
+          <div className="rounded-full py-1.5 px-4 sm:py-2 sm:px-5 font-semibold text-xs sm:text-sm bg-white/15 text-white/90 border border-white/25 backdrop-blur-md flex justify-center items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full bg-red-400"></span>
+            <span>Inscripciones Cerradas</span>
+          </div>
         </nav>
       </header>
 
@@ -178,14 +175,11 @@ export function HeroSection({ onOpenRegister, onExploreClick }: HeroSectionProps
 
             {/* BOTONES DE LLAMADO A LA ACCIÓN (CTA) */}
             <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4 w-full sm:w-auto">
-              {/* Botón Principal enérgico en Magenta */}
-              <button
-                onClick={onOpenRegister}
-                className="rounded-full py-3.5 px-8 font-bold text-base sm:text-lg bg-[#C11776] hover:bg-[#A31163] text-white shadow-lg shadow-[#C11776]/35 border border-white/30 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex items-center justify-center gap-3 group"
-              >
-                <span>Inscribir Mi Equipo</span>
-                <ArrowRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" />
-              </button>
+              {/* Badge de Estado: Inscripciones Cerradas */}
+              <div className="rounded-full py-3.5 px-7 font-bold text-base sm:text-lg bg-white/15 text-white/90 border border-white/30 backdrop-blur-md shadow-lg shadow-black/10 flex items-center justify-center gap-2.5 select-none">
+                <span className="w-2.5 h-2.5 rounded-full bg-red-400"></span>
+                <span>Inscripciones Cerradas</span>
+              </div>
 
               {/* Botón Bases Oficiales (Enlace a Drive con estilo bio-tech glassmorphism) */}
               <a

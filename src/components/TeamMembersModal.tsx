@@ -215,31 +215,18 @@ export function TeamMembersModal({
         {/* Footer del Modal */}
         <div className="p-5 sm:p-6 border-t border-gray-100 bg-white/70 backdrop-blur-md flex flex-col sm:flex-row items-center justify-between gap-4 relative z-10">
           <div className="text-xs font-sans text-gray-600 text-center sm:text-left flex items-center gap-2">
-            <span className={`w-2.5 h-2.5 rounded-full ${isFull ? 'bg-gray-400' : 'bg-[#4CA626] animate-pulse'}`} />
-            {isFull ? (
-              <span className="text-gray-600 font-bold">
-                Equipo Completo ({team.membersCount}/{team.maxMembers})
-              </span>
-            ) : (
-              <span>
-                Cupos disponibles:{' '}
-                <strong className="text-[#1E4B14] font-bold">
-                  {team.maxMembers - team.membersCount} de {team.maxMembers}
-                </strong>
-              </span>
-            )}
+            <span className={`w-2.5 h-2.5 rounded-full ${isFull ? 'bg-gray-400' : 'bg-amber-500'}`} />
+            <span className="text-gray-700 font-semibold">
+              Integrantes registrados:{' '}
+              <strong className="text-[#1E4B14] font-bold">
+                {team.membersCount} de {team.maxMembers}
+              </strong>
+            </span>
           </div>
 
-          {!isFull && (
-            <button
-              onClick={() => onJoinTeam(team.name)}
-              className="w-full sm:w-auto bg-[#C11776] hover:bg-[#A31163] text-white font-bold font-sans py-2.5 px-6 rounded-full text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all duration-300 shadow-md shadow-[#C11776]/25 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
-            >
-              <UserPlus className="w-3.5 h-3.5" />
-              <span>Vincularse a este equipo</span>
-              <ChevronRight className="w-3.5 h-3.5" />
-            </button>
-          )}
+          <div className="flex items-center gap-1.5 text-xs font-tech font-semibold uppercase tracking-wider text-gray-500 bg-gray-100 py-1.5 px-3.5 rounded-full border border-gray-200">
+            <span>Inscripciones Cerradas</span>
+          </div>
         </div>
       </div>
     </div>
