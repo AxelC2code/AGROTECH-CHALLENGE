@@ -1,12 +1,12 @@
 import type { MouseEvent } from 'react';
-import { X, Users, GraduationCap, Mail, AtSign, ChevronRight, UserPlus, Phone } from 'lucide-react';
+import { X, Users, GraduationCap, Mail, AtSign, Phone } from 'lucide-react';
 import type { Team } from '../types';
 
 interface TeamMembersModalProps {
   isOpen: boolean;
   team: Team | null;
   onClose: () => void;
-  onJoinTeam: (teamName: string) => void;
+  onJoinTeam?: (teamName: string) => void;
 }
 
 function WhatsAppIcon({ className = 'w-3.5 h-3.5' }: { className?: string }) {
@@ -21,7 +21,6 @@ export function TeamMembersModal({
   isOpen,
   team,
   onClose,
-  onJoinTeam,
 }: TeamMembersModalProps) {
   if (!isOpen || !team) return null;
 

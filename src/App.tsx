@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
-import { Users, Plus, ChevronRight, Lock, RefreshCw, AlertTriangle, Database, Eye, Leaf, Clock } from 'lucide-react';
+import { Users, Lock, RefreshCw, AlertTriangle, Database, Eye, Leaf, Clock } from 'lucide-react';
 import type { Team, RegistrationFormData, ModalMode } from './types';
 import { RegistrationModal } from './components/RegistrationModal';
 import { TeamMembersModal } from './components/TeamMembersModal';

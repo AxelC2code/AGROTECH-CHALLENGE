@@ -50,7 +50,7 @@ interface HeroSectionProps {
   onCredentialClick?: () => void;
 }
 
-export function HeroSection({ onOpenRegister, onExploreClick, onCredentialClick }: HeroSectionProps) {
+export function HeroSection({ onExploreClick, onCredentialClick }: HeroSectionProps) {
   const [selectedDay, setSelectedDay] = useState<'all' | 'fri' | 'sat'>('all');
 
   return (
