@@ -7,58 +7,10 @@ export interface Ally {
 
 export const alliados: Ally[] = [
   {
-    id: '1-peru-tech-week',
+    id: 'peru-tech-week',
     name: 'PERU TECH WEEK',
     logo: '/PERU-TECH-WEEK.png',
     url: 'https://techweek.pe/'
-  },
-  {
-    id: '2-lead-upn-trujillo',
-    name: 'LEAD UPN TRUJILLO',
-    logo: '/LEAD%20UPN%20TRUJILLO.png',
-    url: 'https://www.instagram.com/leadupn_trujillo/'
-  },
-  {
-    id: '3-aneic',
-    name: 'ANEIC',
-    logo: '/ANEIC.png',
-    url: 'https://www.instagram.com/aneicupntrujillo/'
-  },
-  {
-    id: '4-upn-eureka',
-    name: 'UPN EUREKA',
-    logo: '/UPN%20EUREKA.png',
-    url: 'https://www.upn.edu.pe/sostenibilidad/eureka-upn'
-  },
-  {
-    id: '5-figma-trujillo',
-    name: 'FIGMA TRUJILLO',
-    logo: '/FIGMA.PNG',
-    url: 'https://www.instagram.com/fof_trujillo/'
-  },
-  {
-    id: '6-itnova',
-    name: 'ITNOVA+',
-    logo: '/ITNOVA+.png',
-    url: 'https://itnovaplus.com/'
-  },
-  {
-    id: '7-ing-empresarial',
-    name: 'ING EMPRESARIAL',
-    logo: '/ING%20EMPRESARIAL.png',
-    url: 'https://www.instagram.com/iemp_oficiall/'
-  },
-  {
-    id: 'dijkstraidos',
-    name: 'DIJKSTRAIDOS',
-    logo: '/DIJKSTRAIDOS.png',
-    url: 'https://instagram.com/dijkstraidos?srtk=NGVtN2RodDR5Znlh'
-  },
-  {
-    id: 'ing-empresarial',
-    name: 'ING EMPRESARIAL',
-    logo: '/ING%20EMPRESARIAL.png',
-    url: 'https://www.instagram.com/iemp_oficiall/'
   },
   {
     id: 'lead-upn-trujillo',
@@ -83,6 +35,24 @@ export const alliados: Ally[] = [
     name: 'FIGMA TRUJILLO',
     logo: '/FIGMA.PNG',
     url: 'https://www.instagram.com/fof_trujillo/'
+  },
+  {
+    id: 'itnova',
+    name: 'ITNOVA+',
+    logo: '/ITNOVA+.png',
+    url: 'https://itnovaplus.com/'
+  },
+  {
+    id: 'ing-empresarial',
+    name: 'ING EMPRESARIAL',
+    logo: '/ING%20EMPRESARIAL.png',
+    url: 'https://www.instagram.com/iemp_oficiall/'
+  },
+  {
+    id: 'dijkstraidos',
+    name: 'DIJKSTRAIDOS',
+    logo: '/DIJKSTRAIDOS.png',
+    url: 'https://instagram.com/dijkstraidos?srtk=NGVtN2RodDR5Znlh'
   },
   {
     id: 'prodaseii',
