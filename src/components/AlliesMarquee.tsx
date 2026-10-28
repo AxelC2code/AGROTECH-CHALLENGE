@@ -1,162 +1,61 @@
-export interface Ally {
-  id: string;
-  name: string;
-  logo: string;
-  url?: string;
-}
+import { alliados } from '../data/allies';
 
-export const alliados: Ally[] = [
-  {
-    id: 'peru-tech-week',
-    name: 'PERU TECH WEEK',
-    logo: '/PERU-TECH-WEEK.png',
-    url: 'https://techweek.pe/'
-  },
-  {
-    id: 'lead-upn-trujillo',
-    name: 'LEAD UPN TRUJILLO',
-    logo: '/LEAD%20UPN%20TRUJILLO.png',
-    url: 'https://www.instagram.com/leadupn_trujillo/'
-  },
-  {
-    id: 'aneic',
-    name: 'ANEIC',
-    logo: '/ANEIC.png',
-    url: 'https://www.instagram.com/aneicupntrujillo/'
-  },
-  {
-    id: 'upn-eureka',
-    name: 'UPN EUREKA',
-    logo: '/UPN%20EUREKA.png',
-    url: 'https://www.upn.edu.pe/sostenibilidad/eureka-upn'
-  },
-  {
-    id: 'figma-trujillo',
-    name: 'FIGMA TRUJILLO',
-    logo: '/FIGMA.PNG',
-    url: 'https://www.instagram.com/fof_trujillo/'
-  },
-  {
-    id: 'itnova',
-    name: 'ITNOVA+',
-    logo: '/ITNOVA+.png',
-    url: 'https://itnovaplus.com/'
-  },
-  {
-    id: 'ing-empresarial',
-    name: 'ING EMPRESARIAL',
-    logo: '/ING%20EMPRESARIAL.png',
-    url: 'https://www.instagram.com/iemp_oficiall/'
-  },
-  {
-    id: 'dijkstraidos',
-    name: 'DIJKSTRAIDOS',
-    logo: '/DIJKSTRAIDOS.png',
-    url: 'https://instagram.com/dijkstraidos?srtk=NGVtN2RodDR5Znlh'
-  },
-  {
-    id: 'prodaseii',
-    name: 'PRODASEII',
-    logo: '/Prodaseii.jpg',
-    url: 'https://www.instagram.com/prodaseii/'
-  },
-];
-
-export function AlliesBar() {
+// Componente de Aliados Estratégicos en Cuadrícula Interactiva (Sin carrusel duplicado)
+export function AlliesMarquee() {
   return (
-    <div className="w-full px-4 sm:px-8 mt-10 md:mt-14">
-      {/* Título de la sección */}
-      <div className="flex flex-col items-center justify-center mb-6 text-center">
-        <div className="flex items-center justify-center gap-2 mb-2">
-          <span className="w-2 h-2 rounded-full bg-[#C11776] animate-pulse"></span>
-          <span className="text-xs font-tech tracking-widest uppercase text-white/80 font-bold">
-            Ecosistema de Innovación
-          </span>
-          <span className="w-2 h-2 rounded-full bg-[#C11776] animate-pulse"></span>
-        </div>
-        <h2 className="font-display font-black text-3xl sm:text-4xl md:text-5xl tracking-wide uppercase text-white drop-shadow-md">
-          ALIADOS ESTRATÉGICOS <span className="text-[#C11776] font-display">.</span>
-        </h2>
-      </div>
+    <section id="aliados" className="w-full py-12 sm:py-16 overflow-hidden relative z-20">
+      <div className="w-full max-w-6xl mx-auto px-4 sm:px-8">
+        
+        {/* Título de la sección */}
+        <div className="flex flex-col items-center justify-center mb-8 sm:mb-10 text-center">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs font-tech font-bold uppercase tracking-widest text-emerald-200 mb-2">
+            <span className="w-2 h-2 rounded-full bg-[#C11776] animate-pulse"></span>
+            <span>Ecosistema de Innovación</span>
+            <span className="w-2 h-2 rounded-full bg-[#C11776] animate-pulse"></span>
+          </div>
 
-      {/* Contenedor tipo cápsula horizontal alargada */}
-      <div className="w-full mx-auto rounded-2xl md:rounded-full bg-white/20 backdrop-blur-md border border-white/30 shadow-lg shadow-black/5 py-3.5 px-4 sm:px-8">
-        <div className="flex flex-wrap items-center justify-center md:justify-between gap-4 sm:gap-6 md:gap-8">
+          <h2 className="font-display font-black text-3xl sm:text-4xl md:text-5xl tracking-wide uppercase text-white drop-shadow-md">
+            ALIADOS ESTRATÉGICOS <span className="text-[#C11776]">.</span>
+          </h2>
+          <p className="mt-2 text-xs sm:text-sm text-white/80 max-w-lg font-sans">
+            Agradecemos a cada institución, empresa y comunidad que apostó por el desarrollo del talento joven y la tecnología en el sector agro.
+          </p>
+        </div>
+
+        {/* Grid Elegante de Aliados con Acceso Directo */}
+        <div className="grid grid-cols-2 min-[480px]:grid-cols-3 sm:grid-cols-3 md:grid-cols-5 gap-3.5 sm:gap-4">
           {alliados.map((aliado) => (
             <a
               key={aliado.id}
               href={aliado.url || '#'}
               target={aliado.url && aliado.url !== '#' ? '_blank' : undefined}
               rel={aliado.url && aliado.url !== '#' ? 'noopener noreferrer' : undefined}
-              title={`Visitar ${aliado.name}`}
-              className="group flex items-center justify-center px-3 py-1.5 rounded-xl bg-white/80 hover:bg-white backdrop-blur-sm border border-white/40 shadow-sm transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
+              title={`Visitar ${aliado.name} (${aliado.category || 'Aliado Oficial'})`}
+              className="group p-4 sm:p-5 rounded-2xl bg-white/90 hover:bg-white text-[#1E4B14] border border-white/70 shadow-md hover:shadow-2xl transition-all duration-300 hover:scale-[1.03] active:scale-95 flex flex-col items-center text-center justify-between gap-3 cursor-pointer"
             >
-              <img
-                src={aliado.logo}
-                alt={aliado.name}
-                className="h-6 sm:h-7 md:h-8 w-auto max-w-[90px] sm:max-w-[110px] md:max-w-[125px] object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300"
-                loading="lazy"
-              />
+              <div className="h-12 sm:h-14 w-full flex items-center justify-center">
+                <img
+                  src={aliado.logo}
+                  alt={aliado.name}
+                  className="max-h-full max-w-[120px] object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300 group-hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
+
+              <div className="w-full flex flex-col items-center">
+                <span className="text-xs font-tech font-bold uppercase tracking-tight text-[#1E4B14] group-hover:text-[#C11776] line-clamp-1 transition-colors">
+                  {aliado.name}
+                </span>
+                {aliado.category && (
+                  <span className="text-[10px] text-gray-500 font-sans mt-0.5 line-clamp-1">
+                    {aliado.category}
+                  </span>
+                )}
+              </div>
             </a>
           ))}
         </div>
-      </div>
-    </div>
-  );
-}
 
-// Versión Marquee para vista continua (Carrusel Infinito Continuo)
-export function AlliesMarquee() {
-  return (
-    <section className="w-full py-8 md:py-12 overflow-hidden relative z-10">
-      <div className="w-full px-4 sm:px-8">
-        {/* Título de la sección */}
-        <div className="flex flex-col items-center justify-center mb-6 sm:mb-8 text-center">
-          <div className="flex items-center justify-center gap-2 mb-2">
-            <span className="w-2 h-2 rounded-full bg-[#C11776] animate-pulse"></span>
-            <span className="text-xs font-tech tracking-widest uppercase text-white/80 font-bold">
-              Ecosistema de Innovación
-            </span>
-            <span className="w-2 h-2 rounded-full bg-[#C11776] animate-pulse"></span>
-          </div>
-          <h2 className="font-display font-black text-3xl sm:text-4xl md:text-5xl tracking-wide uppercase text-white drop-shadow-md">
-            ALIADOS ESTRATÉGICOS <span className="text-[#C11776] font-display">.</span>
-          </h2>
-        </div>
-
-        {/* Cápsula Horizontal Alargada con Carrusel Infinito */}
-        <div className="w-full mx-auto rounded-3xl md:rounded-full bg-white/20 backdrop-blur-md border border-white/30 shadow-lg shadow-black/5 py-3 sm:py-4 px-4 sm:px-6 overflow-hidden">
-          <div
-            className="w-full overflow-hidden select-none"
-            style={{
-              maskImage: 'linear-gradient(to right, transparent, black 6%, black 94%, transparent)',
-              WebkitMaskImage: 'linear-gradient(to right, transparent, black 6%, black 94%, transparent)',
-            }}
-          >
-            <div className="flex whitespace-nowrap w-max animate-marquee-infinite hover:[animation-play-state:paused] items-center gap-6 sm:gap-8 py-1">
-              {[...alliados, ...alliados].map((aliado, idx) => (
-                <a
-                  key={`${aliado.id}-${idx}`}
-                  href={aliado.url || '#'}
-                  target={aliado.url && aliado.url !== '#' ? '_blank' : undefined}
-                  rel={aliado.url && aliado.url !== '#' ? 'noopener noreferrer' : undefined}
-                  title={`Visitar ${aliado.name}`}
-                  className="inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-white/90 hover:bg-white shadow-sm border border-white/50 transition-all duration-300 hover:scale-105 active:scale-95 shrink-0 cursor-pointer group"
-                >
-                  <img
-                    src={aliado.logo}
-                    alt={aliado.name}
-                    className="h-7 sm:h-8 md:h-9 w-auto max-w-[100px] sm:max-w-[125px] object-contain transition-transform duration-300 group-hover:scale-105"
-                    loading="lazy"
-                  />
-                  <span className="text-xs font-bold text-[#1E4B14] group-hover:text-[#C11776] hidden sm:inline-block font-tech transition-colors">
-                    {aliado.name}
-                  </span>
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );

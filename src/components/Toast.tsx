@@ -1,4 +1,4 @@
-import { CheckCircle2, X, Terminal } from 'lucide-react';
+import { CheckCircle2, X, Sparkles } from 'lucide-react';
 
 interface ToastProps {
   message: string;
@@ -10,31 +10,25 @@ export function Toast({ message, isOpen, onClose }: ToastProps) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed top-5 right-5 left-5 sm:left-auto z-50 max-w-md animate-in fade-in slide-in-from-top-4 duration-300">
-      <div className="relative bg-black/90 border border-green-500/60 text-gray-100 px-4 py-3.5 rounded-lg shadow-[0_0_25px_rgba(34,197,94,0.35)] hover:shadow-[0_0_25px_rgba(168,85,247,0.4)] transition-all duration-300 flex items-center justify-between gap-3 backdrop-blur-xl">
-        {/* Cyber corner accents */}
-        <div className="absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 border-green-400"></div>
-        <div className="absolute top-0 right-0 w-2 h-2 border-t-2 border-r-2 border-purple-500"></div>
-        <div className="absolute bottom-0 left-0 w-2 h-2 border-b-2 border-l-2 border-purple-500"></div>
-        <div className="absolute bottom-0 right-0 w-2 h-2 border-b-2 border-r-2 border-green-400"></div>
-
+    <div className="fixed bottom-6 right-6 left-6 sm:left-auto z-50 max-w-md animate-in fade-in slide-in-from-bottom-5 duration-300">
+      <div className="relative bg-[#13330c]/95 border border-emerald-400/40 text-white px-4 py-3.5 rounded-2xl shadow-2xl shadow-emerald-950/60 backdrop-blur-xl flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="p-2 rounded bg-green-500/10 text-green-400 border border-green-500/40 shadow-[0_0_10px_rgba(34,197,94,0.3)]">
-            <CheckCircle2 className="w-4 h-4 text-green-400" />
+          <div className="p-2 rounded-xl bg-gradient-to-tr from-[#3E9422] to-emerald-400 text-white shadow-md shadow-[#3E9422]/40 shrink-0">
+            <CheckCircle2 className="w-4 h-4 text-white" />
           </div>
           <div>
             <div className="flex items-center gap-1.5">
-              <Terminal className="w-3 h-3 text-purple-400" />
-              <p className="text-[10px] font-mono uppercase tracking-widest font-bold text-green-400">
-                [SYS_EVENT: CONFIRMED]
+              <Sparkles className="w-3 h-3 text-[#FF2E93]" />
+              <p className="text-[11px] font-tech uppercase tracking-wider font-bold text-emerald-300">
+                AgroTech Challenge
               </p>
             </div>
-            <p className="text-xs text-green-50/80 font-sans mt-0.5">{message}</p>
+            <p className="text-xs sm:text-sm text-white/95 font-sans mt-0.5 font-medium">{message}</p>
           </div>
         </div>
         <button
           onClick={onClose}
-          className="text-zinc-500 hover:text-purple-400 p-1 rounded transition-colors hover:bg-purple-950/30 cursor-pointer"
+          className="text-white/60 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors cursor-pointer shrink-0"
           aria-label="Cerrar notificación"
         >
           <X className="w-4 h-4" />
