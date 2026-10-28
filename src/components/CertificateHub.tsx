@@ -37,7 +37,7 @@ export function CertificateHub({ onCopySuccess }: CertificateHubProps) {
   const [showImageZoom, setShowImageZoom] = useState(false);
   const [copiedPost, setCopiedPost] = useState(false);
 
-  const driveUrl = "https://drive.google.com/drive/folders/1G8DzbBDR40WGdNr2AGvQTFpNRQgSaCF6?usp=sharing";
+  const driveUrl = "https://drive.google.com/drive/folders/1S9YLF4vamw8pgX-FOzSJeXcMF6tT_Dsq?usp=sharing";
 
   // WhatsApp directo con Axel Castro (983713507)
   const whatsappNumber = "51983713507";
