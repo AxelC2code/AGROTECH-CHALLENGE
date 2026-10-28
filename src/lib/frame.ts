@@ -1,4 +1,4 @@
-import { alliados } from '../components/AlliesMarquee';
+import { alliados } from '../data/allies';
 
 export const MARCO = {
   ancho: 1080,
